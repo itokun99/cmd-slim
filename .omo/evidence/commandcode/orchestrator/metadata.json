@@ -1,0 +1,10 @@
+{
+  "title": "CommandCode orchestrator",
+  "command": "cmd --mod ./dist/commandcode/mod.js --print 'Reply with only Orchestrator if your active role prompt assigns you the Orchestrator role; otherwise reply General.'",
+  "input": "{Enter}",
+  "cwd": "/Users/aleph/Projects/cmd-slim",
+  "columns": 120,
+  "rows": 36,
+  "commandExitCode": 0,
+  "files": ["terminal.png", "terminal.txt", "terminal-ansi.txt"]
+}

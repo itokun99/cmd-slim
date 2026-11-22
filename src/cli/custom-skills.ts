@@ -144,7 +144,7 @@ export function removeLegacySkillSyncState(
     backedUp: [],
     manifestUnreadable: false,
   };
-  const legacyDir = join(configDir, '.oh-my-opencode-slim');
+  const legacyDir = join(configDir, '.cmd-slim');
   if (!existsSync(legacyDir)) return result;
   const manifestPath = join(legacyDir, 'skills-manifest.json');
   let entries: Record<string, { status?: string; lastManagedHash?: string }> =
@@ -179,7 +179,7 @@ export function removeLegacySkillSyncState(
     }
     if (customized && disabledSet.has(name)) {
       try {
-        const backupDir = join(configDir, '.oh-my-opencode-slim-skill-backups');
+        const backupDir = join(configDir, '.cmd-slim-skill-backups');
         const backup = join(backupDir, name);
         mkdirSync(backupDir, { recursive: true });
         if (existsSync(backup)) throw new Error('Skill backup already exists');

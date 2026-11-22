@@ -10,7 +10,10 @@ interface DashboardInterviewItem extends InterviewListItem {
 }
 
 const BRAND_LOGO_URL =
-  'https://ohmyopencodeslim.com/android-chrome-512x512.png';
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M20 40 L32 16 L44 40 Z" fill="none" stroke="#34d399" stroke-width="4" stroke-linejoin="round"/><path d="M24 40 H40" stroke="#34d399" stroke-width="4"/></svg>',
+  );
 
 // ─── Shared client-side helpers ────────────────────────────────────
 
@@ -115,7 +118,7 @@ function sharedStyles(): string {
 // ─── Dashboard brand image ─────────────────────────────────────────
 
 function brandImage(size: number): string {
-  return `<img class="brand-mark" src="${BRAND_LOGO_URL}" alt="Oh My Opencode Slim" width="${size}" height="${size}" />`;
+  return `<img class="brand-mark" src="${BRAND_LOGO_URL}" alt="cmd-slim" width="${size}" height="${size}" />`;
 }
 
 export function renderDashboardPage(

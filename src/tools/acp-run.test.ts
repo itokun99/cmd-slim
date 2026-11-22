@@ -25,7 +25,7 @@ describe('ACP initialize payload', () => {
       protocolVersion: 1,
       clientCapabilities: {},
       clientInfo: {
-        name: 'oh-my-opencode-slim',
+        name: 'cmd-slim',
         version: packageJson.version,
       },
     });

@@ -898,7 +898,7 @@ describe('project config reading (FR-12)', () => {
     const projectDir = path.join(root, 'project');
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), content);
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), content);
     return projectDir;
   }
 

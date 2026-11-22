@@ -14,7 +14,7 @@ precedence over the bundled registration.
 
 Legacy managed copies are removed only if their content still matches the last
 managed version. Edited copies are kept; disabled edited copies are moved to
-`~/.config/opencode/.oh-my-opencode-slim-skill-backups/` outside the skill scan.
+`~/.config/opencode/.cmd-slim-skill-backups/` outside the skill scan.
 
 ---
 
@@ -42,7 +42,7 @@ broader evidence only when the change's risk or uncertainty warrants it.
 | [`ai-estimates`](#ai-estimates) | Estimate task duration for a human working with AI | `orchestrator` |
 | [`reflect`](#reflect) | Review repeated work and suggest reusable workflow improvements | `orchestrator` |
 | [`worktrees`](#worktrees) | Safe Git worktree lane management | `orchestrator` |
-| [`oh-my-opencode-slim`](#oh-my-opencode-slim) | Plugin configuration and self-improvement guidance | `orchestrator` |
+| [`cmd-slim`](#cmd-slim) | Plugin configuration and self-improvement guidance | `orchestrator` |
 
 ---
 
@@ -308,11 +308,11 @@ See **[Worktrees](worktrees.md)** for the detailed safety protocol.
 
 ---
 
-## oh-my-opencode-slim
+## cmd-slim
 
 **Configure, customize, and safely improve this plugin setup.**
 
-`oh-my-opencode-slim` is an orchestrator-only skill that teaches agents how to
+`cmd-slim` is an orchestrator-only skill that teaches agents how to
 configure the plugin itself: model presets, custom agents, agent prompts,
 `orchestratorPrompt` delegation hints, skills, MCP permissions, optional agents,
 and related OpenCode config files.
@@ -329,7 +329,7 @@ changes to take effect.
 Typical requests:
 
 ```text
-Tune my oh-my-opencode-slim models for lower cost.
+Tune my cmd-slim models for lower cost.
 Add a custom API reviewer agent.
 Make the Orchestrator more conservative about parallel writer agents.
 Help me configure MCP access for Explorer only.
@@ -345,7 +345,7 @@ This should apply on the next OpenCode run; restart OpenCode if you need it imme
 
 ## Skills Assignment
 
-Control which skills each agent can use in `~/.config/opencode/oh-my-opencode-slim.json` (or `.jsonc`):
+Control which skills each agent can use in `~/.config/opencode/cmd-slim.json` (or `.jsonc`):
 
 | Syntax | Meaning |
 |--------|---------|

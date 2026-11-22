@@ -121,7 +121,7 @@ beforeEach(() => {
   delete process.env.OH_MY_OPENCODE_SLIM_PRESET;
   const configDir = path.join(process.env.XDG_CONFIG_HOME, 'opencode');
   mkdirSync(configDir, { recursive: true });
-  writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '{}');
+  writeFileSync(path.join(configDir, 'cmd-slim.json'), '{}');
 });
 
 afterEach(() => {
@@ -840,14 +840,11 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'unattached-preset');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     const originalConfig = JSON.stringify({ preset: 'old' });
     writeFileSync(projectConfigPath, originalConfig);
     writeFileSync(
-      path.join(TEST_DIR, 'config', 'opencode', 'oh-my-opencode-slim.json'),
+      path.join(TEST_DIR, 'config', 'opencode', 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           old: { orchestrator: { model: 'old-model' } },
@@ -885,10 +882,7 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(
       projectConfigPath,
       `{
@@ -900,7 +894,7 @@ describe('CompanionManager', () => {
     const userConfigPath = path.join(
       path.join(TEST_DIR, 'config'),
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -970,17 +964,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'preset-ack-failure');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1044,10 +1035,7 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'preset-restart-fence');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     // Simulate a later manual edit after the request already applied.
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
@@ -1055,7 +1043,7 @@ describe('CompanionManager', () => {
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1125,11 +1113,7 @@ describe('CompanionManager', () => {
     mkdirSync(path.join(workspace, '.opencode'), { recursive: true });
     mkdirSync(path.join(worktree, '.opencode'), { recursive: true });
     writeFileSync(path.join(worktree, '.git'), 'gitdir: fixture');
-    const ancestorPath = path.join(
-      workspace,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const ancestorPath = path.join(workspace, '.opencode', 'cmd-slim.json');
     writeFileSync(
       ancestorPath,
       JSON.stringify({
@@ -1138,7 +1122,7 @@ describe('CompanionManager', () => {
       }),
     );
     writeFileSync(
-      path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(worktree, '.opencode', 'cmd-slim.json'),
       JSON.stringify({ preset: 'local' }),
     );
     const manager = new CompanionManager(
@@ -1184,7 +1168,7 @@ describe('CompanionManager', () => {
     mkdirSync(path.join(projectLocal, '.opencode'), { recursive: true });
     mkdirSync(projectInherited, { recursive: true });
     writeFileSync(
-      path.join(projectLocal, '.opencode', 'oh-my-opencode-slim.jsonc'),
+      path.join(projectLocal, '.opencode', 'cmd-slim.jsonc'),
       JSON.stringify({ preset: 'local' }),
     );
 
@@ -1192,7 +1176,7 @@ describe('CompanionManager', () => {
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1285,7 +1269,7 @@ describe('CompanionManager', () => {
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1321,9 +1305,7 @@ describe('CompanionManager', () => {
       'global-b',
     );
     expect(
-      existsSync(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.jsonc'),
-      ),
+      existsSync(path.join(projectDir, '.opencode', 'cmd-slim.jsonc')),
     ).toBe(false);
   });
 
@@ -1331,17 +1313,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'refresh-project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1376,17 +1355,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'ack-refresh-project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1445,17 +1421,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'malformed-project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1486,17 +1459,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'retired-mode-project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -1549,17 +1519,14 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'retired-limit-project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     writeFileSync(projectConfigPath, JSON.stringify({ preset: 'old' }));
 
     const userConfigPath = path.join(
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       userConfigPath,
@@ -2691,16 +2658,8 @@ describe('CompanionManager', () => {
     const closedDir = path.join(TEST_DIR, 'remembered');
     mkdirSync(path.join(liveDir, '.opencode'), { recursive: true });
     mkdirSync(path.join(closedDir, '.opencode'), { recursive: true });
-    const liveFile = path.join(
-      liveDir,
-      '.opencode',
-      'oh-my-opencode-slim.jsonc',
-    );
-    const closedFile = path.join(
-      closedDir,
-      '.opencode',
-      'oh-my-opencode-slim.jsonc',
-    );
+    const liveFile = path.join(liveDir, '.opencode', 'cmd-slim.jsonc');
+    const closedFile = path.join(closedDir, '.opencode', 'cmd-slim.jsonc');
     writeFileSync(liveFile, '{ "preset": "old" }');
     writeFileSync(
       closedFile,
@@ -2710,7 +2669,7 @@ describe('CompanionManager', () => {
       TEST_DIR,
       'config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     writeFileSync(
       globalPath,
@@ -2760,14 +2719,10 @@ describe('CompanionManager', () => {
   it('publishes the inherited selection after clearing an offline project override', () => {
     const closedDir = path.join(TEST_DIR, 'closed');
     mkdirSync(path.join(closedDir, '.opencode'), { recursive: true });
-    const configFile = path.join(
-      closedDir,
-      '.opencode',
-      'oh-my-opencode-slim.jsonc',
-    );
+    const configFile = path.join(closedDir, '.opencode', 'cmd-slim.jsonc');
     writeFileSync(configFile, '{ "preset": "local" }');
     writeFileSync(
-      path.join(TEST_DIR, 'config', 'opencode', 'oh-my-opencode-slim.json'),
+      path.join(TEST_DIR, 'config', 'opencode', 'cmd-slim.json'),
       JSON.stringify({
         preset: 'global',
         presets: {
@@ -2806,11 +2761,7 @@ describe('CompanionManager', () => {
   it('rejects unregistered offline target without modifying its JSONC', () => {
     const knownDir = path.join(TEST_DIR, 'unknown-target');
     mkdirSync(path.join(knownDir, '.opencode'), { recursive: true });
-    const targetFile = path.join(
-      knownDir,
-      '.opencode',
-      'oh-my-opencode-slim.jsonc',
-    );
+    const targetFile = path.join(knownDir, '.opencode', 'cmd-slim.jsonc');
     writeFileSync(targetFile, '{ "preset": "old" }');
     const manager = make('reject-relay', path.join(TEST_DIR, 'relay'));
     manager.onLoad();
@@ -2839,10 +2790,7 @@ describe('CompanionManager', () => {
     const projectDir = path.join(TEST_DIR, 'malformed-known');
     const projectConfigDir = path.join(projectDir, '.opencode');
     mkdirSync(projectConfigDir, { recursive: true });
-    const projectFile = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectFile = path.join(projectConfigDir, 'cmd-slim.jsonc');
     const original = '{ // Invalid project JSONC\\n "preset": }';
     writeFileSync(projectFile, original);
     const manager = make('malformed-relay', path.join(TEST_DIR, 'relay'));

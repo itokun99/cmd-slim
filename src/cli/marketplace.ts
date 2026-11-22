@@ -25,7 +25,7 @@ export type MarketplaceCommandIO = {
 
 function usage(): string {
   return [
-    'Usage: oh-my-opencode-slim marketplace <command> [target]',
+    'Usage: cmd-slim marketplace <command> [target]',
     `Commands: ${COMMANDS.join(', ')}`,
     'Targets are package IDs/selectors or bundle file paths as appropriate.',
     'enable/disable accept optional --user; default activation scope is project.',

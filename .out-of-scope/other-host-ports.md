@@ -1,6 +1,6 @@
 # Ports to Other Agent Hosts
 
-The upstream oh-my-opencode-slim project does not port or maintain versions
+The upstream cmd-slim project does not port or maintain versions
 for other agent hosts (for example, a Codex fork). Forking and reusing its
 ideas, agents, and prompts elsewhere is explicitly welcome.
 

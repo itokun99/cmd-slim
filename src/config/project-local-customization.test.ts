@@ -41,7 +41,7 @@ describe('Project-local customization - 15 core cases', () => {
     fs.mkdirSync(path.join(repository, '.git'), { recursive: true });
     fs.mkdirSync(worktree, { recursive: true });
     fs.writeFileSync(path.join(worktree, '.git'), 'gitdir: ignored-fixture');
-    const prompts = path.join(workspace, '.opencode', 'oh-my-opencode-slim');
+    const prompts = path.join(workspace, '.opencode', 'cmd-slim');
     fs.mkdirSync(path.join(prompts, 'team'), { recursive: true });
     fs.writeFileSync(path.join(prompts, 'oracle.md'), 'ancestor-root');
     fs.writeFileSync(
@@ -58,11 +58,7 @@ describe('Project-local customization - 15 core cases', () => {
       }),
     ).toEqual({ prompt: 'ancestor-preset', appendPrompt: 'ancestor-append' });
 
-    const localPrompts = path.join(
-      worktree,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const localPrompts = path.join(worktree, '.opencode', 'cmd-slim');
     fs.mkdirSync(localPrompts, { recursive: true });
     fs.writeFileSync(path.join(localPrompts, 'oracle.md'), 'local-root');
     expect(
@@ -90,17 +86,13 @@ describe('Project-local customization - 15 core cases', () => {
     const workspace = path.join(tempDir, 'workspace');
     const worktree = path.join(workspace, 'worktrees', 'feature');
     fs.mkdirSync(worktree, { recursive: true });
-    const userPrompts = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
-    const ancestorPrompts = path.join(
-      workspace,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const userPrompts = path.join(tempDir, 'opencode', 'cmd-slim');
+    const ancestorPrompts = path.join(workspace, '.opencode', 'cmd-slim');
     const siblingPrompts = path.join(
       workspace,
       'other',
       '.opencode',
-      'oh-my-opencode-slim',
+      'cmd-slim',
     );
     for (const directory of [userPrompts, ancestorPrompts, siblingPrompts]) {
       fs.mkdirSync(directory, { recursive: true });
@@ -125,7 +117,7 @@ describe('Project-local customization - 15 core cases', () => {
     const workspace = path.join(tempDir, 'workspace');
     const worktree = path.join(workspace, 'worktrees', 'feature');
     fs.mkdirSync(worktree, { recursive: true });
-    const prompts = path.join(workspace, '.opencode', 'oh-my-opencode-slim');
+    const prompts = path.join(workspace, '.opencode', 'cmd-slim');
     fs.mkdirSync(prompts, { recursive: true });
     fs.writeFileSync(
       path.join(prompts, 'oracle.md'),
@@ -144,7 +136,7 @@ describe('Project-local customization - 15 core cases', () => {
   });
 
   test('pre-rename librarian prompt files apply to explorer and warn once', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'librarian.md'), 'legacy prompt');
     fs.writeFileSync(
@@ -173,7 +165,7 @@ describe('Project-local customization - 15 core cases', () => {
   });
 
   test('explorer prompt files win over the pre-rename librarian files', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'explorer.md'), 'canonical prompt');
     fs.writeFileSync(path.join(userDir, 'librarian.md'), 'legacy prompt');
@@ -184,9 +176,9 @@ describe('Project-local customization - 15 core cases', () => {
   });
 
   test('local legacy prompt files take precedence over global canonical files', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const projectDir = path.join(tempDir, 'project');
-    const localDir = path.join(projectDir, '.opencode', 'oh-my-opencode-slim');
+    const localDir = path.join(projectDir, '.opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.mkdirSync(localDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'explorer.md'), 'global prompt');
@@ -215,16 +207,12 @@ describe('Project-local customization - 15 core cases', () => {
 
   // Test Case 1: Project prompt root beats user prompt root
   test('1. Project prompt root beats user prompt root', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'oracle.md'), 'user-oracle');
 
     const projectDir = path.join(tempDir, 'project');
-    const projectPromptDir = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const projectPromptDir = path.join(projectDir, '.opencode', 'cmd-slim');
     fs.mkdirSync(projectPromptDir, { recursive: true });
     fs.writeFileSync(
       path.join(projectPromptDir, 'oracle.md'),
@@ -238,11 +226,7 @@ describe('Project-local customization - 15 core cases', () => {
   // Test Case 2: Project preset prompt beats project root prompt
   test('2. Project preset prompt beats project root prompt', () => {
     const projectDir = path.join(tempDir, 'project');
-    const projectPromptDir = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const projectPromptDir = path.join(projectDir, '.opencode', 'cmd-slim');
     const projectPresetDir = path.join(projectPromptDir, 'test-preset');
     fs.mkdirSync(projectPresetDir, { recursive: true });
 
@@ -264,7 +248,7 @@ describe('Project-local customization - 15 core cases', () => {
 
   // Test Case 3: User preset prompt beats user root prompt when no project prompt exists
   test('3. User preset prompt beats user root prompt when no project prompt exists', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const userPresetDir = path.join(userDir, 'test-preset');
     fs.mkdirSync(userPresetDir, { recursive: true });
 
@@ -281,11 +265,7 @@ describe('Project-local customization - 15 core cases', () => {
   // Test Case 4: Replacement and append both apply together
   test('4. Replacement and append both apply together', () => {
     const projectDir = path.join(tempDir, 'project');
-    const projectPromptDir = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const projectPromptDir = path.join(projectDir, '.opencode', 'cmd-slim');
     fs.mkdirSync(projectPromptDir, { recursive: true });
 
     fs.writeFileSync(
@@ -334,7 +314,7 @@ describe('Project-local customization - 15 core cases', () => {
     };
 
     // User prompt file mock
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(
       path.join(userDir, 'oracle.md'),
@@ -360,7 +340,7 @@ describe('Project-local customization - 15 core cases', () => {
     };
 
     // User append file mock
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'oracle_append.md'), 'append content');
 
@@ -594,15 +574,11 @@ describe('Project-local customization - 15 core cases', () => {
   // Test Case 15: Docs examples match actual precedence
   test('15. Precedence chain: project preset -> project root -> user preset -> user root', () => {
     const userDir = path.join(tempDir, 'opencode');
-    const userPromptDir = path.join(userDir, 'oh-my-opencode-slim');
+    const userPromptDir = path.join(userDir, 'cmd-slim');
     const userPresetDir = path.join(userPromptDir, 'my-preset');
 
     const projectDir = path.join(tempDir, 'project');
-    const projectPromptDir = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim',
-    );
+    const projectPromptDir = path.join(projectDir, '.opencode', 'cmd-slim');
     const projectPresetDir = path.join(projectPromptDir, 'my-preset');
 
     fs.mkdirSync(userPresetDir, { recursive: true });

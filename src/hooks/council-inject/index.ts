@@ -39,7 +39,7 @@ import {
 import type { MessageTransformView } from '../message-transform-view';
 import { resolveView } from '../message-transform-view';
 
-export const COUNCIL_INJECT_METADATA_KEY = 'oh-my-opencode-slim.councilInject';
+export const COUNCIL_INJECT_METADATA_KEY = 'cmd-slim.councilInject';
 
 /**
  * Council trigger keywords across every supported language (English,

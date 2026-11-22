@@ -608,7 +608,7 @@ const NO_ROUTE_CONTINUATION =
 const FALLBACK_REPLAY_TAIL_MESSAGES = 50;
 
 const FALLBACK_IN_PROGRESS_KEY = Symbol.for(
-  'oh-my-opencode-slim.foreground-fallback.in-progress',
+  'cmd-slim.foreground-fallback.in-progress',
 );
 
 function getProcessFallbacksInProgress(): Set<string> {

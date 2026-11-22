@@ -10,7 +10,7 @@ The project intentionally keeps the core built-in agent roster slim and avoids p
 - Lock developers into an opinionated two-phase review loop (plan review and implementation review) that does not fit every project or task size.
 - Duplicate capabilities that users already have through custom agents or specialist prompts.
 
-The recommended pattern is creating a custom agent in `oh-my-opencode-slim.jsonc` (for example, `@reviewer` with read-only tool permissions and specific review guidelines). That gives developers the exact review boundary they want without forcing a new default agent or rigid workflow on the entire user base. Reusable review roles and workflow packs belong in the marketplace or community extensions rather than core plugin defaults.
+The recommended pattern is creating a custom agent in `cmd-slim.jsonc` (for example, `@reviewer` with read-only tool permissions and specific review guidelines). That gives developers the exact review boundary they want without forcing a new default agent or rigid workflow on the entire user base. Reusable review roles and workflow packs belong in the marketplace or community extensions rather than core plugin defaults.
 
 ## Prior requests
 

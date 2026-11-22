@@ -687,7 +687,7 @@ describe('preset inheritance', () => {
       fs.mkdirSync(userDir, { recursive: true });
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(userDir, 'oh-my-opencode-slim.json'),
+        path.join(userDir, 'cmd-slim.json'),
         JSON.stringify({
           presets: {
             shared: {
@@ -700,7 +700,7 @@ describe('preset inheritance', () => {
         }),
       );
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({
           preset: 'project',
           presets: {

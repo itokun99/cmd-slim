@@ -12,18 +12,18 @@ Run commands from the project directory. Bundle paths are resolved relative to
 the current working directory.
 
 ```sh
-oh-my-opencode-slim marketplace install author/package
-oh-my-opencode-slim marketplace import ./package.json
-oh-my-opencode-slim marketplace list
-oh-my-opencode-slim marketplace show author/package
-oh-my-opencode-slim marketplace verify [author/package]
-oh-my-opencode-slim marketplace enable author/package [--user]
-oh-my-opencode-slim marketplace disable author/package [--user]
-oh-my-opencode-slim marketplace update author/package
-oh-my-opencode-slim marketplace update-file ./package.json
-oh-my-opencode-slim marketplace uninstall author/package --global
-oh-my-opencode-slim marketplace status
-oh-my-opencode-slim marketplace request-reload
+cmd-slim marketplace install author/package
+cmd-slim marketplace import ./package.json
+cmd-slim marketplace list
+cmd-slim marketplace show author/package
+cmd-slim marketplace verify [author/package]
+cmd-slim marketplace enable author/package [--user]
+cmd-slim marketplace disable author/package [--user]
+cmd-slim marketplace update author/package
+cmd-slim marketplace update-file ./package.json
+cmd-slim marketplace uninstall author/package --global
+cmd-slim marketplace status
+cmd-slim marketplace request-reload
 ```
 
 Commands reject unknown options, missing targets, and extra arguments. `install`
@@ -65,8 +65,8 @@ Failed or incomplete inspections never become a cached success.
 from your project directory, then restart OpenCode:
 
 ```sh
-bunx oh-my-opencode-slim@latest marketplace install alvin/validator@1.0.0
-bunx oh-my-opencode-slim@latest marketplace enable alvin/validator
+bunx cmd-slim@latest marketplace install alvin/validator@1.0.0
+bunx cmd-slim@latest marketplace enable alvin/validator
 ```
 
 Validator runs established test, lint, typecheck, and build commands, keeps full
@@ -205,7 +205,7 @@ To customize the agent prompt, use the same global or project-local Markdown
 files as other OMOS agents:
 
 ```text
-.opencode/oh-my-opencode-slim/
+.opencode/cmd-slim/
 ├── chronicler.md          # replaces the marketplace prompt
 └── chronicler_append.md   # appends after the selected base prompt
 ```

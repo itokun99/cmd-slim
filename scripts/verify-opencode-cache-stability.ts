@@ -494,20 +494,17 @@ async function main() {
     mkdirSync(plugins, { recursive: true });
     const configNodeModules = path.join(config, 'node_modules');
     mkdirSync(configNodeModules, { recursive: true });
-    symlinkSync(
-      localPlugin.plugin,
-      path.join(configNodeModules, 'oh-my-opencode-slim'),
-    );
+    symlinkSync(localPlugin.plugin, path.join(configNodeModules, 'cmd-slim'));
     writeFileSync(
       path.join(config, 'package.json'),
       JSON.stringify({
         type: 'module',
-        dependencies: { 'oh-my-opencode-slim': `file:${localPlugin.plugin}` },
+        dependencies: { 'cmd-slim': `file:${localPlugin.plugin}` },
       }),
     );
     writeFileSync(
       path.join(plugins, 'load-plugin.js'),
-      "export { default } from 'oh-my-opencode-slim';\n",
+      "export { default } from 'cmd-slim';\n",
     );
     capture = await createCaptureServer(readPath);
     writeFileSync(

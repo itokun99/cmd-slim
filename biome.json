@@ -1,11 +1,7 @@
 {
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "files": {
-    "includes": [
-      "**",
-      "!oh-my-opencode-slim.schema.json",
-      "!openspec/changes/**/evidence"
-    ]
+    "includes": ["**", "!cmd-slim.schema.json", "!openspec/changes/**/evidence"]
   },
   "vcs": {
     "enabled": true,

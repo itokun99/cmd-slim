@@ -720,7 +720,7 @@ describe('readConfigState', () => {
       const configDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(configDir, { recursive: true });
       fs.writeFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({ agents: { oracle: { temperature: 5 } } }),
       );
 
@@ -737,7 +737,7 @@ describe('readConfigState', () => {
       const configDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(configDir, { recursive: true });
       fs.writeFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({ agents: { oracle: { model: 'valid/model' } } }),
       );
 
@@ -754,7 +754,7 @@ describe('readConfigState', () => {
       const configDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(configDir, { recursive: true });
       fs.writeFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({
           fallback: {
             enabled: true,
@@ -781,7 +781,7 @@ describe('readConfigState', () => {
       const configDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(configDir, { recursive: true });
       fs.writeFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({
           disabled_agents: 'explorer',
           agents: { oracle: { model: 'valid/model' } },
@@ -816,7 +816,7 @@ describe('readConfigState', () => {
       const configDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(configDir, { recursive: true });
       fs.writeFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({ compactSidebar: false }),
       );
 
@@ -2532,7 +2532,7 @@ describe('clickable sidebar sessions', () => {
     const projectDir = path.join(root, 'project');
     fs.mkdirSync(path.join(projectDir, '.opencode'), { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       '{invalid',
     );
     const restoreDataHome = withIsolatedDataHome(root);
@@ -2681,7 +2681,7 @@ describe('clickable sidebar sessions', () => {
     const projectDir = path.join(root, 'project');
     fs.mkdirSync(path.join(projectDir, '.opencode'), { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       '{invalid',
     );
     const restoreDataHome = withIsolatedDataHome(root);
@@ -2746,7 +2746,7 @@ describe('clickable sidebar sessions', () => {
       const projectDir = path.join(root, 'project');
       fs.mkdirSync(path.join(projectDir, '.opencode'), { recursive: true });
       fs.writeFileSync(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({ compactSidebar }),
       );
       const restoreDataHome = withIsolatedDataHome(root);
@@ -3397,7 +3397,7 @@ describe('clickable sidebar sessions', () => {
             recursive: true,
           });
           fs.writeFileSync(
-            path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+            path.join(projectDir, '.opencode', 'cmd-slim.json'),
             JSON.stringify({ compactSidebar }),
           );
           const restoreDataHome = withIsolatedDataHome(root);

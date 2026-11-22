@@ -3733,7 +3733,7 @@ describe('marketplace agent customization', () => {
     );
   };
 
-  const promptDir = '.opencode/oh-my-opencode-slim';
+  const promptDir = '.opencode/cmd-slim';
   const withProject = (
     files: Record<string, string>,
     use: (project: string) => void,
@@ -4784,7 +4784,7 @@ describe('legacy generated librarian MCP repair policy', () => {
     const tempDir = fs.mkdtempSync(
       path.join(os.tmpdir(), 'omos-legacy-librarian-mcps-'),
     );
-    const configPath = path.join(tempDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = path.join(tempDir, 'cmd-slim.jsonc');
     fs.writeFileSync(configPath, CONFIG_TEXT);
     // Keep agent prompt lookup off the machine's real user config directories.
     const originalEnv = {

@@ -2599,7 +2599,7 @@ describe('createSessionPromptBridge (native session.prompt hook)', () => {
     await bridge.handlePrompt(
       makePromptEvent({
         prompt: { text: '<system-reminder>wake</system-reminder>' },
-        metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+        metadata: { 'cmd-slim.internalInitiator': true },
       }),
     );
     expect(calls).toEqual([]); // deferred
@@ -2614,7 +2614,7 @@ describe('createSessionPromptBridge (native session.prompt hook)', () => {
         type: 'text',
         text: '<system-reminder>wake</system-reminder>',
         synthetic: true,
-        metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+        metadata: { 'cmd-slim.internalInitiator': true },
       },
     ]);
     expect(calls[0]?.agent).toBe('orchestrator');

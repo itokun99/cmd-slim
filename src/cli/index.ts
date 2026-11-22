@@ -17,7 +17,7 @@ export function parseArgs(args: string[]): InstallArgs {
     } else if (arg === '--companion' || arg.startsWith('--companion=')) {
       console.warn(
         'The --companion option was removed from install. ' +
-          'Run "bunx oh-my-opencode-slim companion install" instead.',
+          'Run "bunx cmd-slim companion install" instead.',
       );
     } else if (arg.startsWith('--preset=')) {
       const preset = arg.slice('--preset='.length);
@@ -46,13 +46,13 @@ export function parseArgs(args: string[]): InstallArgs {
 
 function printHelp(): void {
   console.log(`
-oh-my-opencode-slim installer
+cmd-slim installer
 
 Usage:
-  bunx oh-my-opencode-slim install [OPTIONS]
-  bunx oh-my-opencode-slim doctor [OPTIONS]
-  bunx oh-my-opencode-slim marketplace <command> [target]
-  bunx oh-my-opencode-slim companion install [--dry-run]
+  bunx cmd-slim install [OPTIONS]
+  bunx cmd-slim doctor [OPTIONS]
+  bunx cmd-slim marketplace <command> [target]
+  bunx cmd-slim companion install [--dry-run]
 
 Options:
   --preset=<name>        Active generated config preset (default: openai)
@@ -71,12 +71,12 @@ OpenAI is active unless --preset selects another generated preset.
 For the full config reference, see docs/configuration.md.
 
 Examples:
-  bunx oh-my-opencode-slim install
-  bunx oh-my-opencode-slim install --no-tui
-  bunx oh-my-opencode-slim install --preset=opencode-go
-  bunx oh-my-opencode-slim install --reset
-  bunx oh-my-opencode-slim doctor
-  bunx oh-my-opencode-slim companion install
+  bunx cmd-slim install
+  bunx cmd-slim install --no-tui
+  bunx cmd-slim install --preset=opencode-go
+  bunx cmd-slim install --reset
+  bunx cmd-slim doctor
+  bunx cmd-slim companion install
 `);
 }
 

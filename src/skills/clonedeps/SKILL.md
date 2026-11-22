@@ -108,9 +108,9 @@ never duplicate entries or modify unrelated rules. This keeps cloned artifacts
 out of git.
 
 ```gitignore
-# BEGIN oh-my-opencode-slim clonedeps
+# BEGIN cmd-slim clonedeps
 .slim/clonedeps/repos/
-# END oh-my-opencode-slim clonedeps
+# END cmd-slim clonedeps
 ```
 
 Read cloned sources by their absolute path.

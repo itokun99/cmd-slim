@@ -2357,7 +2357,7 @@ function assertSupportedV2Host(ctx: V2Context): void {
   }
   if (classification === 'unsupported') {
     throw new Error(
-      `OpenCode ${version} is unsupported: oh-my-opencode-slim requires OpenCode ${MINIMUM_OPENCODE_VERSION} or newer. Update with npm install -g @opencode/cli@latest.`,
+      `OpenCode ${version} is unsupported: cmd-slim requires OpenCode ${MINIMUM_OPENCODE_VERSION} or newer. Update with npm install -g @opencode/cli@latest.`,
     );
   }
 }
@@ -2468,7 +2468,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
       });
     } catch (err) {
       log('[v2] FATAL: v1 factory init failed', String(err));
-      console.error('[oh-my-opencode-slim][v2] factory init failed:', err);
+      console.error('[cmd-slim][v2] factory init failed:', err);
       eventDirectoryScope.release();
       throw err;
     }
@@ -3250,7 +3250,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
                   }
                   if (legacy.manifestUnreadable) {
                     log(
-                      '[v2] legacy skills manifest unreadable — stale copies may shadow registrations; remove ~/.config/opencode/.oh-my-opencode-slim manually',
+                      '[v2] legacy skills manifest unreadable — stale copies may shadow registrations; remove ~/.config/opencode/.cmd-slim manually',
                     );
                   }
                 } catch (err) {
@@ -4143,7 +4143,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
       // would look like a successful load with an empty session.
       if (disposers.length === 0) {
         console.error(
-          '[oh-my-opencode-slim][v2] WARNING: no bridges registered — ' +
+          '[cmd-slim][v2] WARNING: no bridges registered — ' +
             'the plugin loaded but registered nothing. Check the plugin log.',
         );
         log('[v2] health check: zero bridges registered');
@@ -4228,7 +4228,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
         '[v2] FATAL: setup failed after factory init',
         causes.join('\ncaused by: '),
       );
-      console.error('[oh-my-opencode-slim][v2] setup failed:', err);
+      console.error('[cmd-slim][v2] setup failed:', err);
       // Best-effort abort-path cleanup: LIFO over the saved disposers,
       // each isolated so a failing disposer cannot mask the original
       // error, then the v1 dispose hook, then rethrow unchanged.

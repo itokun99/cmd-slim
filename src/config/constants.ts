@@ -7,7 +7,7 @@ export const AGENT_ALIASES: Record<string, string> = {
 };
 
 /** Package/plugin id shared by the server entry and the TUI entries. */
-export const PLUGIN_ID = 'oh-my-opencode-slim';
+export const PLUGIN_ID = 'cmd-slim';
 
 /** OpenCode built-in subagents slim replaces; disabled at runtime (#1582). */
 export const BUILTIN_OPENCODE_SUBAGENTS_TO_DISABLE = [
@@ -46,7 +46,7 @@ export const PROTECTED_AGENTS = new Set(['orchestrator', 'councillor']);
 /**
  * Default models for each agent.
  * All set to undefined so agents follow the global/session model.
- * Users can override per-agent via oh-my-opencode-slim.json agents.<name>.model.
+ * Users can override per-agent via cmd-slim.json agents.<name>.model.
  */
 export const DEFAULT_MODELS: Record<AgentName, string | undefined> = {
   orchestrator: undefined,

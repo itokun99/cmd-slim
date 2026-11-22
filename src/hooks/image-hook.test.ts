@@ -228,13 +228,7 @@ describe('processImageAttachments routing', () => {
 
     expect(readFileSync(gitignorePath(workDir), 'utf8')).toBe('*\n');
     expect(
-      existsSync(
-        path.join(
-          workDir,
-          '.opencode',
-          '.gitignore.oh-my-opencode-slim-legacy',
-        ),
-      ),
+      existsSync(path.join(workDir, '.opencode', '.gitignore.cmd-slim-legacy')),
     ).toBe(false);
   });
 

@@ -17,12 +17,7 @@ let previousXdgConfigHome: string | undefined;
 let previousPresetEnv: string | undefined;
 
 function userConfigPath(): string {
-  return path.join(
-    tempDir,
-    'xdg-config',
-    'opencode',
-    'oh-my-opencode-slim.json',
-  );
+  return path.join(tempDir, 'xdg-config', 'opencode', 'cmd-slim.json');
 }
 
 function writeUserConfig(config: Record<string, unknown>): void {
@@ -108,7 +103,7 @@ describe('presetListFeedback', () => {
     const project = path.join(tempDir, 'project');
     fs.mkdirSync(path.join(project, '.opencode'), { recursive: true });
     fs.writeFileSync(
-      path.join(project, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(project, '.opencode', 'cmd-slim.json'),
       JSON.stringify({ presets: { deep: { fixer: { model: 'test/deep' } } } }),
     );
 
@@ -165,11 +160,7 @@ describe('presetListFeedback', () => {
       preset: 'fast',
       presets: { fast: { fixer: { model: 'test/fast' } } },
     });
-    const configFile = path.join(
-      tempDir,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const configFile = path.join(tempDir, '.opencode', 'cmd-slim.json');
     fs.mkdirSync(path.dirname(configFile), { recursive: true });
     const config = JSON.stringify({
       preset: 'deep',
@@ -220,7 +211,7 @@ describe('presetListFeedback', () => {
         applyToSession: async () => boundState('ses_caller', 'fast'),
       }),
     ).toBe(
-      'Session team: not bound yet. Global default: (none). Effective default: (none). No presets configured. Define presets in oh-my-opencode-slim.jsonc.',
+      'Session team: not bound yet. Global default: (none). Effective default: (none). No presets configured. Define presets in cmd-slim.jsonc.',
     );
   });
 });

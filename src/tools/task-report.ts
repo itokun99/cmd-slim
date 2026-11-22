@@ -115,7 +115,7 @@ export function createTaskReportTool(options: {
         '</subagent-update>',
       ].join('\n');
       const text = `${message}\n${SLIM_INTERNAL_INITIATOR_MARKER}`;
-      const description = 'oh-my-opencode-slim internal initiator';
+      const description = 'cmd-slim internal initiator';
 
       if (options.isDisposed?.()) throw new Error('Plugin is disposing');
 

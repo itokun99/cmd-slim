@@ -128,14 +128,14 @@ async function appLog(
 ): Promise<void> {
   try {
     await ctx.client.app.log({
-      body: { service: 'oh-my-opencode-slim', level, message },
+      body: { service: 'cmd-slim', level, message },
     });
   } catch {
     // client.app.log may deadlock or be unavailable; stderr is the
     // fallback
     const prefix =
       level === 'error' ? 'ERROR' : level === 'warn' ? 'WARN' : 'INFO';
-    console.error(`[oh-my-opencode-slim] ${prefix}: ${message}`);
+    console.error(`[cmd-slim] ${prefix}: ${message}`);
   }
 }
 
@@ -614,7 +614,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
     for (const warning of startupConfigSnapshot.warnings) {
       log('[plugin] config warning', warning);
       console.warn(
-        `[oh-my-opencode-slim] ${warning.path}: ${warning.message}`,
+        `[cmd-slim] ${warning.path}: ${warning.message}`,
         warning.formatted ?? '',
       );
     }
@@ -963,7 +963,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
     await appLog(
       ctx,
       'error',
-      `INIT FAILED: ${String(err)}. Report at github.com/alvinunreal/oh-my-opencode-slim/issues/310`,
+      `INIT FAILED: ${String(err)}. Report at github.com/itokun99/cmd-slim/issues/310`,
     );
     throw err;
   }
@@ -1310,7 +1310,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
       `  mcps:   ${mcpCount} (expected >=${mcpThreshold})`,
       'This usually means a dependency failed to resolve (jsdom, etc).',
       'If you recently updated opencode, see:',
-      '  github.com/alvinunreal/oh-my-opencode-slim/issues/310',
+      '  github.com/itokun99/cmd-slim/issues/310',
     ].join('\n');
     log(`[plugin] WARN: ${msg}`);
     await appLog(ctx, 'warn', msg);
@@ -1693,7 +1693,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
 
   const hooks = {
     registryBridge,
-    name: 'oh-my-opencode-slim',
+    name: 'cmd-slim',
     // v2-only extension hook: re-read the plugin config and resolve the
     // inference/runtime profiles for new child sessions + the sidebar.
     // Consumed by src/v2/setup.ts.

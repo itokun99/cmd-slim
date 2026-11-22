@@ -51,7 +51,7 @@ src/evals/results/
 .claude/
 .ignore
 opencode
-oh-my-opencode
+cmd-slim
 opencode.jsonc
 
 # AI Memory
@@ -91,14 +91,14 @@ wheels/
 *.egg
 captures/
 
-# BEGIN oh-my-opencode-slim clonedeps
+# BEGIN cmd-slim clonedeps
 .slim/clonedeps/repos/
-# END oh-my-opencode-slim clonedeps
+# END cmd-slim clonedeps
 
-# BEGIN oh-my-opencode-slim worktrees
+# BEGIN cmd-slim worktrees
 .slim/worktrees/
 .slim/worktrees.json
-# END oh-my-opencode-slim worktrees
+# END cmd-slim worktrees
 
 # Deepwork session artifacts
 .slim/deepwork/

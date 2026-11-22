@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Cold-loading verification for oh-my-opencode-slim.
+ * Cold-loading verification for cmd-slim.
  *
  * Drives the built dist artifact (dist/server/index.js, falling back to
  * dist/index.js) through isolated single-feature configurations, one
@@ -353,7 +353,7 @@ class CaseWorkspace {
       mkdirSync(dir, { recursive: true });
     }
     writeFileSync(
-      path.join(this.configDir, 'oh-my-opencode-slim.json'),
+      path.join(this.configDir, 'cmd-slim.json'),
       `${JSON.stringify(config, null, 2)}\n`,
     );
   }
@@ -383,7 +383,7 @@ class CaseWorkspace {
       XDG_CACHE_HOME: path.join(this.root, 'cache'),
       XDG_DATA_HOME: path.join(this.root, 'data'),
       XDG_STATE_HOME: path.join(this.root, 'state'),
-      OMOS_PROBE_DIRECTORY: this.directory,
+      CMD_SLIM_PROBE_DIRECTORY: this.directory,
       ...extra,
     };
   }

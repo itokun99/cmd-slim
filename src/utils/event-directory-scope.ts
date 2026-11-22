@@ -17,7 +17,7 @@
 import { getGlobalStore } from './global-store';
 import { isRecord } from './guards';
 
-const LIVE_DIRECTORIES_KEY = 'oh-my-opencode-slim.live-directories';
+const LIVE_DIRECTORIES_KEY = 'cmd-slim.live-directories';
 const MAX_TRACKED_SESSIONS = 512;
 
 /** Trim trailing separators so `/a/b` and `/a/b/` compare equal. */

@@ -536,7 +536,7 @@ describe('v2 client shim delegation', () => {
       i: {
         sessionID: 'ses_1',
         delivery: 'queue',
-        metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+        metadata: { 'cmd-slim.internalInitiator': true },
       },
     });
     expect((seq[0].i as { text: string }).text).toContain(
@@ -590,10 +590,10 @@ describe('v2 client shim delegation', () => {
       sessionID: 'ses_1',
       delivery: 'queue',
       resume: true,
-      metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+      metadata: { 'cmd-slim.internalInitiator': true },
     });
     expect((seq[0].i as { metadata?: unknown }).metadata).toEqual({
-      'oh-my-opencode-slim.internalInitiator': true,
+      'cmd-slim.internalInitiator': true,
     });
     expect(typeof (seq[0].i as { description?: unknown }).description).toBe(
       'string',
@@ -639,7 +639,7 @@ describe('v2 client shim delegation', () => {
     const metadata = (seq[0].i as { metadata: Record<string, unknown> })
       .metadata;
     expect(metadata).toEqual({
-      'oh-my-opencode-slim.internalInitiator': true,
+      'cmd-slim.internalInitiator': true,
     });
   });
 
@@ -772,7 +772,7 @@ describe('v2 client shim delegation', () => {
     expect(seq[0].i).toMatchObject({
       sessionID: 'ses_1',
       delivery: 'steer',
-      metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+      metadata: { 'cmd-slim.internalInitiator': true },
     });
     expect((seq[0].i as { text: string }).text).toContain(
       'analyze this screenshot',
@@ -1527,7 +1527,7 @@ describe('v2 client shim foreground-fallback integration', () => {
       },
     ];
     const metadata = {
-      'oh-my-opencode-slim.internalInitiator': true,
+      'cmd-slim.internalInitiator': true,
       'example.fence': fences,
     };
     const input = buildPluginInput(
@@ -1843,7 +1843,7 @@ describe('v2 client shim degradation notices (one-time per process)', () => {
           '/' +
           readdirSync(process.env.OPENCODE_LOG_DIR).find(
             (entry) =>
-              entry.startsWith('oh-my-opencode-slim.') &&
+              entry.startsWith('cmd-slim.') &&
               entry.endsWith('-' + process.pid + '.log'),
           ),
         'utf8',
@@ -1873,7 +1873,7 @@ describe('v2 client shim degradation notices (one-time per process)', () => {
         ).href,
         LOG_FILE_PATH: path.join(
           logDir,
-          'oh-my-opencode-slim.client-shim-degradation.log',
+          'cmd-slim.client-shim-degradation.log',
         ),
       },
       stdout: 'pipe',

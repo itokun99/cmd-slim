@@ -12,8 +12,7 @@ describe('logger', () => {
     fs
       .readdirSync(dir)
       .filter(
-        (entry) =>
-          entry.startsWith('oh-my-opencode-slim.') && entry.endsWith('.log'),
+        (entry) => entry.startsWith('cmd-slim.') && entry.endsWith('.log'),
       );
 
   beforeEach(() => {
@@ -44,7 +43,7 @@ describe('logger', () => {
 
     const files = logFiles(tmpDir);
     expect(files).toHaveLength(1);
-    expect(files[0]).toMatch(/^oh-my-opencode-slim\.\d{8}T\d{6}-\d+\.log$/);
+    expect(files[0]).toMatch(/^cmd-slim\.\d{8}T\d{6}-\d+\.log$/);
   });
 
   test("initLogger('tui') tags the client log file", () => {
@@ -53,7 +52,7 @@ describe('logger', () => {
 
     const files = logFiles(tmpDir);
     expect(files).toHaveLength(1);
-    expect(files[0]).toMatch(/^oh-my-opencode-slim\.tui-\d{8}T\d{6}-\d+\.log$/);
+    expect(files[0]).toMatch(/^cmd-slim\.tui-\d{8}T\d{6}-\d+\.log$/);
   });
 
   test('re-initializing in the same log directory reuses the file', async () => {
@@ -320,7 +319,7 @@ describe('logger', () => {
   });
 
   test('cleanup deletes files older than 7 days', () => {
-    const oldFileName = 'oh-my-opencode-slim.20260301T000000.log';
+    const oldFileName = 'cmd-slim.20260301T000000.log';
     const oldPath = path.join(tmpDir, oldFileName);
     fs.writeFileSync(oldPath, 'old log\n');
 
@@ -336,7 +335,7 @@ describe('logger', () => {
   });
 
   test('cleanup preserves recent files', () => {
-    const recentFileName = 'oh-my-opencode-slim.20260415T000000.log';
+    const recentFileName = 'cmd-slim.20260415T000000.log';
     const recentPath = path.join(tmpDir, recentFileName);
     fs.writeFileSync(recentPath, 'recent log\n');
 
@@ -347,13 +346,13 @@ describe('logger', () => {
   });
 
   test('cleanup with mixed-age files deletes only old ones', () => {
-    const oldFileName = 'oh-my-opencode-slim.old.log';
+    const oldFileName = 'cmd-slim.old.log';
     const oldPath = path.join(tmpDir, oldFileName);
     fs.writeFileSync(oldPath, 'old log\n');
     const eightDaysAgo = Date.now() - 8 * 24 * 60 * 60 * 1000;
     fs.utimesSync(oldPath, new Date(eightDaysAgo), new Date(eightDaysAgo));
 
-    const recentFileName = 'oh-my-opencode-slim.recent.log';
+    const recentFileName = 'cmd-slim.recent.log';
     const recentPath = path.join(tmpDir, recentFileName);
     fs.writeFileSync(recentPath, 'recent log\n');
 

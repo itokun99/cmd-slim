@@ -4,8 +4,7 @@ import { parseTaskStatusOutput } from './task';
 export const SLIM_INTERNAL_INITIATOR_MARKER =
   '<!-- SLIM_INTERNAL_INITIATOR -->';
 
-export const INTERNAL_INITIATOR_METADATA_KEY =
-  'oh-my-opencode-slim.internalInitiator';
+export const INTERNAL_INITIATOR_METADATA_KEY = 'cmd-slim.internalInitiator';
 
 /**
  * OpenCode v1's native background-task notifier submits an untagged

@@ -56,20 +56,18 @@ describe('paths', () => {
 
   test('getLiteConfig() returns correct path', () => {
     process.env.XDG_CONFIG_HOME = '/tmp/xdg-config';
-    expect(getLiteConfig()).toBe(
-      '/tmp/xdg-config/opencode/oh-my-opencode-slim.json',
-    );
+    expect(getLiteConfig()).toBe('/tmp/xdg-config/opencode/cmd-slim.json');
   });
 
   test('getLiteConfig() respects OPENCODE_CONFIG_DIR', () => {
     process.env.OPENCODE_CONFIG_DIR = '/custom/directory';
-    expect(getLiteConfig()).toBe('/custom/directory/oh-my-opencode-slim.json');
+    expect(getLiteConfig()).toBe('/custom/directory/cmd-slim.json');
   });
 
   test('selects the last OpenCode file defining plugin and prefers JSONC otherwise', () => {
     const dir = mkdtempSync(join(tmpdir(), 'opencode-paths-'));
     process.env.OPENCODE_CONFIG_DIR = dir;
-    for (const name of ['opencode', 'oh-my-opencode-slim']) {
+    for (const name of ['opencode', 'cmd-slim']) {
       writeFileSync(join(dir, `${name}.json`), '{}');
       writeFileSync(join(dir, `${name}.jsonc`), '{}');
     }
@@ -80,9 +78,7 @@ describe('paths', () => {
     writeFileSync(join(dir, 'opencode.json'), '{}');
     writeFileSync(join(dir, 'opencode.jsonc'), '{}');
     expect(getExistingConfigPath()).toBe(join(dir, 'opencode.jsonc'));
-    expect(getExistingLiteConfigPath()).toBe(
-      join(dir, 'oh-my-opencode-slim.jsonc'),
-    );
+    expect(getExistingLiteConfigPath()).toBe(join(dir, 'cmd-slim.jsonc'));
     rmSync(dir, { recursive: true, force: true });
   });
 

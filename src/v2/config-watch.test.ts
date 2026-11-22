@@ -105,21 +105,13 @@ describe('getPluginConfigCandidates', () => {
     const nested = path.join(env.projectDir, '.slim', 'worktrees', 'feature');
     const candidates = getPluginConfigCandidates(nested);
     expect(candidates).toContain(
-      path.join(env.projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(env.projectDir, '.opencode', 'cmd-slim.json'),
     );
     expect(candidates).toContain(
-      path.join(
-        path.dirname(env.projectDir),
-        '.opencode',
-        'oh-my-opencode-slim.jsonc',
-      ),
+      path.join(path.dirname(env.projectDir), '.opencode', 'cmd-slim.jsonc'),
     );
     expect(candidates).toContain(
-      path.join(
-        path.parse(nested).root,
-        '.opencode',
-        'oh-my-opencode-slim.json',
-      ),
+      path.join(path.parse(nested).root, '.opencode', 'cmd-slim.json'),
     );
   });
 
@@ -127,16 +119,16 @@ describe('getPluginConfigCandidates', () => {
     const candidates = getPluginConfigCandidates(env.projectDir);
     const userJsonc = path.join(
       path.dirname(env.userConfigPath),
-      'oh-my-opencode-slim.jsonc',
+      'cmd-slim.jsonc',
     );
 
     expect(candidates).toContain(env.userConfigPath);
     expect(candidates).toContain(userJsonc);
     expect(candidates).toContain(
-      path.join(env.projectDir, '.opencode', 'oh-my-opencode-slim.jsonc'),
+      path.join(env.projectDir, '.opencode', 'cmd-slim.jsonc'),
     );
     expect(candidates).toContain(
-      path.join(env.projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(env.projectDir, '.opencode', 'cmd-slim.json'),
     );
     // All candidates are enumerated regardless of existence; only the
     // project-scoped pair is guaranteed absent in this fixture.
@@ -153,7 +145,7 @@ describe('watchPluginConfigFiles scheduling', () => {
   test('refreshes when an inherited project config changes', async () => {
     const configDir = path.join(env.projectDir, '.opencode');
     fs.mkdirSync(configDir);
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(configPath, '{}');
     const nested = path.join(env.projectDir, '.slim', 'worktrees', 'feature');
     fs.mkdirSync(nested, { recursive: true });
@@ -172,7 +164,7 @@ describe('watchPluginConfigFiles scheduling', () => {
       const listener = seamListener(seam, configDir);
       expect(listener).toBeDefined();
       fs.writeFileSync(configPath, '{"preset":"inherited"}');
-      listener?.('change', 'oh-my-opencode-slim.json');
+      listener?.('change', 'cmd-slim.json');
       await waitFor(() => calls === 1);
     } finally {
       await watcher.dispose();
@@ -197,9 +189,9 @@ describe('watchPluginConfigFiles scheduling', () => {
         // The candidate's nearest existing ancestor plus its parent are bound.
         const configListener = seamListener(seam, env.configHome);
         expect(configListener).toBeDefined();
-        configListener?.('change', 'oh-my-opencode-slim.json');
+        configListener?.('change', 'cmd-slim.json');
         await wait(10);
-        configListener?.('change', 'oh-my-opencode-slim.json');
+        configListener?.('change', 'cmd-slim.json');
 
         await wait(120);
         expect(calls()).toBe(1);
@@ -226,12 +218,12 @@ describe('watchPluginConfigFiles scheduling', () => {
         },
       },
       async ({ seam, calls }) => {
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('change', 'cmd-slim.json');
         await waitFor(() => calls() === 1);
 
         // Event while the first refresh is blocked: its debounce timer fires
         // during the run, leaving dirty+ready for one trailing run.
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('change', 'cmd-slim.json');
         await wait(60);
         expect(calls()).toBe(1);
 
@@ -254,7 +246,7 @@ describe('watchPluginConfigFiles scheduling', () => {
 
         // The sibling .jsonc variant is a valid config path (the loader
         // prefers it over .json), so it must trigger a refresh.
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.jsonc');
+        seamListener(seam)?.('change', 'cmd-slim.jsonc');
         await wait(60);
         expect(calls()).toBe(1);
       },
@@ -271,7 +263,7 @@ describe('watchPluginConfigFiles scheduling', () => {
     await watcher.dispose();
 
     expect(seam.closedCount()).toBe(seam.dirs.length);
-    seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+    seamListener(seam)?.('change', 'cmd-slim.json');
     await wait(60);
     expect(calls()).toBe(0);
   });
@@ -281,7 +273,7 @@ describe('watchPluginConfigFiles scheduling', () => {
     await withWatch(
       { debounceMs: 40, resolvePaths: () => [env.userConfigPath] },
       async ({ seam, watcher, calls }) => {
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('change', 'cmd-slim.json');
         await watcher.dispose();
         await wait(80);
         expect(calls()).toBe(0);
@@ -310,11 +302,11 @@ describe('watchPluginConfigFiles scheduling', () => {
         },
       },
       async ({ seam, watcher, calls }) => {
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('change', 'cmd-slim.json');
         await waitFor(() => calls() === 1);
         // A second event would normally queue a trailing run; disposal must
         // suppress it.
-        seamListener(seam)?.('change', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('change', 'cmd-slim.json');
         const disposal = watcher.dispose();
         release?.();
         await disposal;
@@ -359,8 +351,8 @@ describe('watchPluginConfigFiles scheduling', () => {
       expect(seam.dirs).toContain(customDir);
 
       // A config write inside the newly bound directory refreshes.
-      fs.writeFileSync(path.join(customDir, 'oh-my-opencode-slim.json'), '{}');
-      seamListener(seam, customDir)?.('change', 'oh-my-opencode-slim.json');
+      fs.writeFileSync(path.join(customDir, 'cmd-slim.json'), '{}');
+      seamListener(seam, customDir)?.('change', 'cmd-slim.json');
       await waitFor(() => calls() === 1);
     });
   });
@@ -377,11 +369,8 @@ describe('watchPluginConfigFiles scheduling', () => {
       seamListener(seam, env.projectDir)?.('rename', 'xdg home');
       expect(seam.dirs).toContain(xdgOpenCode);
 
-      fs.writeFileSync(
-        path.join(xdgOpenCode, 'oh-my-opencode-slim.json'),
-        '{}',
-      );
-      seamListener(seam, xdgOpenCode)?.('change', 'oh-my-opencode-slim.json');
+      fs.writeFileSync(path.join(xdgOpenCode, 'cmd-slim.json'), '{}');
+      seamListener(seam, xdgOpenCode)?.('change', 'cmd-slim.json');
       await waitFor(() => calls() === 1);
     });
   });
@@ -389,7 +378,7 @@ describe('watchPluginConfigFiles scheduling', () => {
   test('observes deletion of an existing config directory from its parent watch', async () => {
     const opencodeDir = path.join(env.projectDir, '.opencode');
     fs.mkdirSync(opencodeDir, { recursive: true });
-    fs.writeFileSync(path.join(opencodeDir, 'oh-my-opencode-slim.json'), '{}');
+    fs.writeFileSync(path.join(opencodeDir, 'cmd-slim.json'), '{}');
     await withWatch({}, async ({ seam, calls }) => {
       expect(seam.dirs).toContain(opencodeDir);
       // The parent watch makes the directory's own deletion observable.
@@ -422,7 +411,7 @@ describe('watchPluginConfigFiles scheduling', () => {
       { resolvePaths: () => [env.userConfigPath] },
       async ({ seam, calls }) => {
         fs.rmSync(env.userConfigPath, { force: true });
-        seamListener(seam)?.('rename', 'oh-my-opencode-slim.json');
+        seamListener(seam)?.('rename', 'cmd-slim.json');
         await waitFor(() => calls() === 1);
         expect(calls()).toBe(1);
       },
@@ -447,11 +436,8 @@ describe('watchPluginConfigFiles scheduling', () => {
       // A write inside the newly bound directory refreshes through the new
       // listener.
       const opencodeListener = seamListener(seam, opencodeDir);
-      fs.writeFileSync(
-        path.join(opencodeDir, 'oh-my-opencode-slim.jsonc'),
-        '{}',
-      );
-      opencodeListener?.('change', 'oh-my-opencode-slim.jsonc');
+      fs.writeFileSync(path.join(opencodeDir, 'cmd-slim.jsonc'), '{}');
+      opencodeListener?.('change', 'cmd-slim.jsonc');
       await waitFor(() => calls() === 2);
     });
   });
@@ -461,7 +447,7 @@ describe('watchPluginConfigFiles scheduling', () => {
     await withWatch(
       { resolvePaths: () => [env.userConfigPath] },
       async ({ seam, calls }) => {
-        seamListener(seam)?.('rename', 'oh-my-opencode-slim.jsonc');
+        seamListener(seam)?.('rename', 'cmd-slim.jsonc');
         await waitFor(() => calls() === 1);
         expect(calls()).toBe(1);
       },

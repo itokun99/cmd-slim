@@ -211,7 +211,7 @@ function emitMultiplexerDiagnostic(
     return;
   }
   emittedMultiplexerDiagnostics.add(kind);
-  console.warn(`[oh-my-opencode-slim] ${message}`);
+  console.warn(`[cmd-slim] ${message}`);
 }
 
 function isPlainConfigObject(value: unknown): value is Record<string, unknown> {
@@ -640,7 +640,7 @@ export function resetBackgroundJobsDiagnostics(): void {
 function emitBackgroundJobsDiagnostic(message: string): void {
   if (backgroundJobsDiagnosticEmitted) return;
   backgroundJobsDiagnosticEmitted = true;
-  console.warn(`[oh-my-opencode-slim] ${message}`);
+  console.warn(`[cmd-slim] ${message}`);
 }
 
 /** Issue #1291: drop invalid `backgroundJobs` keys instead of rejecting the whole config layer. */

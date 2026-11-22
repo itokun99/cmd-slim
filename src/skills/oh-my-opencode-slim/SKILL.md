@@ -1,11 +1,11 @@
 ---
-name: oh-my-opencode-slim
-description: Configure and improve oh-my-opencode-slim for the current user. Use when users want to tune agents, models, prompts, custom agents, skills, MCPs, presets, or plugin behavior. Also use when recurring workflow friction suggests a safe config or prompt improvement.
+name: cmd-slim
+description: Configure and improve cmd-slim for the current user. Use when users want to tune agents, models, prompts, custom agents, skills, MCPs, presets, or plugin behavior. Also use when recurring workflow friction suggests a safe config or prompt improvement.
 ---
 
-# oh-my-opencode-slim Configuration Skill
+# cmd-slim Configuration Skill
 
-You help users configure and safely improve oh-my-opencode-slim, including
+You help users configure and safely improve cmd-slim, including
 small prompt/config changes that make future runs better.
 
 ## Command Code Host Boundary
@@ -27,7 +27,7 @@ For an OpenCode session, continue with the OpenCode-specific procedures below.
 
 Use when the user asks about, or a session reveals repeatable friction in:
 
-- plugin config (`oh-my-opencode-slim.json[c]`), presets, models/variants
+- plugin config (`cmd-slim.json[c]`), presets, models/variants
 - delegation behavior, specialist prompts, custom agents (`agents.<name>`)
 - skills, MCPs, tool access, disabled agents; background/multiplexer/deepwork
 
@@ -35,8 +35,8 @@ Suggest config changes only for recurring behavior, not one-offs.
 
 ## Files
 
-- User config: `~/.config/opencode/oh-my-opencode-slim.jsonc` (preferred) or `.json`; project override: `<project>/.opencode/oh-my-opencode-slim.json`.
-- Prompt tuning: `~/.config/opencode/oh-my-opencode-slim/{agent}[_append].md` (prefer `_append.md`; preset variant under `{preset}/`).
+- User config: `~/.config/opencode/cmd-slim.jsonc` (preferred) or `.json`; project override: `<project>/.opencode/cmd-slim.json`.
+- Prompt tuning: `~/.config/opencode/cmd-slim/{agent}[_append].md` (prefer `_append.md`; preset variant under `{preset}/`).
 - Skill shadow: `~/.config/opencode/skills/<skill-name>/SKILL.md` shadows the bundled skill.
 - Agent names: `orchestrator|oracle|explorer|designer|fixer|observer|council`.
 
@@ -56,7 +56,7 @@ Important schema boundary:
   `designer`, `fixer`, `observer`, `council`) can set models, variants, skills,
   MCPs, options, and display names in config.
 - Built-in agent `prompt` and `orchestratorPrompt` fields are **not** supported
-  in `oh-my-opencode-slim.json[c]`; use markdown prompt override files instead.
+  in `cmd-slim.json[c]`; use markdown prompt override files instead.
 - Unknown keys under top-level `agents` are custom agents. Custom agents may use
   `prompt` and `orchestratorPrompt` directly in config.
 

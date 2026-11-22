@@ -14,7 +14,7 @@ import { dropDefaultedRequired } from '../src/config/schema-json';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = join(__dirname, '..');
-const outputPath = join(rootDir, 'oh-my-opencode-slim.schema.json');
+const outputPath = join(rootDir, 'cmd-slim.schema.json');
 
 const schema = z.toJSONSchema(PluginConfigSchema, {
   // Use 'input' so defaulted fields are optional in the schema,
@@ -25,9 +25,8 @@ const schema = z.toJSONSchema(PluginConfigSchema, {
 const jsonSchema = {
   ...schema,
   $schema: 'https://json-schema.org/draft/2020-12/schema',
-  title: 'oh-my-opencode-slim',
-  description:
-    'Configuration schema for oh-my-opencode-slim plugin for OpenCode',
+  title: 'cmd-slim',
+  description: 'Configuration schema for cmd-slim plugin for OpenCode',
 };
 
 dropDefaultedRequired(jsonSchema);

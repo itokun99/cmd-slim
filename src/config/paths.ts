@@ -64,11 +64,11 @@ export function getConfigJsonc(): string {
 }
 
 export function getLiteConfig(): string {
-  return join(getConfigDir(), 'oh-my-opencode-slim.json');
+  return join(getConfigDir(), 'cmd-slim.json');
 }
 
 function getLiteConfigJsonc(): string {
-  return join(getConfigDir(), 'oh-my-opencode-slim.jsonc');
+  return join(getConfigDir(), 'cmd-slim.jsonc');
 }
 
 function existsOrSymlink(filePath: string): boolean {

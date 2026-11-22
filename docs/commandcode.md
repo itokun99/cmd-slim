@@ -23,7 +23,7 @@ Add `--global` to make the mod available across projects. After publishing a
 package version that contains the mod, install it by package name:
 
 ```bash
-cmd mods add oh-my-opencode-slim --global
+cmd mods add cmd-slim --global
 ```
 
 Use `cmd mods update` to update installed packages. Start a new Command Code
@@ -69,7 +69,7 @@ depend on `RuntimeConfig` and are not mapped by this adapter. Marketplace,
 presets, multiplexer, ACP, Interview, and OpenCode-specific runtime hooks also
 remain in the OpenCode plugin.
 
-The bundled `oh-my-opencode-slim` skill covers OpenCode configuration. The
+The bundled `cmd-slim` skill covers OpenCode configuration. The
 Command Code host note in that skill directs users to this guide and the
 native `cmd mods` commands instead of editing OpenCode settings. The
 `reflect` skill's OpenCode database workflow is not used by Command Code;

@@ -89,7 +89,7 @@ export async function presetListFeedback(
     parts.push(
       names.length > 0
         ? `Available presets: ${names.join(', ')}.`
-        : 'No presets configured. Define presets in oh-my-opencode-slim.jsonc.',
+        : 'No presets configured. Define presets in cmd-slim.jsonc.',
     );
     if (names.length === 0) return parts.join(' ');
   } catch {

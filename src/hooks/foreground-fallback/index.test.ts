@@ -44,7 +44,7 @@ let currentMockSession: Record<string, unknown> | null = null;
 afterEach(() => {
   currentMockSession = null;
   const globalSet = (globalThis as Record<symbol, Set<string>>)[
-    Symbol.for('oh-my-opencode-slim.foreground-fallback.in-progress')
+    Symbol.for('cmd-slim.foreground-fallback.in-progress')
   ];
   globalSet?.clear();
 });

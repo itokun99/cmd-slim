@@ -63,7 +63,7 @@ function writeUserConfig(config: Record<string, unknown>): void {
   if (!configDir) throw new Error('OPENCODE_CONFIG_DIR not set');
   fs.mkdirSync(configDir, { recursive: true });
   fs.writeFileSync(
-    path.join(configDir, 'oh-my-opencode-slim.json'),
+    path.join(configDir, 'cmd-slim.json'),
     JSON.stringify(config, null, 2),
   );
 }
@@ -75,7 +75,7 @@ function writeProjectConfig(
   const configDir = path.join(projectDir, '.opencode');
   fs.mkdirSync(configDir, { recursive: true });
   fs.writeFileSync(
-    path.join(configDir, 'oh-my-opencode-slim.json'),
+    path.join(configDir, 'cmd-slim.json'),
     JSON.stringify(config, null, 2),
   );
 }
@@ -169,7 +169,7 @@ describe('TUI feature gates', () => {
     writeUserConfig({ sidebar: false, disabled_commands: ['preset'] });
     const configPath = path.join(
       process.env.OPENCODE_CONFIG_DIR as string,
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     const realRead = fs.readFileSync;
     let reads = 0;
@@ -229,7 +229,7 @@ describe('TUI feature gates', () => {
     expect(readTuiGates(env.projectDir).gates.tuiEnabled).toBe(false);
     const configPath = path.join(
       process.env.OPENCODE_CONFIG_DIR as string,
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(configPath, '{ invalid');
     expect(readTuiGates(env.projectDir).gates.configInvalid).toBe(true);
@@ -260,7 +260,7 @@ describe('TUI feature gates', () => {
     // A thrown read keeps fail-open gates and never invents pane admission.
     const configPath = path.join(
       process.env.OPENCODE_CONFIG_DIR as string,
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(configPath, '{ invalid');
     const broken = readTuiGates(env.projectDir);

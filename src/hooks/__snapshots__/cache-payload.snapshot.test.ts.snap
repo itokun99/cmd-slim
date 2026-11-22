@@ -98,7 +98,7 @@ exports[`cache-impact snapshots (update deliberately — see file header) transf
       },
       {
         "metadata": {
-          "oh-my-opencode-slim.phaseReminder": true,
+          "cmd-slim.phaseReminder": true,
         },
         "synthetic": true,
         "text": 
@@ -200,7 +200,7 @@ exports[`cache-impact snapshots (update deliberately — see file header) transf
     "parts": [
       {
         "metadata": {
-          "oh-my-opencode-slim.internalInitiator": true,
+          "cmd-slim.internalInitiator": true,
         },
         "synthetic": true,
         "text": 
@@ -287,7 +287,7 @@ exports[`cache-impact snapshots (update deliberately — see file header) transf
       },
       {
         "metadata": {
-          "oh-my-opencode-slim.councilInject": true,
+          "cmd-slim.councilInject": true,
         },
         "synthetic": true,
         "text": 
@@ -315,8 +315,8 @@ When the conversation calls for multi-model consensus, run this procedure:
     "parts": [
       {
         "metadata": {
-          "oh-my-opencode-slim.backgroundJobBoard": true,
-          "oh-my-opencode-slim.deepworkGoal": true,
+          "cmd-slim.backgroundJobBoard": true,
+          "cmd-slim.deepworkGoal": true,
         },
         "synthetic": true,
         "text": 

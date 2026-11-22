@@ -58,7 +58,7 @@ describe('plugin feature gates through exported hooks', () => {
   beforeEach(async () => {
     originalEnv = { ...process.env };
     projectDir = await mkdtemp(
-      path.join(os.tmpdir(), 'oh-my-opencode-slim-feature-gates-'),
+      path.join(os.tmpdir(), 'cmd-slim-feature-gates-'),
     );
     process.env = {
       ...originalEnv,
@@ -78,7 +78,7 @@ describe('plugin feature gates through exported hooks', () => {
 
   const configure = async (overrides: Record<string, unknown>) => {
     await Bun.write(
-      path.join(projectDir, 'oh-my-opencode-slim.json'),
+      path.join(projectDir, 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_tools: ['webfetch'],

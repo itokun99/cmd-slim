@@ -1533,7 +1533,7 @@ describe('createV2Setup permission rules wiring', () => {
     fixtureRoot = await mkdtemp(path.join(tmpdir(), 'omo-v2-perm-rules-'));
     const configDir = path.join(fixtureRoot, 'config');
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       // Minimal hermetic fixture (mirrors setup-compaction.test.ts) plus
       // one exact-match task-policy entry on a default agent, so the
       // wiring test has a derivable rule waiting for the child event.

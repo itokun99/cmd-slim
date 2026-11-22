@@ -266,7 +266,7 @@ describe('createV2Setup compaction hook', () => {
 
   const readPluginLog = (): string => {
     const files = readDirSync(logDir).filter(
-      (f) => f.startsWith('oh-my-opencode-slim.') && f.endsWith('.log'),
+      (f) => f.startsWith('cmd-slim.') && f.endsWith('.log'),
     );
     return files
       .map((f) => readFileSync(path.join(logDir, f), 'utf8'))
@@ -280,7 +280,7 @@ describe('createV2Setup compaction hook', () => {
     configDir = path.join(fixtureRoot, 'config');
     logDir = path.join(fixtureRoot, 'logs');
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       // Minimal hermetic fixture (mirrors setup.e2e.test.ts): empty
       // plugin config, companion disabled.
       JSON.stringify({ companion: { enabled: false } }),

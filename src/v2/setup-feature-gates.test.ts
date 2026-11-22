@@ -275,7 +275,7 @@ describe('v2 setup feature gates', () => {
   const writeProjectConfig = async (content: Record<string, unknown>) => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify(content),
     );
   };
@@ -630,7 +630,7 @@ describe('v2 setup feature gates', () => {
         'xdg-data',
         'opencode',
         'plugins',
-        'oh-my-opencode-slim',
+        'cmd-slim',
         'storage',
       );
       expect(fs.existsSync(stateDir)).toBe(false);
@@ -659,7 +659,7 @@ describe('v2 setup feature gates', () => {
           'xdg-data',
           'opencode',
           'plugins',
-          'oh-my-opencode-slim',
+          'cmd-slim',
           'storage',
         );
         expect(fs.existsSync(stateDir)).toBe(false);
@@ -675,11 +675,7 @@ describe('v2 setup feature gates', () => {
         companion: { enabled: false },
         ...(mode ? { backgroundJobs: { mode } } : {}),
       });
-      const configFile = path.join(
-        projectDir,
-        '.opencode',
-        'oh-my-opencode-slim.json',
-      );
+      const configFile = path.join(projectDir, '.opencode', 'cmd-slim.json');
       const before = fs.readFileSync(configFile, 'utf8');
       const retained = new Map(
         Array.from({ length: 500 }, (_, index) => {
@@ -830,7 +826,7 @@ describe('v2 setup feature gates', () => {
     const configDir = process.env.OPENCODE_CONFIG_DIR as string;
     await mkdir(configDir, { recursive: true });
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ backgroundJobs: { mode: 'off' } }),
     );
     await writeProjectConfig({

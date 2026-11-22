@@ -20,4 +20,4 @@ Users who want isolated profiles or multiple parallel configurations can use `OP
 ## Prior requests
 
 - #102 — "Feature Request: Isolated Installation Mode" (closed as wontfix)
-- #495 — "CLI tool for switching between oh-my-openagent and oh-my-opencode-slim" (closed as wontfix)
+- #495 — "CLI tool for switching between oh-my-openagent and cmd-slim" (closed as wontfix)

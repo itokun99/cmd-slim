@@ -57,25 +57,25 @@ describe('host-aware project discovery', () => {
     write(worktree, '.git', 'gitdir: fixture');
     write(
       globalDirectory,
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
       JSON.stringify({
         agents: { oracle: { model: 'test/global' } },
       }),
     );
-    write(globalDirectory, 'oh-my-opencode-slim/oracle.md', 'global prompt');
+    write(globalDirectory, 'cmd-slim/oracle.md', 'global prompt');
     write(
       home,
-      '.opencode/oh-my-opencode-slim.json',
+      '.opencode/cmd-slim.json',
       JSON.stringify({
         agents: { oracle: { model: 'test/home' } },
         presets: { shared: { fixer: { model: 'test/shared' } } },
       }),
     );
-    write(home, '.opencode/oh-my-opencode-slim/oracle.md', 'home prompt');
+    write(home, '.opencode/cmd-slim/oracle.md', 'home prompt');
     write(home, '.opencode/skills/shared/SKILL.md', '---\nname: shared\n---\n');
     write(
       worktree,
-      '.opencode/oh-my-opencode-slim.json',
+      '.opencode/cmd-slim.json',
       JSON.stringify({
         agents: { oracle: { variant: 'high', skills_include_local: true } },
       }),
@@ -149,7 +149,7 @@ describe('host-aware project discovery', () => {
     ]);
     expect(getAllConfiguredPresets(worktree, 'v2').shared).toBeDefined();
     expect(getV2WatchCandidates(worktree)).toContain(
-      path.join(home, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(home, '.opencode', 'cmd-slim.json'),
     );
     const runtime = RuntimeConfig.createDetached(worktree, config, 'v2');
     expect(runtime.agents().oracle?.skills).toContain('shared');
@@ -218,7 +218,7 @@ describe('host-aware project discovery', () => {
         ).toBeUndefined();
       }
       expect(getV2WatchCandidates(worktree)).not.toContain(
-        path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(worktree, '.opencode', 'cmd-slim.json'),
       );
     });
   }
@@ -226,12 +226,12 @@ describe('host-aware project discovery', () => {
   test('image routing warnings identify the layer providing the route', () => {
     const source = write(
       home,
-      '.opencode/oh-my-opencode-slim.json',
+      '.opencode/cmd-slim.json',
       JSON.stringify({ image_routing: 'auto' }),
     );
     write(
       worktree,
-      '.opencode/oh-my-opencode-slim.json',
+      '.opencode/cmd-slim.json',
       JSON.stringify({ disabled_agents: ['observer'] }),
     );
     const warnings: ConfigLoadWarning[] = [];
@@ -254,12 +254,8 @@ describe('host-aware project discovery', () => {
   });
 
   test('project preset writes create a current-location file, never an ancestor file', () => {
-    fs.unlinkSync(path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'));
-    const ancestorPath = path.join(
-      home,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    fs.unlinkSync(path.join(worktree, '.opencode', 'cmd-slim.json'));
+    const ancestorPath = path.join(home, '.opencode', 'cmd-slim.json');
     const original = fs.readFileSync(ancestorPath, 'utf-8');
     const result = switchPresetOnDisk(
       worktree,
@@ -272,7 +268,7 @@ describe('host-aware project discovery', () => {
     expect(
       JSON.parse(
         fs.readFileSync(
-          path.join(worktree, '.opencode', 'oh-my-opencode-slim.jsonc'),
+          path.join(worktree, '.opencode', 'cmd-slim.jsonc'),
           'utf-8',
         ),
       ).preset,
@@ -282,7 +278,7 @@ describe('host-aware project discovery', () => {
   test('disabled project actions refuse writes and clears while Global remains usable', () => {
     const userPath = write(
       globalDirectory,
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
       JSON.stringify({
         preset: 'global-a',
         presets: {
@@ -291,11 +287,7 @@ describe('host-aware project discovery', () => {
         },
       }),
     );
-    const localPath = path.join(
-      worktree,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const localPath = path.join(worktree, '.opencode', 'cmd-slim.json');
     const original = fs.readFileSync(localPath, 'utf-8');
     const nested = path.join(worktree, 'nested');
     fs.mkdirSync(nested);
@@ -333,7 +325,7 @@ describe('host-aware project discovery', () => {
     test(`Inherit reports an ancestor selection with local pin ${localPin}`, () => {
       const ancestorPath = write(
         home,
-        '.opencode/oh-my-opencode-slim.json',
+        '.opencode/cmd-slim.json',
         JSON.stringify({
           preset: 'shared',
           presets: { shared: { fixer: { model: 'test/shared' } } },
@@ -341,17 +333,13 @@ describe('host-aware project discovery', () => {
       );
       const userPath = write(
         globalDirectory,
-        'oh-my-opencode-slim.json',
+        'cmd-slim.json',
         JSON.stringify({
           preset: 'global',
           presets: { global: { fixer: { model: 'test/global' } } },
         }),
       );
-      const localPath = path.join(
-        worktree,
-        '.opencode',
-        'oh-my-opencode-slim.json',
-      );
+      const localPath = path.join(worktree, '.opencode', 'cmd-slim.json');
       if (localPin)
         fs.writeFileSync(
           localPath,

@@ -1,6 +1,6 @@
 # OpenCode Go Preset
 
-`opencode-go` runs the Pantheon agents on OpenCode Go models instead of the
+`opencode-go` runs the built-in agents on OpenCode Go models instead of the
 default OpenAI setup.
 
 The installer builds both `openai` and `opencode-go`. OpenAI stays active unless
@@ -14,7 +14,7 @@ visual analysis.
 ## Install with OpenCode Go Active
 
 ```bash
-bunx oh-my-opencode-slim@latest install --preset=opencode-go
+bunx cmd-slim@latest install --preset=opencode-go
 ```
 
 Then authenticate and refresh models:

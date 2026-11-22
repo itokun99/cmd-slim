@@ -1,7 +1,7 @@
 # Marketplace package contract
 
 The package exposes its marketplace data contract from the
-`oh-my-opencode-slim/marketplace-contract` subpath. This entry point is intended
+`cmd-slim/marketplace-contract` subpath. This entry point is intended
 for tooling that needs to parse, validate, canonicalize, or inspect marketplace
 package and registry data without importing the OpenCode plugin entry point.
 
@@ -11,7 +11,7 @@ import {
   MarketplaceRegistryIndexSchema,
   digestMarketplaceBundle,
   parseMarketplaceRegistryIndex,
-} from 'oh-my-opencode-slim/marketplace-contract';
+} from 'cmd-slim/marketplace-contract';
 ```
 
 The export includes the package and registry Zod schemas and associated types,

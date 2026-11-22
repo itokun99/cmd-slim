@@ -1,0 +1,18 @@
+Build command: bun run build
+Build exit code: 0
+Build artifact: /Users/aleph/Projects/cmd-slim/dist/commandcode/mod.js (18469 bytes)
+
+Command: cmd mods inspect ./dist/commandcode/mod.js
+Exit code: 0
+stdout:
+~/Projects/cmd-slim/dist/commandcode/mod.js
+files:     1
+hooks:     appendSystemPrompt
+registers: sub-agent type
+reaches:   none
+imports:   none
+
+Read from source, not run. A mod has your permissions; code it imports, or names it
+builds at runtime, can reach further than this report shows.
+
+CMD_MOD_INSPECT_EXIT=0

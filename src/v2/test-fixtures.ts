@@ -34,20 +34,14 @@ export function makeTestEnv(prefix: string): TestEnv {
     configHome,
     projectDir,
     get userConfigPath() {
-      return path.join(
-        process.env.OPENCODE_CONFIG_DIR ?? '',
-        'oh-my-opencode-slim.json',
-      );
+      return path.join(process.env.OPENCODE_CONFIG_DIR ?? '', 'cmd-slim.json');
     },
     writeUserConfig(content) {
-      writeJson(path.join(configHome, 'oh-my-opencode-slim.json'), content);
+      writeJson(path.join(configHome, 'cmd-slim.json'), content);
     },
     writeProjectConfig(content) {
       fs.mkdirSync(projectConfigDir, { recursive: true });
-      writeJson(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
-        content,
-      );
+      writeJson(path.join(projectConfigDir, 'cmd-slim.json'), content);
     },
     restore() {
       for (const key of Object.keys(process.env)) {

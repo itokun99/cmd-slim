@@ -171,7 +171,7 @@ Tools Layer → Web Layer
 ### Configuration Integration
 
 - **ACP Agents**: Defined in `src/config/schema.ts`, consumed by `acp_run.ts`
-- **Presets**: Defined in plugin config (`oh-my-opencode-slim.jsonc`), persisted by `preset-switch.ts` for the TUI `/preset` manager
+- **Presets**: Defined in plugin config (`cmd-slim.jsonc`), persisted by `preset-switch.ts` for the TUI `/preset` manager
 
 
 ### Error Handling & Recovery

@@ -10,7 +10,7 @@ The plugin and native Companion have independent repositories and versions:
 
 Plugin-only changes never rebuild native binaries. The TypeScript manager,
 installer, updater, and CLI remain in this repository. The binary name
-`oh-my-opencode-slim-companion`, archive names, state channel, and native tag
+`cmd-slim-companion`, archive names, state channel, and native tag
 format are unchanged by the extraction.
 
 ## Companion manifest handoff
@@ -44,13 +44,13 @@ plugin, not whatever happens to be latest upstream.
   require native rebuilds. `companion install` selects the archive for the
   current OS/arch, and the plugin ships the release plus SHA-256 in its manifest.
 - Asset names are
-  `oh-my-opencode-slim-companion-vX.Y.Z-<target>.tar.gz` (`.zip` for Windows),
+  `cmd-slim-companion-vX.Y.Z-<target>.tar.gz` (`.zip` for Windows),
   for `aarch64-apple-darwin`, `x86_64-apple-darwin`,
   `x86_64-unknown-linux-gnu`, `aarch64-unknown-linux-gnu`, and
   `x86_64-pc-windows-msvc`.
 - Native CI and the autonomous release workflow live in the companion
   repository. Sync metadata by hand with
-  `gh workflow run companion-manifest-sync.yml --repo alvinunreal/oh-my-opencode-slim`;
+  `gh workflow run companion-manifest-sync.yml --repo itokun99/cmd-slim`;
   for local recovery run `bun run sync:companion-manifest`, then
   `bun run verify:companion-manifest` and `bun run verify:companion-release`.
 ### Local synchronization / recovery
@@ -79,11 +79,11 @@ published native tag or archive. Publish a successor patch for corrections.
 For version `X.Y.Z`, supported archives are:
 
 ```text
-oh-my-opencode-slim-companion-vX.Y.Z-aarch64-apple-darwin.tar.gz
-oh-my-opencode-slim-companion-vX.Y.Z-aarch64-unknown-linux-gnu.tar.gz
-oh-my-opencode-slim-companion-vX.Y.Z-x86_64-apple-darwin.tar.gz
-oh-my-opencode-slim-companion-vX.Y.Z-x86_64-pc-windows-msvc.zip
-oh-my-opencode-slim-companion-vX.Y.Z-x86_64-unknown-linux-gnu.tar.gz
+cmd-slim-companion-vX.Y.Z-aarch64-apple-darwin.tar.gz
+cmd-slim-companion-vX.Y.Z-aarch64-unknown-linux-gnu.tar.gz
+cmd-slim-companion-vX.Y.Z-x86_64-apple-darwin.tar.gz
+cmd-slim-companion-vX.Y.Z-x86_64-pc-windows-msvc.zip
+cmd-slim-companion-vX.Y.Z-x86_64-unknown-linux-gnu.tar.gz
 ```
 
 ### Independent release guards
@@ -187,7 +187,7 @@ and notes file. Native releases belong only in the native repository.
 ```bash
 npm login
 npm publish
-npm view oh-my-opencode-slim version
+npm view cmd-slim version
 ```
 
 Use `npm publish --tag beta` for beta releases. `prepublishOnly` builds the

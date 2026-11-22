@@ -73,7 +73,7 @@ describe('v2 generation warning latches', () => {
     await flushLoggerForTesting();
     let joined = '';
     for (const entry of readdirSync(logDir)) {
-      if (entry.startsWith('oh-my-opencode-slim.') && entry.endsWith('.log')) {
+      if (entry.startsWith('cmd-slim.') && entry.endsWith('.log')) {
         joined += readFileSync(path.join(logDir, entry), 'utf8');
       }
     }
@@ -167,10 +167,7 @@ describe('v2 generation warning latches', () => {
 
     const projectDir = path.join(fixtureRoot, 'project');
     await Bun.write(
-      path.join(
-        process.env.OPENCODE_CONFIG_DIR as string,
-        'oh-my-opencode-slim.json',
-      ),
+      path.join(process.env.OPENCODE_CONFIG_DIR as string, 'cmd-slim.json'),
       JSON.stringify({ companion: { enabled: false } }),
     );
 
@@ -224,10 +221,7 @@ describe('v2 setup directory claim', () => {
 
   test('unsupported V2 positive limit rejects before a directory claim', async () => {
     await Bun.write(
-      path.join(
-        process.env.OPENCODE_CONFIG_DIR as string,
-        'oh-my-opencode-slim.json',
-      ),
+      path.join(process.env.OPENCODE_CONFIG_DIR as string, 'cmd-slim.json'),
       JSON.stringify({ backgroundJobs: { wallClockTimeoutMs: 900000 } }),
     );
     await expect(
@@ -253,10 +247,7 @@ describe('v2 setup directory claim', () => {
 
   test('setup failure after factory init releases the claim', async () => {
     await Bun.write(
-      path.join(
-        process.env.OPENCODE_CONFIG_DIR as string,
-        'oh-my-opencode-slim.json',
-      ),
+      path.join(process.env.OPENCODE_CONFIG_DIR as string, 'cmd-slim.json'),
       JSON.stringify({ companion: { enabled: false } }),
     );
     const ctx = makeSetupCtx(path.join(fixtureRoot, 'project'));

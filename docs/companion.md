@@ -83,7 +83,7 @@ OpenCode instance is available to relay its request.
 
 Project scope is the safe default for desktop use with multiple projects open.
 It always writes the current project's `.opencode` layer, creating the
-canonical `oh-my-opencode-slim.jsonc` file when necessary. Project navigation
+canonical `cmd-slim.jsonc` file when necessary. Project navigation
 also includes **Inherit**, which removes only the local `preset` key so the
 project follows the next inherited selection: an eligible ancestor pin, or the
 global selection when no ancestor pins a preset. Environment preset overrides
@@ -122,13 +122,13 @@ guess repository roots or scan the filesystem.
 
 ## How to Enable in Configuration
 
-You can enable the companion by adding a `companion` section to your setting configuration file (`~/.config/opencode/oh-my-opencode-slim.json` or `.opencode/oh-my-opencode-slim.json`):
+You can enable the companion by adding a `companion` section to your setting configuration file (`~/.config/opencode/cmd-slim.json` or `.opencode/cmd-slim.json`):
 
 ```jsonc
 {
   "companion": {
     "enabled": true,
-    "binaryPath": "/path/to/oh-my-opencode-slim-companion",
+    "binaryPath": "/path/to/cmd-slim-companion",
     "position": "bottom-right",
     "size": "medium",
     "gifPack": "default",
@@ -206,12 +206,12 @@ Companion is installed separately from the plugin. Run the regular installer
 first, then:
 
 ```bash
-bunx oh-my-opencode-slim companion install
+bunx cmd-slim companion install
 ```
 
 The command downloads the native binary for the current OS/architecture and
 sets `"companion": { "enabled": true }` in the existing
-`oh-my-opencode-slim.json(c)`, keeping any other companion settings and
+`cmd-slim.json(c)`, keeping any other companion settings and
 comments. It exits with an error if no plugin config exists yet. Pass
 `--dry-run` to print the target, archive URL, and paths without writing
 anything. Restart OpenCode to launch Companion.
@@ -221,15 +221,15 @@ On niri, Companion installs normally now that the native binary is fixed.
 ## niri support status
 
 The native `companion-v0.1.3` binary works on niri and exposes a stable
-Wayland app-id/title: `oh-my-opencode-slim-companion`.
+Wayland app-id/title: `cmd-slim-companion`.
 
 niri users who want the Companion to behave like an overlay should add a window
 rule to their niri config, for example:
 
 ```kdl
 window-rule {
-    match app-id=r"^oh-my-opencode-slim-companion$"
-    match title=r"^oh-my-opencode-slim-companion$"
+    match app-id=r"^cmd-slim-companion$"
+    match title=r"^cmd-slim-companion$"
     open-floating true
     open-focused false
     default-floating-position x=16 y=16 relative-to="bottom-right"
@@ -243,7 +243,7 @@ Companion like any other regular xdg-toplevel window. Adjust the `x`/`y` gap or
 Run diagnostics with:
 
 ```bash
-oh-my-opencode-slim doctor
+cmd-slim doctor
 ```
 
 ---
@@ -253,13 +253,13 @@ oh-my-opencode-slim doctor
 The runtime looks for the companion binary at:
 
 ```text
-$XDG_DATA_HOME/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion
+$XDG_DATA_HOME/opencode/storage/cmd-slim/bin/cmd-slim-companion
 ```
 
 If `XDG_DATA_HOME` is unset, this resolves to:
 
 ```text
-~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion
+~/.local/share/opencode/storage/cmd-slim/bin/cmd-slim-companion
 ```
 
 If the binary is not located in this directory, set `companion.binaryPath` to

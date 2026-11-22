@@ -75,7 +75,7 @@ function shouldLockProjectConfig(configPath: string): boolean {
 function findExistingUserConfigPath(): string | null {
   for (const configDir of getConfigSearchDirs()) {
     for (const extension of ['.jsonc', '.json']) {
-      const configPath = join(configDir, `oh-my-opencode-slim${extension}`);
+      const configPath = join(configDir, `cmd-slim${extension}`);
       if (pathExists(configPath)) return resolve(configPath);
     }
   }

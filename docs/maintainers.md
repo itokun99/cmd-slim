@@ -1,6 +1,6 @@
 # Maintainer Guide
 
-This document is the source of truth for issue triage and lightweight repo maintenance in `oh-my-opencode-slim`.
+This document is the source of truth for issue triage and lightweight repo maintenance in `cmd-slim`.
 
 ## Goals
 
@@ -26,7 +26,7 @@ Use the Telegram channel for:
 - general support
 - open-ended usage questions
 
-If an issue is really a support request, reply briefly and redirect the user to [Telegram](https://t.me/boringdystopiadevelopment).
+If an issue is really a support request, reply briefly and redirect the user to [GitHub Issues](https://github.com/itokun99/cmd-slim/issues).
 
 ## Issue Forms
 
@@ -39,7 +39,7 @@ Bug reports should include:
 - steps to reproduce
 - relevant config
 - OpenCode version
-- `oh-my-opencode-slim` version
+- `cmd-slim` version
 - operating system
 - logs, screenshots, or extra context if relevant
 
@@ -82,7 +82,7 @@ Route each new issue:
    GitHub label mappings live in
    [`docs/agents/triage-labels.md`](agents/triage-labels.md); the skill owns the
    role model and state transitions.
-2. **Support request?** → reply briefly, redirect to [Telegram](https://t.me/boringdystopiadevelopment), close if needed.
+2. **Support request?** → reply briefly, redirect to [GitHub Issues](https://github.com/itokun99/cmd-slim/issues), close if needed.
 
 **PRs are a separate surface.** External PRs get category labels only
 (`bug`/`enhancement`) and do not enter the triage state machine. See

@@ -18,8 +18,8 @@ const repoRoot = path.resolve(__dirname, '..');
 const distDir = path.join(repoRoot, 'dist');
 
 const suspiciousPathPatterns = [
-  /\/Users\/[^\s'"`]+(?:node_modules|oh-my-opencode-slim)[^\s'"`]*/,
-  /\/home\/[^\s'"`]+(?:node_modules|oh-my-opencode-slim)[^\s'"`]*/,
+  /\/Users\/[^\s'"`]+(?:node_modules|cmd-slim)[^\s'"`]*/,
+  /\/home\/[^\s'"`]+(?:node_modules|cmd-slim)[^\s'"`]*/,
 ];
 const suspiciousImportPatterns = [/from\s+["']vscode-jsonrpc\/node["']/];
 
@@ -35,10 +35,10 @@ const packagedRequiredFiles = [
   'dist/v2/tui.d.ts',
   'dist/cli/index.js',
   'dist/commandcode/mod.js',
-  'src/commandcode/oh-my-opencode-slim.js',
+  'src/commandcode/cmd-slim.js',
   'dist/marketplace-contract/index.js',
   'dist/marketplace-contract/index.d.ts',
-  'oh-my-opencode-slim.schema.json',
+  'cmd-slim.schema.json',
   'src/companion/companion-manifest.json',
   'src/skills/simplify/SKILL.md',
   'src/skills/codemap/SKILL.md',
@@ -46,7 +46,7 @@ const packagedRequiredFiles = [
   'src/skills/deepwork/SKILL.md',
   'src/skills/verification-planning/SKILL.md',
   'src/skills/reflect/SKILL.md',
-  'src/skills/oh-my-opencode-slim/SKILL.md',
+  'src/skills/cmd-slim/SKILL.md',
   'src/skills/worktrees/SKILL.md',
 ];
 
@@ -198,7 +198,7 @@ function verifyFreshInstall(tarballPath: string) {
     const installedEntry = path.join(
       installDir,
       'node_modules',
-      'oh-my-opencode-slim',
+      'cmd-slim',
       'dist',
       'index.js',
     );
@@ -213,8 +213,8 @@ function verifyFreshInstall(tarballPath: string) {
     }
 
     const smokeScript = [
-      "import pkg from 'oh-my-opencode-slim';",
-      "if (pkg?.id !== 'oh-my-opencode-slim') throw new Error('default export has an unexpected plugin id');",
+      "import pkg from 'cmd-slim';",
+      "if (pkg?.id !== 'cmd-slim') throw new Error('default export has an unexpected plugin id');",
       "if (typeof pkg.setup !== 'function' || 'server' in pkg) throw new Error('expected the OpenCode 2 setup contract');",
       "console.log('package loads');",
       'process.exit(0);',
@@ -225,8 +225,8 @@ function verifyFreshInstall(tarballPath: string) {
     });
 
     const tuiSmokeScript = [
-      "import pkg from 'oh-my-opencode-slim/tui';",
-      "if (pkg?.id !== 'oh-my-opencode-slim:tui') throw new Error('TUI export has an unexpected plugin id');",
+      "import pkg from 'cmd-slim/tui';",
+      "if (pkg?.id !== 'cmd-slim:tui') throw new Error('TUI export has an unexpected plugin id');",
       "if ('tui' in pkg) throw new Error('TUI export exposes a legacy factory');",
       "if (typeof pkg.setup !== 'function') throw new Error('TUI export is missing its v2 setup factory');",
       "console.log('TUI package loads');",
@@ -238,8 +238,8 @@ function verifyFreshInstall(tarballPath: string) {
     // v2 hosts install this package with `subpaths: ["server", ""]`; the
     // exports map must resolve ./server to the self-contained bundle.
     const serverSmokeScript = [
-      "import pkg from 'oh-my-opencode-slim/server';",
-      "if (pkg?.id !== 'oh-my-opencode-slim') throw new Error('server export has an unexpected plugin id');",
+      "import pkg from 'cmd-slim/server';",
+      "if (pkg?.id !== 'cmd-slim') throw new Error('server export has an unexpected plugin id');",
       "if ('server' in pkg) throw new Error('server export exposes a legacy factory');",
       "if (typeof pkg.setup !== 'function') throw new Error('server export is missing a v2 setup factory');",
       "console.log('server package loads');",
@@ -254,10 +254,10 @@ function verifyFreshInstall(tarballPath: string) {
       "import { readFileSync } from 'node:fs';",
       "import path from 'node:path';",
       "import { pathToFileURL } from 'node:url';",
-      "const packageRoot = path.resolve('node_modules/oh-my-opencode-slim');",
+      "const packageRoot = path.resolve('node_modules/cmd-slim');",
       "const packageJson = JSON.parse(readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));",
       'const modEntry = packageJson?.commandcode?.mods?.[0];',
-      "if (modEntry !== './src/commandcode/oh-my-opencode-slim.js') throw new Error('Command Code package entry is missing');",
+      "if (modEntry !== './src/commandcode/cmd-slim.js') throw new Error('Command Code package entry is missing');",
       'const modUrl = pathToFileURL(path.resolve(packageRoot, modEntry));',
       'const mod = await import(modUrl.href);',
       "if (typeof mod.default !== 'function') throw new Error('Command Code package entry is not a ModApi factory');",
@@ -277,7 +277,7 @@ function verifyFreshInstall(tarballPath: string) {
       '  digestMarketplaceBundle,',
       '  parseMarketplaceRegistryIndex,',
       '  validateMarketplaceRegistryEntry,',
-      "} from 'oh-my-opencode-slim/marketplace-contract';",
+      "} from 'cmd-slim/marketplace-contract';",
       'const bundle = {',
       '  manifest: {',
       '    schemaVersion: 2,',
@@ -328,8 +328,8 @@ function verifyFreshInstall(tarballPath: string) {
     writeFileSync(
       marketplaceContractTypesPath,
       [
-        "import { MarketplacePackageBundleV2Schema } from 'oh-my-opencode-slim/marketplace-contract';",
-        "import type { MarketplacePackageBundle } from 'oh-my-opencode-slim/marketplace-contract';",
+        "import { MarketplacePackageBundleV2Schema } from 'cmd-slim/marketplace-contract';",
+        "import type { MarketplacePackageBundle } from 'cmd-slim/marketplace-contract';",
         'const bundle: MarketplacePackageBundle = {',
         '  manifest: {',
         '    schemaVersion: 2,',

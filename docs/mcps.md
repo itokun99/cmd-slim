@@ -1,6 +1,6 @@
 # MCP Servers
 
-Built-in Model Context Protocol (MCP) servers ship with oh-my-opencode-slim and give agents access to external tools - library documentation and code search.
+Built-in Model Context Protocol (MCP) servers ship with cmd-slim and give agents access to external tools - library documentation and code search.
 
 ---
 
@@ -14,7 +14,7 @@ Enable the built-in tool by setting these environment variables in your shell pr
 env OPENCODE_ENABLE_EXA=true OPENCODE_ENABLE_PARALLEL=true opencode
 ```
 
-The oh-my-opencode-slim installer sets `OPENCODE_ENABLE_EXA=1` when you accept
+The cmd-slim installer sets `OPENCODE_ENABLE_EXA=1` when you accept
 the environment setup. Parallel search remains opt-in.
 
 The built-in tool is Exa-backed (optionally Parallel), needs no API key, and is only available when using the `opencode` provider OR when those flags are set. Control access per agent with `permission: { "websearch": "allow" }` (all tools are allowed by default).
@@ -51,7 +51,7 @@ If you define an MCP server with the same name in the host configuration, your e
 
 ## Configuring MCP Access
 
-Control which MCPs each agent can use via the `mcps` array in your preset config (`~/.config/opencode/oh-my-opencode-slim.json` or `.jsonc`):
+Control which MCPs each agent can use via the `mcps` array in your preset config (`~/.config/opencode/cmd-slim.json` or `.jsonc`):
 
 | Syntax | Meaning |
 |--------|---------|

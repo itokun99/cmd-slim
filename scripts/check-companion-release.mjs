@@ -16,7 +16,7 @@ export function companionArchiveNames(version) {
   }
   return COMPANION_TARGETS.map(
     (target) =>
-      `oh-my-opencode-slim-companion-v${version}-${target}.${target.includes('windows') ? 'zip' : 'tar.gz'}`,
+      `cmd-slim-companion-v${version}-${target}.${target.includes('windows') ? 'zip' : 'tar.gz'}`,
   );
 }
 

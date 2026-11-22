@@ -96,11 +96,11 @@ describe('removeLegacySkillSyncState', () => {
 
   test('removes manifest-tracked skill copies and the legacy state dir', () => {
     const configDir = tmpDir();
-    fs.mkdirSync(path.join(configDir, '.oh-my-opencode-slim'), {
+    fs.mkdirSync(path.join(configDir, '.cmd-slim'), {
       recursive: true,
     });
     fs.writeFileSync(
-      path.join(configDir, '.oh-my-opencode-slim', 'skills-manifest.json'),
+      path.join(configDir, '.cmd-slim', 'skills-manifest.json'),
       JSON.stringify({
         schemaVersion: 1,
         skills: {
@@ -129,14 +129,12 @@ describe('removeLegacySkillSyncState', () => {
     expect(
       fs.existsSync(path.join(configDir, 'skills', 'user-own-skill')),
     ).toBe(true);
-    expect(fs.existsSync(path.join(configDir, '.oh-my-opencode-slim'))).toBe(
-      false,
-    );
+    expect(fs.existsSync(path.join(configDir, '.cmd-slim'))).toBe(false);
   });
 
   test('rejects empty and directory-alias manifest names without deleting parents', () => {
     const configDir = tmpDir();
-    const legacyDir = path.join(configDir, '.oh-my-opencode-slim');
+    const legacyDir = path.join(configDir, '.cmd-slim');
     const skillsDir = path.join(configDir, 'skills');
     fs.mkdirSync(legacyDir, { recursive: true });
     fs.mkdirSync(path.join(skillsDir, 'normal'), { recursive: true });
@@ -164,11 +162,11 @@ describe('removeLegacySkillSyncState', () => {
 
   test('keeps customized copies (user edits) and still clears sync state', () => {
     const configDir = tmpDir();
-    fs.mkdirSync(path.join(configDir, '.oh-my-opencode-slim'), {
+    fs.mkdirSync(path.join(configDir, '.cmd-slim'), {
       recursive: true,
     });
     fs.writeFileSync(
-      path.join(configDir, '.oh-my-opencode-slim', 'skills-manifest.json'),
+      path.join(configDir, '.cmd-slim', 'skills-manifest.json'),
       JSON.stringify({
         schemaVersion: 1,
         skills: {
@@ -188,14 +186,12 @@ describe('removeLegacySkillSyncState', () => {
       false,
     );
     expect(fs.existsSync(path.join(configDir, 'skills', 'reflect'))).toBe(true);
-    expect(fs.existsSync(path.join(configDir, '.oh-my-opencode-slim'))).toBe(
-      false,
-    );
+    expect(fs.existsSync(path.join(configDir, '.cmd-slim'))).toBe(false);
   });
 
   test('keeps managed skills edited after their last sync', () => {
     const configDir = tmpDir();
-    const legacyDir = path.join(configDir, '.oh-my-opencode-slim');
+    const legacyDir = path.join(configDir, '.cmd-slim');
     const skillDir = path.join(configDir, 'skills', 'deepwork');
     fs.mkdirSync(legacyDir, { recursive: true });
     fs.mkdirSync(skillDir, { recursive: true });
@@ -218,11 +214,11 @@ describe('removeLegacySkillSyncState', () => {
 
   test('backs up disabled customized copies aside instead of keeping them', () => {
     const configDir = tmpDir();
-    fs.mkdirSync(path.join(configDir, '.oh-my-opencode-slim'), {
+    fs.mkdirSync(path.join(configDir, '.cmd-slim'), {
       recursive: true,
     });
     fs.writeFileSync(
-      path.join(configDir, '.oh-my-opencode-slim', 'skills-manifest.json'),
+      path.join(configDir, '.cmd-slim', 'skills-manifest.json'),
       JSON.stringify({
         schemaVersion: 1,
         skills: { reflect: { status: 'customized' } },
@@ -240,22 +236,18 @@ describe('removeLegacySkillSyncState', () => {
       false,
     );
     expect(
-      fs.existsSync(
-        path.join(configDir, '.oh-my-opencode-slim-skill-backups', 'reflect'),
-      ),
+      fs.existsSync(path.join(configDir, '.cmd-slim-skill-backups', 'reflect')),
     ).toBe(true);
-    expect(fs.existsSync(path.join(configDir, '.oh-my-opencode-slim'))).toBe(
-      false,
-    );
+    expect(fs.existsSync(path.join(configDir, '.cmd-slim'))).toBe(false);
   });
 
   test('reports an unreadable manifest without touching skills', () => {
     const configDir = tmpDir();
-    fs.mkdirSync(path.join(configDir, '.oh-my-opencode-slim'), {
+    fs.mkdirSync(path.join(configDir, '.cmd-slim'), {
       recursive: true,
     });
     fs.writeFileSync(
-      path.join(configDir, '.oh-my-opencode-slim', 'skills-manifest.json'),
+      path.join(configDir, '.cmd-slim', 'skills-manifest.json'),
       '{ corrupt json here',
     );
     fs.mkdirSync(path.join(configDir, 'skills', 'deepwork'), {
@@ -268,9 +260,7 @@ describe('removeLegacySkillSyncState', () => {
     expect(fs.existsSync(path.join(configDir, 'skills', 'deepwork'))).toBe(
       true,
     );
-    expect(fs.existsSync(path.join(configDir, '.oh-my-opencode-slim'))).toBe(
-      true,
-    );
+    expect(fs.existsSync(path.join(configDir, '.cmd-slim'))).toBe(true);
   });
 
   test('no-ops when no manifest exists', () => {
@@ -285,8 +275,6 @@ describe('removeLegacySkillSyncState', () => {
       manifestUnreadable: false,
     });
     expect(fs.existsSync(path.join(configDir, 'skills', 'keep'))).toBe(true);
-    expect(fs.existsSync(path.join(configDir, '.oh-my-opencode-slim'))).toBe(
-      false,
-    );
+    expect(fs.existsSync(path.join(configDir, '.cmd-slim'))).toBe(false);
   });
 });

@@ -87,10 +87,10 @@ lines below, never duplicate entries or modify unrelated rules. This keeps lane
 artifacts out of git.
 
 ```gitignore
-# BEGIN oh-my-opencode-slim worktrees
+# BEGIN cmd-slim worktrees
 .slim/worktrees/
 .slim/worktrees.json
-# END oh-my-opencode-slim worktrees
+# END cmd-slim worktrees
 ```
 
 ---

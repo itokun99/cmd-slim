@@ -420,7 +420,7 @@ describe('createV2Setup e2e', () => {
 
   const readPluginLog = (): string => {
     const files = readDirSync(logDir).filter(
-      (f) => f.startsWith('oh-my-opencode-slim.') && f.endsWith('.log'),
+      (f) => f.startsWith('cmd-slim.') && f.endsWith('.log'),
     );
     return files
       .map((f) => readFileSync(path.join(logDir, f), 'utf8'))
@@ -440,7 +440,7 @@ describe('createV2Setup e2e', () => {
     logDir = path.join(fixtureRoot, 'logs');
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       // Minimal fixture: empty plugin config with the companion disabled so
       // factory init stays hermetic (no user config, no side processes).
       JSON.stringify({ companion: { enabled: false } }),
@@ -549,11 +549,7 @@ describe('createV2Setup e2e', () => {
         } as never,
       });
     }
-    const configPath = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const configPath = path.join(projectDir, '.opencode', 'cmd-slim.json');
     const config = JSON.stringify({
       companion: { enabled: false },
       preset: 'A',
@@ -687,7 +683,7 @@ describe('createV2Setup e2e', () => {
     let rpc: any;
     (ctx as any).rpc = {
       register: async (contract: { id: string }, handlers: unknown) => {
-        if (contract.id === 'oh-my-opencode-slim.session-preset.v1') {
+        if (contract.id === 'cmd-slim.session-preset.v1') {
           rpc = handlers;
         }
         return { dispose() {} };
@@ -1777,7 +1773,7 @@ describe('createV2Setup e2e', () => {
       ).toBeUndefined();
       // A malformed project layer must still fail even if a lower layer has
       // the requested valid selection (unlike an unrelated extends failure).
-      await Bun.write(path.join(configDir, 'oh-my-opencode-slim.json'), config);
+      await Bun.write(path.join(configDir, 'cmd-slim.json'), config);
       await Bun.write(
         configPath,
         JSON.stringify({ agents: { explorer: { temperature: 'invalid' } } }),
@@ -2105,7 +2101,7 @@ describe('createV2Setup e2e', () => {
   test('bundled skills register through a lazily replayed draft', async () => {
     // Deferred execution previously prevented setup from retaining the
     // registration's explicit cleanup handle.
-    const legacyDir = path.join(configDir, '.oh-my-opencode-slim');
+    const legacyDir = path.join(configDir, '.cmd-slim');
     await mkdir(legacyDir, { recursive: true });
     await Bun.write(path.join(legacyDir, 'skills-manifest.json'), '{ invalid');
     const { ctx, calls } = makeMockV2Context(projectDir);
@@ -2134,7 +2130,7 @@ describe('createV2Setup e2e', () => {
   }, 20_000);
 
   test('retries a throwing legacy skill cleanup on a later rebuild', async () => {
-    const legacyDir = path.join(configDir, '.oh-my-opencode-slim');
+    const legacyDir = path.join(configDir, '.cmd-slim');
     await mkdir(legacyDir, { recursive: true });
     await Bun.write(
       path.join(legacyDir, 'skills-manifest.json'),
@@ -2178,7 +2174,7 @@ describe('createV2Setup e2e', () => {
   }, 20_000);
 
   test('does not migrate legacy skills when the deferred draft lacks add()', async () => {
-    const legacyDir = path.join(configDir, '.oh-my-opencode-slim');
+    const legacyDir = path.join(configDir, '.cmd-slim');
     await mkdir(legacyDir, { recursive: true });
     await Bun.write(
       path.join(legacyDir, 'skills-manifest.json'),
@@ -2198,7 +2194,7 @@ describe('createV2Setup e2e', () => {
 
   test('v2 context bridge preserves Companion attribution and variant with sidebar disabled', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         sidebar: false,
         companion: {
@@ -2265,7 +2261,7 @@ describe('createV2Setup e2e', () => {
 
   test('v2 permission raw + synthesized delivery advances Companion attention once per request', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: {
           enabled: true,
@@ -2326,7 +2322,7 @@ describe('createV2Setup e2e', () => {
     // Override the beforeEach fixture: the all-setup wiring test must load
     // its own disabled_commands through the real loadPluginConfig path.
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_commands: ['interview'],
@@ -2378,7 +2374,7 @@ describe('createV2Setup e2e', () => {
 
   test('disabled_commands preset gates server registration', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_commands: ['preset'],
@@ -2595,7 +2591,7 @@ describe('createV2Setup e2e', () => {
     '#1374 post-transform policy survives child replacement: %s %s %s',
     async (surface, resource, expected) => {
       await Bun.write(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({
           companion: { enabled: false },
           agents: {
@@ -2922,7 +2918,7 @@ describe('createV2Setup e2e', () => {
   test('v2 draft registration applies display-name model and ordered policy overrides', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         agents: {
@@ -3011,7 +3007,7 @@ describe('createV2Setup e2e', () => {
   test('v2 clears inherited session models and variants from visible agent drafts', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         agents: {
@@ -3076,7 +3072,7 @@ describe('createV2Setup e2e', () => {
   test('v2 defaults to the visible orchestrator and keeps canonical hidden', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         agents: { orchestrator: { displayName: 'Lead' } },
@@ -3135,7 +3131,7 @@ describe('createV2Setup e2e', () => {
   test('v2 leaves the host default agent unchanged when disabled', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({ companion: { enabled: false }, setDefaultAgent: false }),
     );
     const { ctx } = makeMockV2Context(projectDir);
@@ -3162,7 +3158,7 @@ describe('createV2Setup e2e', () => {
 
   test('tracks child agent switches without reusing another agent profile', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         agents: {
@@ -3288,7 +3284,7 @@ describe('createV2Setup e2e', () => {
   test('a child request preserves the explicitly selected variant settings', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         preset: 'team',
@@ -3359,7 +3355,7 @@ describe('createV2Setup e2e', () => {
   test('v2 Orchestrator requests receive startup inference settings', async () => {
     await mkdir(path.join(projectDir, '.opencode'), { recursive: true });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         preset: 'team',
@@ -3653,7 +3649,7 @@ describe('createV2Setup e2e', () => {
       } as never,
     });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['chat-headers'],
@@ -3757,7 +3753,7 @@ describe('createV2Setup e2e', () => {
       } as never,
     });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['chat-headers'],
@@ -3864,7 +3860,7 @@ describe('createV2Setup e2e', () => {
       } as never,
     });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         preset: 'marketplace-test',
@@ -3885,7 +3881,7 @@ describe('createV2Setup e2e', () => {
       | undefined;
     ctx.rpc = {
       register: async (contract, handlers) => {
-        if (contract.id === 'oh-my-opencode-slim.session-preset.v1') {
+        if (contract.id === 'cmd-slim.session-preset.v1') {
           presetRpc = handlers as typeof presetRpc;
         }
         return { dispose() {} };
@@ -4009,7 +4005,7 @@ describe('createV2Setup e2e', () => {
       } as never,
     });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         preset: 'marketplace-test',
@@ -4243,7 +4239,7 @@ describe('createV2Setup e2e', () => {
       } as never,
     });
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         preset: 'marketplace-test',
@@ -4556,7 +4552,7 @@ describe('createV2Setup e2e', () => {
         } as never,
       });
       await Bun.write(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({
           companion: { enabled: false },
           preset: 'deferred-marketplace-test',
@@ -4681,7 +4677,7 @@ describe('createV2Setup e2e', () => {
 
   test('backgroundJobs.mode off still applies configured agent options to requests', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         backgroundJobs: { mode: 'off' },
@@ -4747,7 +4743,7 @@ describe('createV2Setup e2e', () => {
       // tagged error whose message is empty. Letting it escape produced
       // {"type":"tool.execution","message":""}.
       await Bun.write(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({
           companion: { enabled: false },
           backgroundJobs: { mode },
@@ -4867,7 +4863,7 @@ describe('createV2Setup e2e', () => {
 
   test('v2 ignores sameProviderPolicy and injects no background field', async () => {
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         backgroundJobs: { sameProviderPolicy: { openai: 'foreground' } },
@@ -5068,7 +5064,7 @@ describe('createV2Setup e2e', () => {
 
   test('disabled_hooks chat-headers skips the model.request bridge registration', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['chat-headers'],
@@ -5089,7 +5085,7 @@ describe('createV2Setup e2e', () => {
     // Control: the default config registers the model.request bridge, so
     // the absence above is the gate and not a dead registration path.
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({ companion: { enabled: false } }),
     );
     const control = makeMockV2Context(projectDir);
@@ -5238,7 +5234,7 @@ describe('createV2Setup e2e', () => {
 
   test('mock context: native prompt hook observes external intent synchronously before permission/profile awaits and suppresses stale retry switch', async () => {
     await Bun.write(
-      path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(projectDir, '.opencode', 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         fallback: { maxRetries: 1 },
@@ -5392,7 +5388,7 @@ describe('createV2Setup e2e', () => {
 
     const setupInherit = async (pinned?: Record<string, unknown>) => {
       await Bun.write(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({
           companion: { enabled: false },
           agents: { explorer: { inheritModelFrom: 'session' } },

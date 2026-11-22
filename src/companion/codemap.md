@@ -12,7 +12,7 @@ The companion system consists of two main components following a **Producer-Cons
   - Listens to OpenCode session lifecycle events (`session.status`, `session.deleted`)
   - Tracks agent activity per session (orchestrator, fixers, etc.)
   - Publishes live session model metadata for active agent tiles; variants are retained only from observed live chat selections, never inferred from static defaults
-  - Maintains state in a JSON file at `~/.local/share/opencode/storage/oh-my-opencode-slim/companion-state.json`
+  - Maintains state in a JSON file at `~/.local/share/opencode/storage/cmd-slim/companion-state.json`
   - Uses a stable per-project manager identity within each OpenCode process so multiple project scopes coexist instead of overwriting one `proc_<pid>` row
   - Reads one machine-wide attachment record per companion-enabled TUI process; stale records use PID plus start-time identity on Linux and PID-only liveness elsewhere
   - Keeps each project row only while that project's TUI has a live attachment
@@ -66,7 +66,7 @@ used by the root without eagerly loading Companion machinery.
 - State file contains array of active sessions with their current agent activity
 - Binary path determined by:
   - User config (`binaryPath` in companion config)
-  - Default location: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/`
+  - Default location: `~/.local/share/opencode/storage/cmd-slim/bin/`
 
 ### Binary Distribution
 
@@ -93,7 +93,7 @@ TUI plugin → per-process attachment → CompanionManager poll
 
 2. **TUI attachment**
    - Only the loaded OMOS TUI plugin with its `tui` gate enabled attaches; headless serve/run and ACP/editor clients do not
-   - A companion-enabled TUI writes `<storage>/oh-my-opencode-slim/tui-attach/<pid>.json` on load
+   - A companion-enabled TUI writes `<storage>/cmd-slim/tui-attach/<pid>.json` on load
    - V2 writes the record before awaited setup work to minimize a reload gap
    - Dispose best-effort deletes only that TUI process's record
    - The native window remains open while any attached TUI is live; its empty-session handling closes it after the last project row is removed
@@ -184,15 +184,15 @@ interface CompanionConfig {
 
 ### Storage Locations
 
-- **State file**: `~/.local/share/opencode/storage/oh-my-opencode-slim/companion-state.json`
-- **Binary**: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion[.exe]`
-- **Metadata**: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion.json`
+- **State file**: `~/.local/share/opencode/storage/cmd-slim/companion-state.json`
+- **Binary**: `~/.local/share/opencode/storage/cmd-slim/bin/cmd-slim-companion[.exe]`
+- **Metadata**: `~/.local/share/opencode/storage/cmd-slim/bin/cmd-slim-companion.json`
 
 ### GitHub Release Artifacts
 
 - Repository: `alvinunreal/oh-my-opencode-companion`
 - Release tag pattern: `companion-v{version}`
-- Artifact names: `oh-my-opencode-slim-companion-v{version}-{target}.{tar.gz|zip}`
+- Artifact names: `cmd-slim-companion-v{version}-{target}.{tar.gz|zip}`
 - The plugin's scheduled/manual manifest-sync workflow hashes all five public
   release archives and opens a plugin-local PR; native releases remain autonomous.
 - Offline manifest validation and pinned remote release/hash verification are

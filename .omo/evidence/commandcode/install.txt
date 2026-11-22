@@ -1,0 +1,29 @@
+Command Code native mod installation
+
+Working directory: /var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk
+HOME: /var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk
+
+Command:
+HOME=/var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk cmd mods add /Users/aleph/Projects/cmd-slim --global
+Exit code: 0
+stdout:
+Installing local mod source /Users/aleph/Projects/cmd-slim (user)…
+✔ Installed local:/Users/aleph/Projects/cmd-slim
+  /Users/aleph/Projects/cmd-slim
+  Recorded in ~/.commandcode/settings.json
+
+Command:
+HOME=/var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk cmd mods list
+Exit code: 0
+stdout:
+Mods (1)
+  oh-my-opencode-slim · user · from local:/Users/aleph/Projects/cmd-slim
+
+Temporary settings JSON (/var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk/.commandcode/settings.json):
+{
+  "mods": {
+    "sources": [
+      "/Users/aleph/Projects/cmd-slim"
+    ]
+  }
+}

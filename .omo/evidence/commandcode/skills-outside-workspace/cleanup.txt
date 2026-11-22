@@ -1,0 +1,6 @@
+CommandCode codemap QA cleanup receipt
+PTY command exit: 0 (from metadata.json)
+Owned browser: connectPipe session closed in helper finally; helper exited 0
+Temporary profiles remaining under RUN_TMP: none
+Evidence files: terminal.png, terminal.txt, terminal-ansi.txt, metadata.json
+TUI check: 2 lines, max width 7/120, no overflow, no border drift.

@@ -161,7 +161,7 @@ test('offline manifest validation rejects wrong repo, version, assets and hashes
     request: releaseRequest(release),
   });
   for (const patch of [
-    { repo: 'alvinunreal/oh-my-opencode-slim' },
+    { repo: 'itokun99/cmd-slim' },
     { version: 'latest' },
     { tag: 'companion-v0.1.4' },
     { checksums: {} },

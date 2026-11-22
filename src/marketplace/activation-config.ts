@@ -42,13 +42,12 @@ function configWritePath(
   const paths = findPluginConfigPaths(directory);
   if (scope === 'project') {
     return (
-      paths.projectConfigPath ??
-      join(directory, '.opencode', 'oh-my-opencode-slim.jsonc')
+      paths.projectConfigPath ?? join(directory, '.opencode', 'cmd-slim.jsonc')
     );
   }
   return (
     paths.userConfigPath ??
-    join(getConfigSearchDirs()[0] ?? '', 'oh-my-opencode-slim.jsonc')
+    join(getConfigSearchDirs()[0] ?? '', 'cmd-slim.jsonc')
   );
 }
 

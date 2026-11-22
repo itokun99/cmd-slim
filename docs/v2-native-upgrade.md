@@ -4,7 +4,7 @@ Slim requires **OpenCode 2.3.0 or newer**. Upgrade OpenCode before switching
 to this Slim release. For npm installations, use
 `npm install -g @opencode/cli@latest`. Then rerun the Slim installer to
 register it under OpenCode's `plugins` configuration.
-On OpenCode 1.x, pin `oh-my-opencode-slim@3.0.7` in the `plugin` list instead.
+On OpenCode 1.x, pin `cmd-slim@3.0.7` in the `plugin` list instead.
 
 OpenCode runs subagents in the background and reports each settled child
 period to its parent. [OpenCode 2.3 release notes](https://opencode.ai/changelog/v2.3.0)
@@ -36,12 +36,12 @@ source file, key and value:
 <config path>: Unsupported backgroundJobs.concurrency.providerConcurrency.openai = 2 on OpenCode v2: Slim no longer enforces this limit. Remove the key or set it to 0, then run /reload.
 ```
 
-From each project, run `oh-my-opencode-slim doctor` using the new plugin
+From each project, run `cmd-slim doctor` using the new plugin
 version. It reports incompatible settings in
 each configuration file before you start OpenCode.
-When startup is refused, OpenCode shows "Plugin failed: oh-my-opencode-slim".
+When startup is refused, OpenCode shows "Plugin failed: cmd-slim".
 Open `/plugins` and select "view error" for the file and setting, or run
-`oh-my-opencode-slim doctor`. After correcting the file, run `/reload`.
+`cmd-slim doctor`. After correcting the file, run `/reload`.
 
 | Existing setting | V2 behavior |
 |---|---|

@@ -110,7 +110,7 @@ describe('createV2Setup generate hook shaping', () => {
     // disabled, plus orchestrator request options so the runtime-profile step
     // has bytes to apply (the parity assertion must not be vacuous).
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         companion: { enabled: false },
         agents: {

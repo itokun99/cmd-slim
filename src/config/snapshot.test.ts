@@ -13,7 +13,7 @@ const originalEnv = { ...process.env };
 const spies: Array<{ mockRestore: () => void }> = [];
 
 function userConfigPath(extension = '.json'): string {
-  return path.join(userConfigDir, `oh-my-opencode-slim${extension}`);
+  return path.join(userConfigDir, `cmd-slim${extension}`);
 }
 
 function writeUserConfig(content: unknown, extension = '.json'): string {
@@ -146,9 +146,9 @@ describe('readPluginConfigSnapshot', () => {
   });
 
   test('a failed environment scan is not cached', () => {
-    process.env.OMOS_TEST_MODEL = 'provider/one';
+    process.env.CMD_SLIM_TEST_MODEL = 'provider/one';
     const target = writeUserConfig({
-      agents: { oracle: { model: '{env:OMOS_TEST_MODEL}' } },
+      agents: { oracle: { model: '{env:CMD_SLIM_TEST_MODEL}' } },
     });
     const original = fs.readFileSync;
     let reads = 0;
@@ -171,19 +171,21 @@ describe('readPluginConfigSnapshot', () => {
     expect(
       readPluginConfigSnapshot(projectDir).config.agents?.oracle?.model,
     ).toBe('provider/one');
-    process.env.OMOS_TEST_MODEL = 'provider/two';
+    process.env.CMD_SLIM_TEST_MODEL = 'provider/two';
     expect(
       readPluginConfigSnapshot(projectDir).config.agents?.oracle?.model,
     ).toBe('provider/two');
   });
 
   test('referenced environment values invalidate the cached config', () => {
-    process.env.OMOS_TEST_MODEL = 'provider/one';
-    writeUserConfig({ agents: { oracle: { model: '{env:OMOS_TEST_MODEL}' } } });
+    process.env.CMD_SLIM_TEST_MODEL = 'provider/one';
+    writeUserConfig({
+      agents: { oracle: { model: '{env:CMD_SLIM_TEST_MODEL}' } },
+    });
     expect(
       readPluginConfigSnapshot(projectDir).config.agents?.oracle?.model,
     ).toBe('provider/one');
-    process.env.OMOS_TEST_MODEL = 'provider/two';
+    process.env.CMD_SLIM_TEST_MODEL = 'provider/two';
     expect(
       readPluginConfigSnapshot(projectDir).config.agents?.oracle?.model,
     ).toBe('provider/two');

@@ -25,7 +25,7 @@ size. The supported extension paths are:
 - Marketplace agent packages — the intended home for opinionated roles. On PR
   #1347 alvinunreal proposed exactly this for JEV-style classifiers: "make
   optional, agent on new marketplace".
-- Custom agents in `oh-my-opencode-slim.jsonc`.
+- Custom agents in `cmd-slim.jsonc`.
 
 Specific instances of this ceiling are recorded in
 `.out-of-scope/bundled-reviewer-agent.md` (reviewer agent + review protocol)

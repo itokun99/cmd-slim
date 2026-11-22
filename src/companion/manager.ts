@@ -133,13 +133,7 @@ function pidFilePath(): string {
     xdg && path.isAbsolute(xdg)
       ? xdg
       : path.join(os.homedir(), '.local', 'share');
-  return path.join(
-    base,
-    'opencode',
-    'storage',
-    'oh-my-opencode-slim',
-    'companion.pid',
-  );
+  return path.join(base, 'opencode', 'storage', 'cmd-slim', 'companion.pid');
 }
 
 interface SpawnAttemptAttachment {
@@ -314,17 +308,8 @@ function defaultBinaryPath(): string {
       ? xdg
       : path.join(os.homedir(), '.local', 'share');
   const binaryName =
-    os.platform() === 'win32'
-      ? 'oh-my-opencode-slim-companion.exe'
-      : 'oh-my-opencode-slim-companion';
-  return path.join(
-    base,
-    'opencode',
-    'storage',
-    'oh-my-opencode-slim',
-    'bin',
-    binaryName,
-  );
+    os.platform() === 'win32' ? 'cmd-slim-companion.exe' : 'cmd-slim-companion';
+  return path.join(base, 'opencode', 'storage', 'cmd-slim', 'bin', binaryName);
 }
 
 export function resolveCompanionBinaryPath(

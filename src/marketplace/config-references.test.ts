@@ -46,8 +46,8 @@ function createConfigs() {
   const root = mkdtempSync(join(tmpdir(), 'marketplace-config-references-'));
   const project = join(root, 'project');
   const configDir = join(root, 'config', 'opencode');
-  const userPath = join(configDir, 'oh-my-opencode-slim.jsonc');
-  const projectPath = join(project, '.opencode', 'oh-my-opencode-slim.jsonc');
+  const userPath = join(configDir, 'cmd-slim.jsonc');
+  const projectPath = join(project, '.opencode', 'cmd-slim.jsonc');
   process.env.XDG_CONFIG_HOME = join(root, 'config');
   mkdirSync(configDir, { recursive: true });
   mkdirSync(join(project, '.opencode'), { recursive: true });
@@ -389,7 +389,7 @@ describe('marketplace config reference cleanup', () => {
     const fixture = createConfigs();
     const defaultConfigDir = join(fixture.root, 'config', 'opencode');
     const customConfigDir = join(fixture.root, 'custom', 'opencode');
-    const customConfigPath = join(customConfigDir, 'oh-my-opencode-slim.jsonc');
+    const customConfigPath = join(customConfigDir, 'cmd-slim.jsonc');
     const originalMkdir = fs.mkdirSync;
     try {
       process.env.OPENCODE_CONFIG_DIR = customConfigDir;
@@ -409,7 +409,7 @@ describe('marketplace config reference cleanup', () => {
         const resolvedPath = resolve(path.toString());
         if (
           resolvedPath.startsWith(`${resolve(defaultConfigDir)}${sep}`) &&
-          resolvedPath.includes('.oh-my-opencode-slim.')
+          resolvedPath.includes('.cmd-slim.')
         ) {
           throw Object.assign(
             new Error('default config directory is read-only'),
@@ -437,7 +437,7 @@ describe('marketplace config reference cleanup', () => {
         ).toEqual([]);
         expect(
           readdirSync(defaultConfigDir).some((name) =>
-            name.includes('.oh-my-opencode-slim.'),
+            name.includes('.cmd-slim.'),
           ),
         ).toBe(false);
       } finally {
@@ -484,7 +484,7 @@ describe('marketplace config reference cleanup', () => {
           resolve(path.toString()).startsWith(
             `${resolve(projectConfigDir)}${sep}`,
           ) &&
-          resolve(path.toString()).includes('.oh-my-opencode-slim.')
+          resolve(path.toString()).includes('.cmd-slim.')
         ) {
           throw Object.assign(new Error('unexpected project config lock'), {
             code: 'EACCES',

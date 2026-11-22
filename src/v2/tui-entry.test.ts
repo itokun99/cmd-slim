@@ -64,7 +64,7 @@ process.stdout.write('PROBE ' + JSON.stringify(report) + '\\n');
 interface Scenario {
   /** User-level config file content; an explicit `{}` stops the search. */
   userConfig: Record<string, unknown>;
-  /** Project `.opencode/oh-my-opencode-slim.json` content, if any. */
+  /** Project `.opencode/cmd-slim.json` content, if any. */
   projectConfig?: Record<string, unknown>;
   /** Ancestor `.opencode` config outside the project's `.git` boundary. */
   ancestorConfig?: Record<string, unknown>;
@@ -75,7 +75,7 @@ function buildFixture(root: string, scenario: Scenario): string {
   const configHome = join(root, 'config');
   mkdirSync(configHome, { recursive: true });
   writeFileSync(
-    join(configHome, 'oh-my-opencode-slim.json'),
+    join(configHome, 'cmd-slim.json'),
     JSON.stringify(scenario.userConfig, null, 2),
   );
   // The project is where the contracts' directory points; `cwd` is a
@@ -87,14 +87,14 @@ function buildFixture(root: string, scenario: Scenario): string {
   if (scenario.projectConfig) {
     mkdirSync(join(project, '.opencode'), { recursive: true });
     writeFileSync(
-      join(project, '.opencode', 'oh-my-opencode-slim.json'),
+      join(project, '.opencode', 'cmd-slim.json'),
       JSON.stringify(scenario.projectConfig, null, 2),
     );
   }
   if (scenario.ancestorConfig) {
     mkdirSync(join(root, '.opencode'), { recursive: true });
     writeFileSync(
-      join(root, '.opencode', 'oh-my-opencode-slim.json'),
+      join(root, '.opencode', 'cmd-slim.json'),
       JSON.stringify(scenario.ancestorConfig, null, 2),
     );
   }

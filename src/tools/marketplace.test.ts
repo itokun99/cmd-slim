@@ -172,7 +172,7 @@ describe('marketplace tools', () => {
       expect(JSON.parse(await result)).toMatchObject({ desiredPackageIds: [] });
 
       const configDir = join(root, '.opencode');
-      const configPath = join(configDir, 'oh-my-opencode-slim.json');
+      const configPath = join(configDir, 'cmd-slim.json');
       mkdirSync(configDir, { recursive: true });
       writeFileSync(
         configPath,
@@ -182,9 +182,7 @@ describe('marketplace tools', () => {
         }),
       );
       const configOwner = acquireMarketplaceLease(
-        getMarketplacePaths(
-          join(configDir, '.oh-my-opencode-slim.json.write-lock'),
-        ),
+        getMarketplacePaths(join(configDir, '.cmd-slim.json.write-lock')),
       );
       let configReleased = false;
       try {

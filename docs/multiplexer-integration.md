@@ -33,7 +33,7 @@ TUI client that displays their parent session.
 
 ## Overview
 
-When OpenCode launches child agent sessions, oh-my-opencode-slim can open panes
+When OpenCode launches child agent sessions, cmd-slim can open panes
 for those sessions automatically.
 
 - **Real-time visibility** into agent activity
@@ -105,7 +105,7 @@ produce no panes and no diagnostic noise.
 
 ### 1. Enable the multiplexer
 
-Edit `~/.config/opencode/oh-my-opencode-slim.json` (or `.jsonc`):
+Edit `~/.config/opencode/cmd-slim.json` (or `.jsonc`):
 
 **Auto-detect (recommended):**
 
@@ -448,9 +448,9 @@ produces one `multiplexer.host-unsupported` record per process; shared and
 
 **Log paths:**
 
-- Client (TUI): `$HOME/.local/share/opencode/log/oh-my-opencode-slim.tui-<stamp>.log`
+- Client (TUI): `$HOME/.local/share/opencode/log/cmd-slim.tui-<stamp>.log`
   (honors `OPENCODE_LOG_DIR`; does not follow `XDG_DATA_HOME`)
-- Server: `$HOME/.local/share/opencode/log/oh-my-opencode-slim.<stamp>.log`
+- Server: `$HOME/.local/share/opencode/log/cmd-slim.<stamp>.log`
 
 ## Known Limitations
 
@@ -600,7 +600,7 @@ removed or changed behavior, with migration guidance:
 | # | Item | Old behavior | New behavior | Migration |
 |---|------|--------------|--------------|-----------|
 | 1 | `multiplexer.zellij_pane_mode` + agent-tab | Dedicated `opencode-agents` tab; `current-tab` opted into the parent tab | Removed: ignored with a warning. Zellij panes always open in the parent pane's tab | Delete `zellij_pane_mode` from config |
-| 2 | tmux pane location registry | The TUI wrote `…/opencode/storage/oh-my-opencode-slim/tmux-panes/<hash>.json` (session → `TMUX_PANE`, owner pid, 30 s TTL); the server read it and otherwise fell back to the **server's own** `TMUX_PANE` | No cross-process files at runtime. Each client anchors on its own `TMUX_PANE`, re-resolved at spawn time, and addresses its own tmux server via `-S <socket>` from `TMUX` | None. Stale `tmux-panes/*.json` files can be deleted; nothing reads them |
+| 2 | tmux pane location registry | The TUI wrote `…/opencode/storage/cmd-slim/tmux-panes/<hash>.json` (session → `TMUX_PANE`, owner pid, 30 s TTL); the server read it and otherwise fell back to the **server's own** `TMUX_PANE` | No cross-process files at runtime. Each client anchors on its own `TMUX_PANE`, re-resolved at spawn time, and addresses its own tmux server via `-S <socket>` from `TMUX` | None. Stale `tmux-panes/*.json` files can be deleted; nothing reads them |
 | 4 | cmux-tui adapter | The macOS app — a different product that only shares the name (0.64.x, surface model): `CMUX_SOCKET_PATH` / workspace / surface ids, readiness polling, deferred spawn retries, orphan cooldowns, finite close budgets, hot-reload takeover, and vertical `equalize` rebalancing | Rewritten for **cmux-tui** (`cmux.protocol/2`): `CMUX_TUI_SOCKET` (or legacy `CMUX_MUX_SOCKET`), two-hop anchor (`CMUX_TUI_TERMINAL_ID` → terminal → tab → pane), a sibling tab appended inside the parent pane (`pane run --on-exit keep --name <parent/child> -- <argv>`), `terminal close`; availability by protocol read self-check, never `--version`; no cooldowns, budgets, deferred spawns, registries, `equalize`, or screen-level splits | Install **cmux-tui** (`cmux-tui-v0.13.3+`). The macOS app and the CLI it bundles are out of scope; macOS and Linux use the same cmux-tui binary and interface |
 | 9 | Server-side pane execution | `src/index.ts` built a multiplexer session manager and routed `session.created/status/idle/deleted` on the server; pane code read multiplexer env from the server process | Pane code lives only in the TUI entry's dependency graph. The server never creates, closes, or positions a pane and never reads multiplexer environment variables (invariant I1) | None. Headless hosts are unaffected; v2 TUI hosts wire the lifecycle through the v2 host adapter (shared/`--server` supported, `--standalone` fail-closed) |
 | 11 | `multiplexer.type: "cmux"` value | The type value `"cmux"` selected the cmux-tui adapter | The value is renamed to `"cmux-tui"`; `"cmux"` is no longer a valid type, so the key is dropped, the type falls back to `"none"` (pane management disabled), and a once-per-process diagnostic reports the rename | Rename the value to `"cmux-tui"` |
@@ -610,7 +610,7 @@ removed or changed behavior, with migration guidance:
 **No panes at all**
 
 1. Check the client log
-   (`$HOME/.local/share/opencode/log/oh-my-opencode-slim.tui-*.log`) for the
+   (`$HOME/.local/share/opencode/log/cmd-slim.tui-*.log`) for the
    `no pane` reason.
 2. `admission-none` → set `multiplexer.type` to `auto` or the right adapter.
 3. `admission-mismatch` → the configured adapter is not the one the client is

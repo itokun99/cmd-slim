@@ -112,7 +112,7 @@ Full reasoning, evidence, and the alternatives that were ruled out:
 
 Add a council model and at least one council preset to your plugin config:
 
-`~/.config/opencode/oh-my-opencode-slim.json`
+`~/.config/opencode/cmd-slim.json`
 
 ```jsonc
 {

@@ -138,7 +138,7 @@ Shown for v1. On v2, `v2-host.ts` supplies the base URL, an authenticated
 
 ```
 1. Client starts → createTuiPaneWiring():
-   ├─ init plugin log (oh-my-opencode-slim.tui-<stamp>.log)
+   ├─ init plugin log (cmd-slim.tui-<stamp>.log)
    ├─ load multiplexer config (invalid → type:none + one diagnostic)
    ├─ detect adapter from client env; apply FR-9 admission
    ├─ reflect serverUrl; embedded sentinel / probe failure → host-unreachable

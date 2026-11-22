@@ -178,7 +178,7 @@ export function switchPresetOnDisk(
     const hint =
       available.length > 0
         ? `Available presets: ${available.join(', ')}`
-        : 'No presets configured. Define presets in oh-my-opencode-slim.jsonc.';
+        : 'No presets configured. Define presets in cmd-slim.jsonc.';
     return {
       ok: false,
       presetName,
@@ -224,7 +224,7 @@ export function switchPresetOnDisk(
     return {
       ok: false,
       presetName,
-      message: `Cannot switch to preset "${presetName}": project config (.opencode) explicitly sets preset "${projectPreset}", which takes precedence on reload. Remove or update the preset in .opencode/oh-my-opencode-slim.jsonc first.`,
+      message: `Cannot switch to preset "${presetName}": project config (.opencode) explicitly sets preset "${projectPreset}", which takes precedence on reload. Remove or update the preset in .opencode/cmd-slim.jsonc first.`,
       summary: [],
     };
   }
@@ -527,7 +527,7 @@ function persistPresetName(
     return {
       ok: false,
       message:
-        'No user config file was found. Create oh-my-opencode-slim.jsonc or .json before switching presets.',
+        'No user config file was found. Create cmd-slim.jsonc or .json before switching presets.',
     };
   }
 
@@ -561,7 +561,7 @@ function persistProjectPresetName(
   try {
     const existing = findPluginConfigPaths(directory).projectConfigPath;
     projectConfigPath =
-      existing ?? join(directory, '.opencode', 'oh-my-opencode-slim.jsonc');
+      existing ?? join(directory, '.opencode', 'cmd-slim.jsonc');
   } catch (error) {
     return {
       ok: false,

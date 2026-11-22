@@ -84,7 +84,7 @@ export interface TuiSnapshot {
 }
 
 export const TUI_SESSION_PARENTS_MAX = 256;
-const STATE_DIR = 'oh-my-opencode-slim';
+const STATE_DIR = 'cmd-slim';
 const STATE_FILE = 'tui-state.json';
 const STATE_LOCK_RETRY_MS = 5;
 const STATE_LOCK_TIMEOUT_MS = 1_000;

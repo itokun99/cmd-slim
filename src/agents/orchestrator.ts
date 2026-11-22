@@ -32,7 +32,7 @@ export function resolvePrompt(
 ): string {
   if (inlinePrompt !== undefined && filePrompt !== undefined) {
     console.warn(
-      `[oh-my-opencode] Agent '${agentName}': inline prompt overrides prompt file (${agentName}.md). Remove the inline prompt to use the file.`,
+      `[cmd-slim] Agent '${agentName}': inline prompt overrides prompt file (${agentName}.md). Remove the inline prompt to use the file.`,
     );
   }
   const effectiveBase = inlinePrompt ?? filePrompt ?? fallback;

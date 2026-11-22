@@ -56,7 +56,7 @@ describe('marketplace CLI', () => {
       mkdirSync(join(root, 'repo', '.git'), { recursive: true });
       mkdirSync(project, { recursive: true });
       writeFileSync(
-        join(root, '.opencode', 'oh-my-opencode-slim.json'),
+        join(root, '.opencode', 'cmd-slim.json'),
         JSON.stringify({
           preset: 'work',
           presets: { work: { marketplace: { agents: ['team/cli'] } } },

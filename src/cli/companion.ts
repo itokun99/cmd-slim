@@ -24,7 +24,7 @@ async function installCompanion(config: {
   }
 
   const ext = process.platform === 'win32' ? 'zip' : 'tar.gz';
-  const archiveName = `oh-my-opencode-slim-companion-v${COMPANION_MANIFEST.version}-${target}.${ext}`;
+  const archiveName = `cmd-slim-companion-v${COMPANION_MANIFEST.version}-${target}.${ext}`;
   const downloadUrl = `https://github.com/${COMPANION_MANIFEST.repo}/releases/download/${COMPANION_MANIFEST.tag}/${archiveName}`;
 
   if (config.dryRun) {
@@ -81,11 +81,11 @@ export function enableCompanionConfig(configPath: string): ConfigMergeResult {
 function printCompanionHelp(): void {
   console.log(`
 Usage:
-  bunx oh-my-opencode-slim companion install [--dry-run]
+  bunx cmd-slim companion install [--dry-run]
 
 Downloads the desktop companion binary for this platform and sets
-"companion": { "enabled": true } in the oh-my-opencode-slim config.
-Run "bunx oh-my-opencode-slim install" first.
+"companion": { "enabled": true } in the cmd-slim config.
+Run "bunx cmd-slim install" first.
 `);
 }
 
@@ -117,8 +117,8 @@ export async function runCompanionCommand(args: string[]): Promise<number> {
   const configPath = getExistingLiteConfigPath();
   if (!existsSync(configPath)) {
     console.error(
-      `No oh-my-opencode-slim config found at ${configPath}. ` +
-        'Run "bunx oh-my-opencode-slim install" first.',
+      `No cmd-slim config found at ${configPath}. ` +
+        'Run "bunx cmd-slim install" first.',
     );
     return 1;
   }

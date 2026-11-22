@@ -38,10 +38,7 @@ function makeConfig(): PluginConfig {
 }
 
 function userConfigPath(): string {
-  return path.join(
-    process.env.OPENCODE_CONFIG_DIR ?? '',
-    'oh-my-opencode-slim.json',
-  );
+  return path.join(process.env.OPENCODE_CONFIG_DIR ?? '', 'cmd-slim.json');
 }
 
 function writeUserConfig(content: Record<string, unknown>): void {
@@ -423,7 +420,7 @@ describe('v2 tui preset plugin', () => {
       Object.assign(stub.ctx, {
         client: {
           rpc: (contract: { id: string }) => {
-            expect(contract.id).toBe('oh-my-opencode-slim.session-preset.v1');
+            expect(contract.id).toBe('cmd-slim.session-preset.v1');
             return {
               read: async (input: unknown, options: unknown) => {
                 reads.push({ input, options });
@@ -526,7 +523,7 @@ describe('v2 tui preset plugin', () => {
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+        path.join(projectConfigDir, 'cmd-slim.jsonc'),
         JSON.stringify({ preset: 'locked-by-project' }),
       );
 
@@ -765,7 +762,7 @@ describe('v2 tui preset plugin', () => {
               dataHome,
               'opencode',
               'storage',
-              'oh-my-opencode-slim',
+              'cmd-slim',
               'tui-attach',
             ),
           ),
@@ -787,7 +784,7 @@ describe('v2 tui preset plugin', () => {
         dataHome,
         'opencode',
         'storage',
-        'oh-my-opencode-slim',
+        'cmd-slim',
         'tui-attach',
         `${process.pid}.json`,
       );
@@ -818,7 +815,7 @@ describe('v2 tui preset plugin', () => {
         dataHome,
         'opencode',
         'storage',
-        'oh-my-opencode-slim',
+        'cmd-slim',
         'tui-attach',
         `${process.pid}.json`,
       );
@@ -854,7 +851,7 @@ describe('v2 tui preset plugin', () => {
         'viewer-data',
         'opencode',
         'storage',
-        'oh-my-opencode-slim',
+        'cmd-slim',
         'tui-attach',
       );
       process.env.XDG_DATA_HOME = path.join(configHome, 'viewer-data');
@@ -1696,7 +1693,7 @@ describe('v2 tui preset plugin', () => {
       // The first project disables the command; the second does not.
       fs.mkdirSync(path.join(projectDir, '.opencode'), { recursive: true });
       fs.writeFileSync(
-        path.join(projectDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(projectDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({ disabled_commands: ['preset'] }),
       );
       const otherProject = fs.mkdtempSync(
@@ -1704,7 +1701,7 @@ describe('v2 tui preset plugin', () => {
       );
       fs.mkdirSync(path.join(otherProject, '.opencode'), { recursive: true });
       fs.writeFileSync(
-        path.join(otherProject, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(otherProject, '.opencode', 'cmd-slim.json'),
         JSON.stringify({}),
       );
       process.env.XDG_DATA_HOME = path.join(configHome, 'switch-preset-data');
@@ -2622,7 +2619,7 @@ describe('v2 tui preset plugin', () => {
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({ sidebar: false, multiplexer: { type: 'tmux' } }),
       );
       process.env.TMUX_PANE = '%1';
@@ -2660,7 +2657,7 @@ describe('v2 tui preset plugin', () => {
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({ sidebar: false, multiplexer: { type: 'tmux' } }),
       );
       process.env.TMUX_PANE = '%1';
@@ -2731,7 +2728,7 @@ describe('v2 tui preset plugin', () => {
         const configDir = path.join(directory, '.opencode');
         fs.mkdirSync(configDir, { recursive: true });
         fs.writeFileSync(
-          path.join(configDir, 'oh-my-opencode-slim.json'),
+          path.join(configDir, 'cmd-slim.json'),
           JSON.stringify({ multiplexer: { type } }),
         );
       }
@@ -2843,7 +2840,7 @@ describe('v2 tui preset plugin', () => {
         const configDir = path.join(directory, '.opencode');
         fs.mkdirSync(configDir, { recursive: true });
         fs.writeFileSync(
-          path.join(configDir, 'oh-my-opencode-slim.json'),
+          path.join(configDir, 'cmd-slim.json'),
           JSON.stringify({
             multiplexer: { type },
             preset,
@@ -3164,7 +3161,7 @@ describe('v2 tui preset plugin', () => {
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({ sidebar: false, multiplexer: { type: 'tmux' } }),
       );
       process.env.TMUX_PANE = '%1';
@@ -3199,10 +3196,7 @@ describe('v2 tui preset plugin', () => {
       const stub = makeSetupCtx();
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
-      const configPath = path.join(
-        projectConfigDir,
-        'oh-my-opencode-slim.json',
-      );
+      const configPath = path.join(projectConfigDir, 'cmd-slim.json');
       fs.writeFileSync(
         configPath,
         JSON.stringify({ sidebar: false, multiplexer: { type: 'none' } }),
@@ -3277,10 +3271,7 @@ describe('v2 tui preset plugin', () => {
       const stub = makeSetupCtx();
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
-      const configPath = path.join(
-        projectConfigDir,
-        'oh-my-opencode-slim.json',
-      );
+      const configPath = path.join(projectConfigDir, 'cmd-slim.json');
       fs.writeFileSync(
         configPath,
         JSON.stringify({ multiplexer: { type: 'tmux' } }),
@@ -3351,10 +3342,7 @@ describe('v2 tui preset plugin', () => {
       const stub = makeSetupCtx();
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
-      const configPath = path.join(
-        projectConfigDir,
-        'oh-my-opencode-slim.json',
-      );
+      const configPath = path.join(projectConfigDir, 'cmd-slim.json');
       fs.writeFileSync(
         configPath,
         JSON.stringify({ sidebar: false, multiplexer: { type: 'tmux' } }),
@@ -3421,10 +3409,7 @@ describe('v2 tui preset plugin', () => {
       const stub = makeSetupCtx();
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
-      const configPath = path.join(
-        projectConfigDir,
-        'oh-my-opencode-slim.json',
-      );
+      const configPath = path.join(projectConfigDir, 'cmd-slim.json');
       fs.writeFileSync(
         configPath,
         JSON.stringify({ sidebar: false, multiplexer: { type: 'none' } }),

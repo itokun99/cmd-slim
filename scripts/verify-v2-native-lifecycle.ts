@@ -66,7 +66,7 @@ type PackEntry = { filename?: string };
 const ROOT = '/tmp/opencode/v2-native-lifecycle';
 const HOST_VERSION = '2.3.2';
 const HOST = process.env.V2_LIFECYCLE_HOST ?? 'opencode';
-const PLUGIN_KV_NAMESPACE = `plugin:${[...'oh-my-opencode-slim']
+const PLUGIN_KV_NAMESPACE = `plugin:${[...'cmd-slim']
   .map((character) => character.charCodeAt(0).toString(16).padStart(4, '0'))
   .join('')}:`;
 const REPO = path.resolve(import.meta.dir, '..');
@@ -568,10 +568,7 @@ class Host {
       JSON.stringify(hostConfig(installed, this.model), null, 2),
     );
     await writeFile(
-      path.join(
-        this.env.OPENCODE_CONFIG_DIR as string,
-        'oh-my-opencode-slim.json',
-      ),
+      path.join(this.env.OPENCODE_CONFIG_DIR as string, 'cmd-slim.json'),
       JSON.stringify(customConfig ?? pluginConfig(mode), null, 2),
     );
     await writeFile(
@@ -912,13 +909,11 @@ async function lifecycle(host: Host, mode: Mode, results: Evidence[]) {
     async () => {
       const plugins = await poll('packed plugin inventory', async () => {
         const list = await host.request<PluginInfo[]>('/api/plugin');
-        return list.some((plugin) => plugin.id === 'oh-my-opencode-slim')
+        return list.some((plugin) => plugin.id === 'cmd-slim')
           ? list
           : undefined;
       });
-      const packed = plugins.find(
-        (plugin) => plugin.id === 'oh-my-opencode-slim',
-      );
+      const packed = plugins.find((plugin) => plugin.id === 'cmd-slim');
       assert(
         packed?.state.status === 'active',
         `Packed plugin not active: ${packed?.state.error ?? 'missing'}`,
@@ -938,7 +933,7 @@ async function lifecycle(host: Host, mode: Mode, results: Evidence[]) {
         path.join(host.root, 'plugins.json'),
         JSON.stringify(plugins, null, 2),
       );
-      return { plugin: 'oh-my-opencode-slim', agentCount: agents.length };
+      return { plugin: 'cmd-slim', agentCount: agents.length };
     },
   );
   await checkCase(
@@ -2223,8 +2218,7 @@ async function strictManaged(
             const list = await migrated.request<PluginInfo[]>('/api/plugin');
             return list.some(
               (plugin) =>
-                plugin.id === 'oh-my-opencode-slim' &&
-                plugin.state.status === 'active',
+                plugin.id === 'cmd-slim' && plugin.state.status === 'active',
             )
               ? list
               : undefined;
@@ -2272,8 +2266,7 @@ async function strictManaged(
         assert(
           !plugins.some(
             (plugin) =>
-              plugin.id === 'oh-my-opencode-slim' &&
-              plugin.state.status === 'active',
+              plugin.id === 'cmd-slim' && plugin.state.status === 'active',
           ),
           'Plugin with a positive limit remained active',
         );
@@ -2293,12 +2286,7 @@ async function strictManaged(
         );
         assert(
           diagnostic.includes(
-            path.join(
-              refusedRoot,
-              'config',
-              'opencode',
-              'oh-my-opencode-slim.json',
-            ),
+            path.join(refusedRoot, 'config', 'opencode', 'cmd-slim.json'),
           ),
         );
         assert.match(
@@ -2394,12 +2382,11 @@ async function selfCheck() {
       parsePackJson(`npm notice\n${JSON.stringify([packEntry])}\n`),
       [packEntry],
     );
+    assert.deepEqual(parsePackJson(JSON.stringify({ 'cmd-slim': packEntry })), [
+      packEntry,
+    ]);
     assert.deepEqual(
-      parsePackJson(JSON.stringify({ 'oh-my-opencode-slim': packEntry })),
-      [packEntry],
-    );
-    assert.deepEqual(
-      parsePackJson(JSON.stringify({ 'oh-my-opencode-slim': [packEntry] })),
+      parsePackJson(JSON.stringify({ 'cmd-slim': [packEntry] })),
       [packEntry],
     );
     assert(!('backgroundJobs' in pluginConfig('default')));
@@ -2484,7 +2471,7 @@ async function main() {
       path.join(root, 'app'),
       path.join(root, 'install.log'),
     );
-    installed = path.join(root, 'app', 'node_modules', 'oh-my-opencode-slim');
+    installed = path.join(root, 'app', 'node_modules', 'cmd-slim');
     const packageInfo = await Bun.file(
       path.join(installed, 'package.json'),
     ).json();

@@ -168,7 +168,7 @@ describe('task_report', () => {
       sessionID: 'parent',
       delivery: 'steer',
       resume: true,
-      description: 'oh-my-opencode-slim internal initiator',
+      description: 'cmd-slim internal initiator',
       metadata: { [INTERNAL_INITIATOR_METADATA_KEY]: true },
     });
     expect(admission?.text).toContain('kind="escalation"');

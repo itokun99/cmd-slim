@@ -40,7 +40,7 @@ beforeEach(() => {
 
   const userConfigDir = path.join(tempDir, 'xdg-config', 'opencode');
   fs.mkdirSync(userConfigDir, { recursive: true });
-  fs.writeFileSync(path.join(userConfigDir, 'oh-my-opencode-slim.json'), '{}');
+  fs.writeFileSync(path.join(userConfigDir, 'cmd-slim.json'), '{}');
 });
 
 afterEach(() => {
@@ -89,7 +89,7 @@ test('lists inherited presets without writing ancestor project configs', () => {
   const configPaths = configs.map(({ directory, config }) => {
     const configDir = path.join(directory, '.opencode');
     fs.mkdirSync(configDir);
-    const filename = path.join(configDir, 'oh-my-opencode-slim.json');
+    const filename = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(filename, JSON.stringify(config));
     return filename;
   });
@@ -111,7 +111,7 @@ test('preserves valid presets and pins around a malformed ancestor layer', () =>
     fs.mkdirSync(path.join(directory, '.opencode'), { recursive: true });
   }
   fs.writeFileSync(
-    path.join(workspace, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(workspace, '.opencode', 'cmd-slim.json'),
     JSON.stringify({
       preset: 'shared',
       presets: {
@@ -120,11 +120,11 @@ test('preserves valid presets and pins around a malformed ancestor layer', () =>
     }),
   );
   fs.writeFileSync(
-    path.join(repository, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(repository, '.opencode', 'cmd-slim.json'),
     '{ invalid',
   );
   fs.writeFileSync(
-    path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(worktree, '.opencode', 'cmd-slim.json'),
     JSON.stringify({ presets: { local: { fixer: { model: 'test/local' } } } }),
   );
 
@@ -146,16 +146,12 @@ test('preserves valid presets and pins around a malformed ancestor layer', () =>
 test('skips an unreadable ancestor without hiding valid project presets', () => {
   const workspace = path.join(tempDir, 'workspace');
   const worktree = path.join(workspace, 'worktrees', 'feature');
-  const filename = path.join(
-    workspace,
-    '.opencode',
-    'oh-my-opencode-slim.json',
-  );
+  const filename = path.join(workspace, '.opencode', 'cmd-slim.json');
   fs.mkdirSync(path.dirname(filename), { recursive: true });
   fs.writeFileSync(filename, '{}');
   fs.mkdirSync(path.join(worktree, '.opencode'), { recursive: true });
   fs.writeFileSync(
-    path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(worktree, '.opencode', 'cmd-slim.json'),
     JSON.stringify({ presets: { local: { fixer: { model: 'test/local' } } } }),
   );
   const originalRead = fs.readFileSync;
@@ -181,7 +177,7 @@ test('ignores schema-invalid ancestor pins and presets just like runtime loading
     fs.mkdirSync(path.join(directory, '.opencode'), { recursive: true });
   }
   fs.writeFileSync(
-    path.join(workspace, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(workspace, '.opencode', 'cmd-slim.json'),
     JSON.stringify({
       autoUpdate: 'not-a-boolean',
       preset: 'shared',
@@ -189,7 +185,7 @@ test('ignores schema-invalid ancestor pins and presets just like runtime loading
     }),
   );
   fs.writeFileSync(
-    path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(worktree, '.opencode', 'cmd-slim.json'),
     JSON.stringify({ presets: { local: { fixer: { model: 'test/local' } } } }),
   );
 
@@ -204,7 +200,7 @@ test('ignores schema-invalid ancestor pins and presets just like runtime loading
     tempDir,
     'xdg-config',
     'opencode',
-    'oh-my-opencode-slim.json',
+    'cmd-slim.json',
   );
   expect(JSON.parse(fs.readFileSync(userPath, 'utf-8')).preset).toBe('local');
 });
@@ -216,7 +212,7 @@ test('preset lookup uses runtime model inheritance rules across all layers', () 
     tempDir,
     'xdg-config',
     'opencode',
-    'oh-my-opencode-slim.json',
+    'cmd-slim.json',
   );
   fs.writeFileSync(
     userPath,
@@ -231,13 +227,13 @@ test('preset lookup uses runtime model inheritance rules across all layers', () 
     fs.mkdirSync(path.join(directory, '.opencode'), { recursive: true });
   }
   fs.writeFileSync(
-    path.join(workspace, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(workspace, '.opencode', 'cmd-slim.json'),
     JSON.stringify({
       presets: { shared: { fixer: { model: 'test/ancestor' } } },
     }),
   );
   fs.writeFileSync(
-    path.join(worktree, '.opencode', 'oh-my-opencode-slim.json'),
+    path.join(worktree, '.opencode', 'cmd-slim.json'),
     JSON.stringify({
       presets: {
         shared: { fixer: { inheritModelFrom: 'orchestrator' } },
@@ -264,13 +260,9 @@ test('repairs user preset MCPs in the catalog without rewriting the file', () =>
     tempDir,
     'xdg-config',
     'opencode',
-    'oh-my-opencode-slim.json',
+    'cmd-slim.json',
   );
-  const projectPath = path.join(
-    projectDir,
-    '.opencode',
-    'oh-my-opencode-slim.json',
-  );
+  const projectPath = path.join(projectDir, '.opencode', 'cmd-slim.json');
   fs.mkdirSync(path.dirname(projectPath), { recursive: true });
   fs.writeFileSync(
     userPath,
@@ -323,7 +315,7 @@ describe('switchPresetOnDisk', () => {
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userPath,
@@ -418,7 +410,7 @@ describe('switchPresetOnDisk', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
 
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = path.join(configDir, 'cmd-slim.jsonc');
     fs.writeFileSync(
       configPath,
       `{
@@ -454,10 +446,7 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, 'project');
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     fs.writeFileSync(
       projectConfigPath,
       `{
@@ -470,7 +459,7 @@ describe('switchPresetOnDisk', () => {
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userConfigPath,
@@ -504,7 +493,7 @@ describe('switchPresetOnDisk', () => {
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userConfigPath,
@@ -531,7 +520,7 @@ describe('switchPresetOnDisk', () => {
     const projectConfigPath = path.join(
       projectDir,
       '.opencode',
-      'oh-my-opencode-slim.jsonc',
+      'cmd-slim.jsonc',
     );
     expect(fs.existsSync(projectConfigPath)).toBe(true);
     expect(
@@ -547,17 +536,14 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, 'project-global');
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     fs.writeFileSync(projectConfigPath, JSON.stringify({ preset: 'local' }));
 
     const userConfigPath = path.join(
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userConfigPath,
@@ -598,7 +584,7 @@ describe('switchPresetOnDisk', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         presets: {
           localOnly: { orchestrator: { model: 'local-model' } },
@@ -625,10 +611,7 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, 'project-inherit');
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     fs.writeFileSync(
       projectConfigPath,
       `{
@@ -657,10 +640,7 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, 'project-inherit-duplicates');
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
-    const projectConfigPath = path.join(
-      projectConfigDir,
-      'oh-my-opencode-slim.jsonc',
-    );
+    const projectConfigPath = path.join(projectConfigDir, 'cmd-slim.jsonc');
     fs.writeFileSync(
       projectConfigPath,
       `{
@@ -694,7 +674,7 @@ describe('switchPresetOnDisk', () => {
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userConfigPath,
@@ -723,7 +703,7 @@ describe('switchPresetOnDisk', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         preset: 'local',
         presets: {
@@ -735,7 +715,7 @@ describe('switchPresetOnDisk', () => {
       tempDir,
       'xdg-config',
       'opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
     fs.writeFileSync(
       userConfigPath,
@@ -761,7 +741,7 @@ describe('switchPresetOnDisk', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = path.join(configDir, 'cmd-slim.jsonc');
     const activation = { agents_add: ['team/toolkit/reviewer'] };
     fs.writeFileSync(
       configPath,
@@ -802,7 +782,7 @@ describe('switchPresetOnDisk', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
 
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       `\uFEFF${JSON.stringify({
@@ -1018,10 +998,7 @@ describe('switchPresetOnDisk', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
-      '{ invalid json',
-    );
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{ invalid json');
 
     const config: PluginConfig = {
       presets: {
@@ -1042,10 +1019,7 @@ describe('switchPresetOnDisk', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
-      '{"preset":"old"}',
-    );
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{"preset":"old"}');
 
     const writeSpy = spyOn(fs, 'writeFileSync').mockImplementation(() => {
       throw new Error('permission denied');
@@ -1071,7 +1045,7 @@ describe('switchPresetOnDisk', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       '{"preset":"initial"}',
     );
 
@@ -1096,10 +1070,7 @@ describe('switchPresetOnDisk', () => {
     expect(result.summary[0]).toContain('permissions: yes');
 
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { preset?: string };
     expect(persisted.preset).toBe('skillsOnly');
   });
@@ -1108,7 +1079,7 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, '.opencode');
     fs.mkdirSync(projectDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         preset: 'project-preset',
       }),
@@ -1138,7 +1109,7 @@ describe('switchPresetOnDisk', () => {
     const projectDir = path.join(tempDir, '.opencode');
     fs.mkdirSync(projectDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         preset: 'shared-preset',
       }),
@@ -1147,7 +1118,7 @@ describe('switchPresetOnDisk', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '{}');
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{}');
 
     const config: PluginConfig = {
       presets: {
@@ -1163,14 +1134,14 @@ describe('switchPresetOnDisk', () => {
   });
 
   test('allows switching when project preset resolves from an environment variable', () => {
-    const projectPresetEnv = 'OMOS_PROJECT_PRESET';
+    const projectPresetEnv = 'CMD_SLIM_PROJECT_PRESET';
     const previousProjectPreset = process.env[projectPresetEnv];
     process.env[projectPresetEnv] = 'shared-preset';
     try {
       const projectDir = path.join(tempDir, '.opencode');
       fs.mkdirSync(projectDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+        path.join(projectDir, 'cmd-slim.jsonc'),
         JSON.stringify({ preset: `{env:${projectPresetEnv}}` }),
       );
 
@@ -1193,14 +1164,14 @@ describe('switchPresetOnDisk', () => {
   });
 
   test('blocks switching when the expanded project preset differs', () => {
-    const projectPresetEnv = 'OMOS_PROJECT_PRESET';
+    const projectPresetEnv = 'CMD_SLIM_PROJECT_PRESET';
     const previousProjectPreset = process.env[projectPresetEnv];
     process.env[projectPresetEnv] = 'project-preset';
     try {
       const projectDir = path.join(tempDir, '.opencode');
       fs.mkdirSync(projectDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+        path.join(projectDir, 'cmd-slim.jsonc'),
         JSON.stringify({ preset: `{env:${projectPresetEnv}}` }),
       );
 
@@ -1226,14 +1197,14 @@ describe('switchPresetOnDisk', () => {
   });
 
   test('allows switching when the project preset environment variable is missing', () => {
-    const projectPresetEnv = 'OMOS_MISSING_PROJECT_PRESET';
+    const projectPresetEnv = 'CMD_SLIM_PROJECT_PRESET';
     const previousProjectPreset = process.env[projectPresetEnv];
     delete process.env[projectPresetEnv];
     try {
       const projectDir = path.join(tempDir, '.opencode');
       fs.mkdirSync(projectDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+        path.join(projectDir, 'cmd-slim.jsonc'),
         JSON.stringify({ preset: `{env:${projectPresetEnv}}` }),
       );
 
@@ -1259,7 +1230,7 @@ describe('switchPresetOnDisk', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({ preset: 'old', presets: { old: {}, selected: {} } }),
@@ -1292,10 +1263,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
-      '{"preset":"old"}',
-    );
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{"preset":"old"}');
 
     const ok = writePreset(tempDir, 'scout', {
       explorer: { model: 'openai/gpt-6-luna' },
@@ -1303,10 +1271,7 @@ describe('writePreset', () => {
 
     expect(ok).toBe(true);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets?.scout).toEqual({
       explorer: { model: 'openai/gpt-6-luna' },
@@ -1319,7 +1284,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       `\uFEFF${JSON.stringify({
@@ -1352,7 +1317,7 @@ describe('writePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: { scout: { orchestrator: { model: 'old' } } },
       }),
@@ -1363,10 +1328,7 @@ describe('writePreset', () => {
     });
 
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets?.scout).toEqual({ oracle: { model: 'new' } });
   });
@@ -1375,7 +1337,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '{}');
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{}');
 
     const ok = writePreset(tempDir, 'solo', {
       orchestrator: { model: 'x' },
@@ -1383,10 +1345,7 @@ describe('writePreset', () => {
 
     expect(ok).toBe(true);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets?.solo).toEqual({ orchestrator: { model: 'x' } });
   });
@@ -1396,7 +1355,7 @@ describe('writePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           base: { orchestrator: { model: 'anthropic/claude-3.5-haiku' } },
@@ -1411,10 +1370,7 @@ describe('writePreset', () => {
 
     expect(ok).toBe(true);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
 
     // Does NOT materialize orchestrator from base; keeps extends and local agents only
@@ -1428,7 +1384,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '{}');
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{}');
 
     const ok = writePreset(tempDir, 'child', {
       extends: 'base',
@@ -1437,10 +1393,7 @@ describe('writePreset', () => {
 
     expect(ok).toBe(true);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
 
     expect(persisted.presets?.child).toEqual({
@@ -1453,7 +1406,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(configPath, '{}');
 
     expect(
@@ -1478,7 +1431,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = path.join(configDir, 'cmd-slim.jsonc');
     fs.writeFileSync(
       configPath,
       '{\n  // retained note\n  "unrelated": true,\n  "presets": {}\n}',
@@ -1508,7 +1461,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({
@@ -1564,7 +1517,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({
@@ -1613,7 +1566,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({
@@ -1659,7 +1612,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     const initial = {
       presets: {
         active: {
@@ -1697,7 +1650,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     const baseConfig = {
       presets: {
         active: {
@@ -1749,7 +1702,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({
@@ -1793,7 +1746,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(
       configPath,
       JSON.stringify({
@@ -1821,7 +1774,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     const readyPath = path.join(tempDir, 'lease-held');
     fs.writeFileSync(
       configPath,
@@ -1880,7 +1833,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           scout: { orchestrator: { model: 'a' } },
@@ -1893,10 +1846,7 @@ describe('deletePreset', () => {
 
     expect(ok).toBe(true);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets).toEqual({ keep: { oracle: { model: 'b' } } });
   });
@@ -1906,7 +1856,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'scout',
         presets: { scout: { orchestrator: { model: 'a' } } },
@@ -1916,10 +1866,7 @@ describe('deletePreset', () => {
     deletePreset(tempDir, 'scout');
 
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { preset?: string; presets?: Record<string, unknown> };
     expect(persisted.preset).toBeUndefined();
     expect(persisted.presets).toEqual({});
@@ -1930,7 +1877,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ presets: { keep: { orchestrator: { model: 'a' } } } }),
     );
 
@@ -1946,7 +1893,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           base: { orchestrator: { model: 'a' } },
@@ -1959,10 +1906,7 @@ describe('deletePreset', () => {
 
     expect(ok).toBe(false);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     // base was NOT deleted
     expect(persisted.presets?.base).toBeDefined();
@@ -1974,7 +1918,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           base: { orchestrator: { model: 'a' } },
@@ -1992,10 +1936,7 @@ describe('deletePreset', () => {
     expect(deletedBase).toBe(true);
 
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets?.base).toBeUndefined();
   });
@@ -2005,7 +1946,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           baseInUser: { orchestrator: { model: 'a' } },
@@ -2016,7 +1957,7 @@ describe('deletePreset', () => {
     const projectDir = path.join(tempDir, '.opencode');
     fs.mkdirSync(projectDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         presets: {
           childInProject: { extends: 'baseInUser' },
@@ -2028,10 +1969,7 @@ describe('deletePreset', () => {
 
     expect(ok).toBe(false);
     const persisted = JSON.parse(
-      fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
-        'utf-8',
-      ),
+      fs.readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf-8'),
     ) as { presets?: Record<string, unknown> };
     expect(persisted.presets?.baseInUser).toBeDefined();
   });
@@ -2114,7 +2052,7 @@ describe('getEditablePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           base: {
@@ -2154,7 +2092,7 @@ describe('getPresetSource', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           userOnly: { orchestrator: { model: 'a' } },
@@ -2166,7 +2104,7 @@ describe('getPresetSource', () => {
     const projectDir = path.join(tempDir, '.opencode');
     fs.mkdirSync(projectDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         presets: {
           projectOnly: { orchestrator: { model: 'b' } },

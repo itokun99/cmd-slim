@@ -29,16 +29,13 @@ function setup(config: object, inspection: MarketplaceStoreInspection) {
   tempDirs.push(directory);
   const configDirectory = join(directory, '.opencode');
   mkdirSync(configDirectory, { recursive: true });
-  writeFileSync(
-    join(configDirectory, 'oh-my-opencode-slim.json'),
-    JSON.stringify(config),
-  );
+  writeFileSync(join(configDirectory, 'cmd-slim.json'), JSON.stringify(config));
   let reads = 0;
   return {
     directory,
     writeConfig(next: object) {
       writeFileSync(
-        join(configDirectory, 'oh-my-opencode-slim.json'),
+        join(configDirectory, 'cmd-slim.json'),
         JSON.stringify(next),
       );
     },

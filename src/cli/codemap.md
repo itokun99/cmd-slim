@@ -2,7 +2,7 @@
 
 ## Responsibility
 
-CLI entry point and command-line interface for the oh-my-opencode-slim plugin. Provides installation, configuration, and diagnostic commands for setting up and managing the OpenCode plugin. Manages agent skill installation, configuration generation.
+CLI entry point and command-line interface for the cmd-slim plugin. Provides installation, configuration, and diagnostic commands for setting up and managing the OpenCode plugin. Manages agent skill installation, configuration generation.
 
 ## Design
 
@@ -43,7 +43,7 @@ The CLI follows a command pattern with two primary commands:
 ### Command Flow: CLI Entry Point
 
 ```
-1. CLI invoked (bunx oh-my-opencode-slim install/doctor)
+1. CLI invoked (bunx cmd-slim install/doctor)
 2. index.ts parses arguments and routes to command handler
 3. Command handler executes workflow
    - install: Runs multi-step installation process
@@ -56,7 +56,7 @@ The CLI follows a command pattern with two primary commands:
 1. Parse install arguments (preset, background subagents, etc.)
 2. Check OpenCode installation
 3. Add plugin and default LSP setting to OpenCode configuration
-7. Write oh-my-opencode-slim configuration
+7. Write cmd-slim configuration
 ```
 
 OpenCode's built-in `general`/`explore` subagents are disabled at runtime by
@@ -71,7 +71,7 @@ the plugin itself (#1582); the installer no longer writes config entries.
    - ~/.config/opencode (default)
 2. Resolve file paths:
    - Last opencode.jsonc/opencode.json defining `plugins` or the legacy `plugin` key; otherwise prefer .jsonc
-   - oh-my-opencode-slim.jsonc → oh-my-opencode-slim.json (fallback)
+   - cmd-slim.jsonc → cmd-slim.json (fallback)
    - tui.jsonc → tui.json (fallback)
 ```
 
@@ -147,17 +147,17 @@ the plugin itself (#1582); the installer no longer writes config entries.
 |------|---------|------------|
 | opencode.json/opencode.jsonc | OpenCode main config | config-io.ts |
 | tui.json/tui.jsonc | OpenCode TUI config | config-io.ts |
-| oh-my-opencode-slim.json | Plugin-specific config | providers.ts |
+| cmd-slim.json | Plugin-specific config | providers.ts |
 
 ## Commands
 
 ### `install` Command
 
-Sets up oh-my-opencode-slim plugin with OpenCode.
+Sets up cmd-slim plugin with OpenCode.
 
 **Usage:**
 ```bash
-bunx oh-my-opencode-slim install [OPTIONS]
+bunx cmd-slim install [OPTIONS]
 ```
 
 **Options:**
@@ -175,7 +175,7 @@ Diagnoses plugin configuration and environment.
 
 **Usage:**
 ```bash
-bunx oh-my-opencode-slim doctor [OPTIONS]
+bunx cmd-slim doctor [OPTIONS]
 ```
 
 **Options:**

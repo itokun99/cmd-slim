@@ -149,7 +149,7 @@ describe('loadPluginConfig', () => {
       const projectDir = path.join(tempDir, 'project');
       const globalDir = path.join(userConfigDir, 'opencode');
       fs.mkdirSync(globalDir, { recursive: true });
-      const userPath = path.join(globalDir, 'oh-my-opencode-slim.json');
+      const userPath = path.join(globalDir, 'cmd-slim.json');
       fs.writeFileSync(
         userPath,
         JSON.stringify({ backgroundJobs: { wallClockTimeoutMs: 60000 } }),
@@ -168,7 +168,7 @@ describe('loadPluginConfig', () => {
       const globalDir = path.join(userConfigDir, 'opencode');
       fs.mkdirSync(globalDir, { recursive: true });
       fs.writeFileSync(
-        path.join(globalDir, 'oh-my-opencode-slim.json'),
+        path.join(globalDir, 'cmd-slim.json'),
         JSON.stringify({
           autoUpdate: false,
           disabled_tools: ['webfetch'],
@@ -213,7 +213,7 @@ describe('loadPluginConfig', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: 'test/model' },
@@ -228,7 +228,7 @@ describe('loadPluginConfig', () => {
   function writeProjectConfig(directory: string, config: unknown): string {
     const configDir = path.join(directory, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
-    const filename = path.join(configDir, 'oh-my-opencode-slim.json');
+    const filename = path.join(configDir, 'cmd-slim.json');
     fs.writeFileSync(filename, JSON.stringify(config));
     return filename;
   }
@@ -273,7 +273,7 @@ describe('loadPluginConfig', () => {
     const globalDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(globalDir, { recursive: true });
     fs.writeFileSync(
-      path.join(globalDir, 'oh-my-opencode-slim.json'),
+      path.join(globalDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { fixer: { model: 'test/global', mcps: ['context7'] } },
         disabled_tools: ['global-tool'],
@@ -511,8 +511,8 @@ describe('loadPluginConfig', () => {
 
     expect(project).toEqual(
       directories.flatMap((directory) => [
-        path.join(directory, '.opencode', 'oh-my-opencode-slim.jsonc'),
-        path.join(directory, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(directory, '.opencode', 'cmd-slim.jsonc'),
+        path.join(directory, '.opencode', 'cmd-slim.json'),
       ]),
     );
     expect(new Set(project).size).toBe(project.length);
@@ -523,7 +523,7 @@ describe('loadPluginConfig', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         autoUpdate: false,
       }),
@@ -538,7 +538,7 @@ describe('loadPluginConfig', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       `\uFEFF${JSON.stringify({
         preset: 'fast',
         presets: { fast: { oracle: { model: 'fast-model' } } },
@@ -563,13 +563,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: ['webfetch'],
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: ['ast_grep_search'],
       }),
@@ -590,7 +590,7 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         interview: {
           maxQuestions: 7,
@@ -603,7 +603,7 @@ describe('loadPluginConfig', () => {
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ interview: { outputFolder: 'project-interviews' } }),
     );
 
@@ -627,11 +627,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ interview: { printState: true } }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ interview: { printState: false } }),
     );
 
@@ -647,13 +647,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         marketplace: { enabled: false },
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         marketplace: {},
       }),
@@ -671,11 +671,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({}),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ marketplace: { enabled: false } }),
     );
 
@@ -691,13 +691,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: ['webfetch'],
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: [],
       }),
@@ -716,13 +716,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: [],
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: ['webfetch', 'ast_grep_search'],
       }),
@@ -741,13 +741,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         backgroundJobs: { mode: 'off' },
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         backgroundJobs: { mode: 'bogus' },
       }),
@@ -765,13 +765,13 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({
         backgroundJobs: { mode: 'off' },
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         backgroundJobs: { concurrency: { defaultConcurrency: 2 } },
       }),
@@ -792,11 +792,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ image_routing: 'auto' }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ disabled_agents: [] }),
     );
 
@@ -812,11 +812,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ disabled_agents: [] }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ image_routing: 'auto' }),
     );
 
@@ -832,11 +832,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ image_routing: 'auto' }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         autoUpdate: false,
         disabled_agents: ['observer'],
@@ -863,14 +863,14 @@ describe('loadPluginConfig', () => {
 
     // Test 1: Invalid temperature (out of range)
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { temperature: 5 } } }),
     );
     expect(loadPluginConfig(projectDir)).toEqual({});
 
     // Test 2: Malformed JSON
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       '{ invalid json }',
     );
     expect(loadPluginConfig(projectDir)).toEqual({});
@@ -882,7 +882,7 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(projectConfigDir, { recursive: true });
 
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: {
@@ -899,7 +899,7 @@ describe('loadPluginConfig', () => {
     );
 
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           orchestrator: {
@@ -919,7 +919,7 @@ describe('loadPluginConfig', () => {
 
     // Write plugin config in the custom directory
     fs.writeFileSync(
-      path.join(customDir, 'oh-my-opencode-slim.json'),
+      path.join(customDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'custom/model-from-opencode-config-dir' } },
       }),
@@ -942,7 +942,7 @@ describe('loadPluginConfig', () => {
     const defaultConfigDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(defaultConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(defaultConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(defaultConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'fallback/default-config' } },
       }),
@@ -963,13 +963,13 @@ describe('loadPluginConfig', () => {
     });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigDir, 'opencode', 'oh-my-opencode-slim.json'),
+      path.join(userConfigDir, 'opencode', 'cmd-slim.json'),
       JSON.stringify({
         multiplexer: { type: 'tmux', viewer: 'mini' },
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         multiplexer: { type: 'herdr', viewer: 'tui' },
       }),
@@ -992,11 +992,11 @@ describe('loadPluginConfig', () => {
     fs.mkdirSync(path.join(userConfigDir, 'opencode'), { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigDir, 'opencode', 'oh-my-opencode-slim.json'),
+      path.join(userConfigDir, 'opencode', 'cmd-slim.json'),
       JSON.stringify({ multiplexer: { type: 'tmux', viewer: 'tui' } }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ multiplexer: { viewer: 'nano' } }),
     );
     const warnSpy = spyOn(console, 'warn').mockImplementation(() => {});
@@ -1021,13 +1021,13 @@ describe('loadPluginConfig', () => {
     });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigDir, 'opencode', 'oh-my-opencode-slim.json'),
+      path.join(userConfigDir, 'opencode', 'cmd-slim.json'),
       JSON.stringify({
         multiplexer: { type: 'tmux', layout: 'tiled', viewer: 'mini' },
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         multiplexer: { main_pane_size: 40 },
       }),
@@ -1066,7 +1066,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { temperature: 5 } } }),
     );
 
@@ -1078,7 +1078,7 @@ describe('onWarning callback', () => {
     expect(warnings).toHaveLength(1);
     expect(warnings[0]?.kind).toBe('invalid-schema');
     expect(warnings[0]?.path).toBe(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
     );
     expect(warnings[0]?.message).toBe('Config does not match schema');
     expect(warnings[0]).not.toHaveProperty('presetName');
@@ -1090,7 +1090,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       '{ invalid json }',
     );
 
@@ -1103,7 +1103,7 @@ describe('onWarning callback', () => {
     expect(warnings[0]?.kind).toBe('invalid-json');
     expect(warnings[0]).not.toHaveProperty('presetName');
     expect(warnings[0]?.path).toBe(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
     );
     expect(config).toEqual({});
   });
@@ -1113,7 +1113,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       '{ invalid json }',
     );
 
@@ -1136,7 +1136,7 @@ describe('onWarning callback', () => {
   test('read error calls onWarning with read-error', () => {
     const projectDir = path.join(tempDir, 'project');
     const projectConfigDir = path.join(projectDir, '.opencode');
-    const configPath = path.join(projectConfigDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(projectConfigDir, 'cmd-slim.json');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(configPath, JSON.stringify({}));
 
@@ -1175,7 +1175,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: { other: { oracle: { model: 'other' } } },
@@ -1199,7 +1199,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: { other: { oracle: { model: 'other' } } },
@@ -1229,7 +1229,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'valid/model' } } }),
     );
 
@@ -1247,7 +1247,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'openai/gpt-6-luna' } },
         council: {
@@ -1302,7 +1302,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ routingBlock: false }),
     );
     const explicitOff = loadPluginConfig(projectDir, {
@@ -1317,7 +1317,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         backgroundJobs: {
           maxContextLines: 1000,
@@ -1384,7 +1384,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'model' } } }),
     );
 
@@ -1397,7 +1397,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: 'not-an-array',
         agents: { oracle: { model: 'test/model' } },
@@ -1422,7 +1422,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_agents: { invalid: 'object' },
       }),
@@ -1447,7 +1447,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_mcps: 123,
       }),
@@ -1471,7 +1471,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_skills: true,
       }),
@@ -1495,7 +1495,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_commands: 'reflect',
         agents: { oracle: { model: 'test/model' } },
@@ -1520,7 +1520,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: false,
         agents: { oracle: { model: 'test/model' } },
@@ -1547,7 +1547,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: 'nonexistent-hook',
         disabled_tools: ['webfetch'],
@@ -1580,7 +1580,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_commands: 'council',
         agents: { oracle: { model: 'test/model' } },
@@ -1617,11 +1617,11 @@ describe('onWarning callback', () => {
       fs.mkdirSync(userConfigPath, { recursive: true });
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+        path.join(userConfigPath, 'cmd-slim.json'),
         JSON.stringify({ [key]: userValue }),
       );
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({ [key]: projectValue }),
       );
 
@@ -1642,11 +1642,11 @@ describe('onWarning callback', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ disabled_hooks: ['phase-reminder'] }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ disabled_hooks: [] }),
     );
 
@@ -1660,7 +1660,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: ['nonexistent-hook', 'phase-reminder'],
         disabled_tools: ['webfetch'],
@@ -1687,7 +1687,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: [
           'chat-headers',
@@ -1721,7 +1721,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: ['auto-update-checker', 'phase-reminder'],
         disabled_tools: ['webfetch'],
@@ -1754,7 +1754,7 @@ describe('onWarning callback', () => {
       const projectConfigDir = path.join(projectDir, '.opencode');
       fs.mkdirSync(projectConfigDir, { recursive: true });
       fs.writeFileSync(
-        path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+        path.join(projectConfigDir, 'cmd-slim.json'),
         JSON.stringify({
           disabled_hooks: disabledHooks,
           disabled_tools: ['webfetch'],
@@ -1788,11 +1788,11 @@ describe('onWarning callback', () => {
     fs.mkdirSync(userConfigPath, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigPath, 'oh-my-opencode-slim.json'),
+      path.join(userConfigPath, 'cmd-slim.json'),
       JSON.stringify({ disabled_hooks: ['phase-reminder'] }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ disabled_hooks: 'auto-update-checker' }),
     );
 
@@ -1813,7 +1813,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: ['auto-update-checker'],
         autoUpdate: false,
@@ -1836,7 +1836,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: 'phase-reminder',
         agents: { oracle: { model: 'test/model' } },
@@ -1859,7 +1859,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         interview: { enabled: false, maxQuestions: 3 },
       }),
@@ -1886,7 +1886,7 @@ describe('onWarning callback', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_commands: ['council', 'reflect'],
       }),
@@ -1926,7 +1926,7 @@ describe('disabled_* key normalization', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_agents: 'explorer',
         autoUpdate: false,
@@ -1952,7 +1952,7 @@ describe('disabled_* key normalization', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_agents: ['explorer'],
         agents: { oracle: { model: 'test/model' } },
@@ -1974,7 +1974,7 @@ describe('disabled_* key normalization', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: 'webfetch',
         preset: 'fast',
@@ -2002,7 +2002,7 @@ describe('disabled_* key normalization', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_mcps: 123,
         disabled_agents: { invalid: 'object' },
@@ -2034,7 +2034,7 @@ describe('disabled_* key normalization', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         autoUpdate: false,
         agents: { oracle: { model: 'test/model' } },
@@ -2077,7 +2077,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: 'user/oracle-model', temperature: 0.5 },
@@ -2091,7 +2091,7 @@ describe('deepMerge behavior', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { temperature: 0.8 }, // Override temperature only
@@ -2117,7 +2117,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_mcps: ['gh_grep'],
       }),
@@ -2127,7 +2127,7 @@ describe('deepMerge behavior', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_mcps: ['context7'],
       }),
@@ -2145,7 +2145,7 @@ describe('deepMerge behavior', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: 'project/model' },
@@ -2161,7 +2161,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: 'user/model' },
@@ -2181,7 +2181,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         fallback: {
           enabled: true,
@@ -2193,7 +2193,7 @@ describe('deepMerge behavior', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         fallback: {
           enabled: false,
@@ -2210,7 +2210,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         fallback: { enabled: false, maxRetries: 7 },
         council: {
@@ -2231,7 +2231,7 @@ describe('deepMerge behavior', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         fallback: { retryDelayMs: 200 },
         council: {
@@ -2267,7 +2267,7 @@ describe('deepMerge behavior', () => {
     const userOpencodeDir = path.join(userConfigDir, 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         fallback: {
           enabled: true,
@@ -2309,7 +2309,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'direct-model' } },
       }),
@@ -2325,7 +2325,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'fast',
         presets: {
@@ -2343,7 +2343,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'fast',
         presets: {
@@ -2371,7 +2371,7 @@ describe('preset resolution', () => {
     fs.mkdirSync(userConfigDir, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(userConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           mixed: {
@@ -2383,7 +2383,7 @@ describe('preset resolution', () => {
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'mixed',
         presets: {
@@ -2413,7 +2413,7 @@ describe('preset resolution', () => {
     fs.mkdirSync(userConfigDir, { recursive: true });
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(userConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           base: {
@@ -2428,7 +2428,7 @@ describe('preset resolution', () => {
       }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'mixed',
         presets: {
@@ -2454,7 +2454,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: {
@@ -2473,7 +2473,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'dev',
         presets: {
@@ -2491,7 +2491,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'valid',
         presets: {
@@ -2520,7 +2520,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'child',
         presets: {
@@ -2557,7 +2557,7 @@ describe('preset resolution', () => {
 
     // preset agents with invalid temperature
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'invalid',
         presets: {
@@ -2575,7 +2575,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: {
@@ -2599,7 +2599,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: {
@@ -2621,7 +2621,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'openai',
         presets: {
@@ -2654,7 +2654,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'anthropic-thinking',
         presets: {
@@ -2682,7 +2682,7 @@ describe('preset resolution', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'concise',
         presets: {
@@ -2731,7 +2731,7 @@ describe('environment variable preset override', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'config-preset',
         presets: {
@@ -2752,7 +2752,7 @@ describe('environment variable preset override', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         presets: {
           'env-preset': { oracle: { model: 'env-model' } },
@@ -2771,7 +2771,7 @@ describe('environment variable preset override', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'config-preset',
         presets: {
@@ -2791,7 +2791,7 @@ describe('environment variable preset override', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'config-preset',
         presets: {
@@ -2811,7 +2811,7 @@ describe('environment variable preset override', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'config-preset',
         presets: {
@@ -2857,7 +2857,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         // This is a comment
         "agents": {
@@ -2875,7 +2875,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       '{"companion":{"binaryPath":"C:\\\\tools\\\\"}, // comment\n"agents":{"oracle":{"model":"test/model"}}}',
     );
     expect(loadPluginConfig(projectDir).agents?.oracle?.model).toBe(
@@ -2888,7 +2888,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         /* Multi-line
            comment block */
@@ -2907,7 +2907,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         "agents": {
           "oracle": { "model": "test-model", },
@@ -2926,11 +2926,11 @@ describe('JSONC config support', () => {
 
     // Create both files
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'json-model' } } }),
     );
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         // JSONC version
         "agents": { "oracle": { "model": "jsonc-model" } }
@@ -2948,7 +2948,7 @@ describe('JSONC config support', () => {
 
     // Only create .json file
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'json-model' } } }),
     );
 
@@ -2960,7 +2960,7 @@ describe('JSONC config support', () => {
     const userOpencodeDir = path.join(tempDir, 'user-config', 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(userOpencodeDir, 'cmd-slim.jsonc'),
       `{
         // User config with comments
         "agents": { "designer": { "model": "user-designer" } }
@@ -2978,7 +2978,7 @@ describe('JSONC config support', () => {
     const userOpencodeDir = path.join(tempDir, 'user-config', 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(userOpencodeDir, 'cmd-slim.jsonc'),
       `{
         // User config
         "agents": {
@@ -2991,7 +2991,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         // Project config
         "agents": { "oracle": { "temperature": 0.8 } }
@@ -3008,7 +3008,7 @@ describe('JSONC config support', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         // Main configuration
         "preset": "dev",
@@ -3057,7 +3057,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('loads replacement prompt from {agent}.md', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(path.join(promptsDir, 'oracle.md'), 'replacement prompt');
 
@@ -3067,7 +3067,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('loads append prompt from {agent}_append.md', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(
       path.join(promptsDir, 'oracle_append.md'),
@@ -3080,7 +3080,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('loads both replacement and append prompts', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(path.join(promptsDir, 'oracle.md'), 'replacement prompt');
     fs.writeFileSync(
@@ -3094,7 +3094,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('handles file read errors gracefully', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     const promptPath = path.join(promptsDir, 'error-agent.md');
     fs.writeFileSync(promptPath, 'content');
@@ -3127,7 +3127,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('prefers preset prompt files over root prompts', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const presetDir = path.join(promptsDir, 'test');
     fs.mkdirSync(presetDir, { recursive: true });
 
@@ -3148,7 +3148,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('falls back to root prompt files when preset files are missing', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const presetDir = path.join(promptsDir, 'test');
     fs.mkdirSync(presetDir, { recursive: true });
 
@@ -3164,7 +3164,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('falls back independently between preset and root files', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const presetDir = path.join(promptsDir, 'test');
     fs.mkdirSync(presetDir, { recursive: true });
 
@@ -3180,7 +3180,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('ignores unsafe preset names for prompt lookup', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(path.join(promptsDir, 'oracle.md'), 'root replacement');
 
@@ -3190,7 +3190,7 @@ describe('loadAgentPrompt', () => {
   });
 
   test('falls back to root when preset prompt file read fails', () => {
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     const presetDir = path.join(promptsDir, 'test');
     fs.mkdirSync(presetDir, { recursive: true });
     const presetPromptPath = path.join(presetDir, 'oracle.md');
@@ -3222,11 +3222,7 @@ describe('loadAgentPrompt', () => {
     const customConfigHome = path.join(tempDir, 'custom-xdg');
     process.env.XDG_CONFIG_HOME = customConfigHome;
 
-    const promptsDir = path.join(
-      customConfigHome,
-      'opencode',
-      'oh-my-opencode-slim',
-    );
+    const promptsDir = path.join(customConfigHome, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(path.join(promptsDir, 'xdg-agent.md'), 'xdg prompt');
 
@@ -3239,7 +3235,7 @@ describe('loadAgentPrompt', () => {
     fs.mkdirSync(customDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = customDir;
 
-    const promptsDir = path.join(customDir, 'oh-my-opencode-slim');
+    const promptsDir = path.join(customDir, 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(
       path.join(promptsDir, 'oracle.md'),
@@ -3255,7 +3251,7 @@ describe('loadAgentPrompt', () => {
     fs.mkdirSync(customDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = customDir;
 
-    const promptsDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const promptsDir = path.join(tempDir, 'opencode', 'cmd-slim');
     fs.mkdirSync(promptsDir, { recursive: true });
     fs.writeFileSync(path.join(promptsDir, 'oracle.md'), 'fallback prompt');
 
@@ -3286,7 +3282,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: '{env:FOO}' } },
       }),
@@ -3303,7 +3299,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: '{env:FOO}' },
@@ -3323,7 +3319,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       JSON.stringify({
         acpAgents: { reviewer: { command: '{env:ACP_COMMAND}' } },
         agents: { oracle: { prompt: 'Run {env:ACP_COMMAND} safely' } },
@@ -3346,7 +3342,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: '{env:NONEXISTENT}' } },
       }),
@@ -3361,7 +3357,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'foo-model' } },
       }),
@@ -3377,7 +3373,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'prefix-{env:FOO}-suffix' } },
       }),
@@ -3393,7 +3389,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(projectConfigDir, 'cmd-slim.jsonc'),
       `{
         // Use env variable for model
         "agents": { "oracle": { "model": "{env:FOO}" } }
@@ -3411,7 +3407,7 @@ describe('env variable interpolation', () => {
     const projectConfigDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(projectConfigDir, { recursive: true });
     fs.writeFileSync(
-      path.join(projectConfigDir, 'oh-my-opencode-slim.json'),
+      path.join(projectConfigDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: {
           oracle: { model: '{env:FOO}/{env:BAR}' },
@@ -3445,7 +3441,7 @@ describe('removed config keys', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'mine',
         presets: { mine: { oracle: { model: 'test/preset-oracle' } } },
@@ -3676,7 +3672,7 @@ describe('legacy generated preset explorer.mcps repair', () => {
     const configDir = path.join(dir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify(raw),
     );
   }

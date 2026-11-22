@@ -735,7 +735,7 @@ async function confirmDeletePreset(
       run.ctx,
       'warning',
       'Cannot delete preset',
-      `Preset "${presetName}" is defined in project config (.opencode) and cannot be deleted here. Remove it from .opencode/oh-my-opencode-slim.jsonc directly.`,
+      `Preset "${presetName}" is defined in project config (.opencode) and cannot be deleted here. Remove it from .opencode/cmd-slim.jsonc directly.`,
     );
     return 'cancelled';
   }
@@ -835,7 +835,7 @@ async function editPreset(
       run.ctx,
       'warning',
       'Preset is read-only',
-      `Preset "${presetName}" is defined in project config (.opencode) and cannot be edited from the preset manager. Edit .opencode/oh-my-opencode-slim.jsonc directly.`,
+      `Preset "${presetName}" is defined in project config (.opencode) and cannot be edited from the preset manager. Edit .opencode/cmd-slim.jsonc directly.`,
     );
     return 'back';
   }

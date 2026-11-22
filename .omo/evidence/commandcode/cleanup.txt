@@ -1,0 +1,10 @@
+CommandCode QA resource cleanup receipt
+======================================
+Task-owned isolated HOME/TMPDIR: /var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk
+Canonical macOS path: /private/var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk
+Pre-removal: real directory, not a symlink; isolated .commandcode/settings.json existed (82 bytes); no process command line referenced the root.
+Removed with: rm -rf /var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk
+Post-removal checks: RUN_TMP_CLEANUP=ABSENT; NODE_CACHE_CLEANUP=ABSENT; BUN_CACHE_CLEANUP=ABSENT.
+The root held the task-owned node-compile-cache and bun-transpiler caches, isolated Command Code settings, test logs, and temporary tool scratch directories; all were removed after all test, CLI, and browser processes exited.
+The PTY/browser profiles were closed per the scenario cleanup receipts; the temporary QA helper and task-created script directories were removed.
+The final release-verifier tarball path was also checked absent.

@@ -1,8 +1,7 @@
 import { getDefaultGrantedSkillNames } from './skills';
 import type { InstallConfig } from './types';
 
-const SCHEMA_URL =
-  'https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json';
+const SCHEMA_URL = 'https://unpkg.com/cmd-slim@latest/cmd-slim.schema.json';
 
 const GENERATED_PRESETS = ['openai', 'opencode-go'] as const;
 

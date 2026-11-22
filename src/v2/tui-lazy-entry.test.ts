@@ -54,7 +54,7 @@ describe('v2 TUI entry graph', () => {
   });
 
   test('keeps the dual contract shape', () => {
-    expect(tuiPlugin.id).toBe('oh-my-opencode-slim:tui');
+    expect(tuiPlugin.id).toBe('cmd-slim:tui');
     expect(tuiPlugin).not.toHaveProperty('tui');
     expect(typeof tuiPlugin.setup).toBe('function');
   });

@@ -88,9 +88,9 @@ describe('parseVersion', () => {
       '3.0',
       '3',
       '3.0.x',
-      'git+https://github.com/alvinunreal/oh-my-opencode-slim#v3.0.4',
-      'github:alvinunreal/oh-my-opencode-slim#v3.0.4',
-      'alvinunreal/oh-my-opencode-slim',
+      'git+https://github.com/itokun99/cmd-slim#v3.0.4',
+      'github:itokun99/cmd-slim#v3.0.4',
+      'itokun99/cmd-slim',
       '^3.0.4',
       '',
     ]) {
@@ -347,9 +347,9 @@ describe('resolveInstalledVersion', () => {
               Promise.resolve({
                 data: [
                   {
-                    id: 'oh-my-opencode',
+                    id: 'some-other-plugin',
                     source: {
-                      target: 'oh-my-opencode',
+                      target: 'some-other-plugin',
                       version: '1.0.0',
                     },
                   },

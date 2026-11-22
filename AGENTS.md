@@ -4,11 +4,11 @@ This document provides guidelines for AI agents operating in this repository.
 
 ## Project Overview
 
-**oh-my-opencode-slim** - A lightweight agent orchestration plugin for OpenCode, a slimmed-down fork of oh-my-opencode. Built with TypeScript, Bun, and Biome.
+**cmd-slim** - A lightweight agent orchestration plugin for OpenCode, a white-label OpenCode agent orchestration plugin. Built with TypeScript, Bun, and Biome.
 
 ## Design Constraints
 
-oh-my-opencode-slim is a **lightweight harness**. Every change is reviewed against:
+cmd-slim is a **lightweight harness**. Every change is reviewed against:
 
 - **Lightweight first** — adopt the smallest implementation that meets the requirement; no speculative abstraction, redundant configuration, or unnecessary indirection.
 - **No duplicate design** — when OpenCode v2 already owns a mechanism, reuse or observe it instead of building a parallel plugin-side state machine. Check the pinned host source under `.slim/clonedeps/repos/opencode/` before adding plugin-side machinery.
@@ -85,7 +85,7 @@ bun test -t "test-name-pattern"
 ## Project Structure
 
 ```
-oh-my-opencode-slim/
+cmd-slim/
 ├── src/
 │   ├── agents/       # Agent factories (orchestrator, explorer, oracle, etc.)
 │   ├── cli/          # CLI entry point
@@ -211,7 +211,7 @@ Log files are named with timestamps (e.g., 2025-01-09T123456.log) and the most r
 You can set the log level with the --log-level command-line option to get more detailed debug information. For example, opencode --log-level DEBUG.
 
 ### Plugin
-~/.local/share/opencode/log/oh-my-opencode-slim.<timestamp>-<pid>.log
+~/.local/share/opencode/log/cmd-slim.<timestamp>-<pid>.log
 One file per process (the pid suffix disambiguates processes that start in the
 same second); TUI client processes use the `tui-` prefix.
 
@@ -228,7 +228,7 @@ Read-only dependency source repositories are available under
 
 ### Issue tracker
 
-Issues and PRs are tracked on GitHub (`alvinunreal/oh-my-opencode-slim`); external PRs are a triage surface. See `docs/agents/issue-tracker.md`.
+Issues and PRs are tracked on GitHub (`itokun99/cmd-slim`); external PRs are a triage surface. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

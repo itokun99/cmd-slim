@@ -62,7 +62,7 @@ export async function bindSessionPreset(options: {
       message:
         names.length > 0
           ? `Preset "${presetName}" not found. Available presets: ${names.join(', ')}`
-          : 'No presets configured. Define presets in oh-my-opencode-slim.jsonc.',
+          : 'No presets configured. Define presets in cmd-slim.jsonc.',
     };
   }
   try {

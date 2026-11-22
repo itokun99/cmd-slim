@@ -2,7 +2,7 @@
 
 ## Responsibility
 
-Core plugin implementation for **oh-my-opencode-slim**, providing:
+Core plugin implementation for **cmd-slim**, providing:
 - Main plugin initialization and OpenCode integration (`index.ts`)
 - OpenCode v2 plugin export `{ id, setup }` (`plugin.ts`), built for the root and `./server` entries
 - Terminal User Interface (TUI) sidebar plugin for agent status display (`tui.ts`)
@@ -100,7 +100,7 @@ lifecycle lives in the TUI entry's dependency graph (`multiplexer/client/`).
 
 ### State Persistence Flow (tui-state.ts)
 
-1. **State Path Resolution**: Determines XDG-compliant state directory (`~/.local/share/opencode/storage/oh-my-opencode-slim/tui-state.json`)
+1. **State Path Resolution**: Determines XDG-compliant state directory (`~/.local/share/opencode/storage/cmd-slim/tui-state.json`)
 2. **Snapshot Operations**:
    - `readTuiSnapshot()`: Reads and parses state file (returns empty snapshot on error)
    - `readTuiSnapshotAsync()`: Async variant for TUI rendering
@@ -191,7 +191,7 @@ Key event flows:
 ### Configuration Integration
 
 - Plugin config loaded via `loadPluginConfig()` with support for:
-  - User overrides from `~/.config/opencode/oh-my-opencode-slim.json`
+  - User overrides from `~/.config/opencode/cmd-slim.json`
   - Preset switching via the TUI `/preset` manager (persisted to the config file; v2 requests a live inference-profile refresh for NEW child sessions and the sidebar — existing sessions stay frozen — and a malformed config keeps the last-known-good state)
   - Environment-based disablement via `OH_MY_OPENCODE_SLIM_DISABLE`
 - Agent configurations merged with user settings from OpenCode config

@@ -19,7 +19,7 @@ const state = z.object({
 /** Shared server/TUI contract. Call context.client.rpc(sessionPresetRpc).
  * No method writes config or changes the session's native model. */
 export const sessionPresetRpc = Rpc.define({
-  id: 'oh-my-opencode-slim.session-preset.v1',
+  id: 'cmd-slim.session-preset.v1',
   methods: {
     read: {
       input: z.object({ sessionID: z.string().min(1) }).strict(),

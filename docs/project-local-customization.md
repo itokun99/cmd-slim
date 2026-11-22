@@ -1,14 +1,14 @@
 # Project-local Customization
 
-This document describes how to configure and customize oh-my-opencode-slim on a per-project (repository-specific) basis. Project-local customization lets teams and repositories define custom agents, override systemic prompts, restrict skills, and set MCP configurations without affecting global user configurations.
+This document describes how to configure and customize cmd-slim on a per-project (repository-specific) basis. Project-local customization lets teams and repositories define custom agents, override systemic prompts, restrict skills, and set MCP configurations without affecting global user configurations.
 
 ## Security & Trust Boundary Warning
 
 > ⚠️ **IMPORTANT SECURITY NOTICE**
-> Because project-local configuration files (`.opencode/oh-my-opencode-slim.jsonc`) and prompt templates (`.opencode/oh-my-opencode-slim/`) are loaded automatically when you open and work in a project directory, they can modify agent behaviors, enable/disable tools, and grant extra model access permissions.
+> Because project-local configuration files (`.opencode/cmd-slim.jsonc`) and prompt templates (`.opencode/cmd-slim/`) are loaded automatically when you open and work in a project directory, they can modify agent behaviors, enable/disable tools, and grant extra model access permissions.
 > **Only work in and run OpenCode within repositories you explicitly trust.**
 
-Configuration discovery also includes `.opencode/oh-my-opencode-slim.json[c]`
+Configuration discovery also includes `.opencode/cmd-slim.json[c]`
 in eligible ancestor directories. OpenCode 2 walks through the filesystem root,
 even above repository and worktree boundaries. Prompt files and optional local skill grants use the
 same walk. `OPENCODE_DISABLE_PROJECT_CONFIG=true` or `1` disables that project
@@ -26,10 +26,10 @@ and its [filesystem walk](https://github.com/anomalyco/opencode/blob/527f0b931d1
 
 | Feature | Scope / Location | Description |
 |---|---|---|
-| **Configuration file** | `.opencode/oh-my-opencode-slim.json[c]` | Project-level configuration file that overrides global user settings, merging presets, agent profiles, and multiplexer integration. |
+| **Configuration file** | `.opencode/cmd-slim.json[c]` | Project-level configuration file that overrides global user settings, merging presets, agent profiles, and multiplexer integration. |
 | **Custom agents** | `agents` configuration block | Define new specialized agents by keying them under `agents.<custom-name>` with required `model`, custom system `prompt`, and optional routing guidance. |
-| **Built-in prompt overrides** | `.opencode/oh-my-opencode-slim/<agent>.md` | Override the built-in system prompt for any agent (e.g. `oracle.md`, `explorer.md`, `orchestrator.md`, or custom agents). Acts as the default when no inline `prompt` is set in config. |
-| **Append prompts** | `.opencode/oh-my-opencode-slim/<agent>_append.md` | Append additional rules or guidelines to the existing base (inline, file, or default built-in) prompt without overriding it completely. |
+| **Built-in prompt overrides** | `.opencode/cmd-slim/<agent>.md` | Override the built-in system prompt for any agent (e.g. `oracle.md`, `explorer.md`, `orchestrator.md`, or custom agents). Acts as the default when no inline `prompt` is set in config. |
+| **Append prompts** | `.opencode/cmd-slim/<agent>_append.md` | Append additional rules or guidelines to the existing base (inline, file, or default built-in) prompt without overriding it completely. |
 | **Per-agent skills** | `agents.<agent>.skills` | Explicitly restrict or authorize specific local codebase skills/scripts that this agent is allowed to execute. |
 | **Automatic project-local skills** | `agents.<agent>.skills_include_local` | Add valid skills from current and ancestor `.opencode/skills/**/SKILL.md` and `.agents/skills/**/SKILL.md` trees without listing every skill name. |
 | **Per-agent MCPs** | `agents.<agent>.mcps` | Assign, restrict, or authorize specific Model Context Protocol (MCP) servers (like `context7` or `gh_grep`) to specific agents. |
@@ -40,7 +40,7 @@ and its [filesystem walk](https://github.com/anomalyco/opencode/blob/527f0b931d1
 
 ## Configuration Precedence
 
-When oh-my-opencode-slim loads, it resolves configuration properties and prompt templates across multiple layers. The inheritance precedence operates strictly as follows:
+When cmd-slim loads, it resolves configuration properties and prompt templates across multiple layers. The inheritance precedence operates strictly as follows:
 
 ```
 [Built-in Defaults]
@@ -80,7 +80,7 @@ until explicitly reapplied.
 The `skills` array is replacement-based: when a project config defines `agents.<agent>.skills`, it replaces the inherited list wholesale. To add project-specific skills on top of an inherited list — or remove inherited skills — without duplicating that list, use the `skills_add` and `skills_remove` directives:
 
 ```jsonc
-// ~/.config/opencode/oh-my-opencode-slim.jsonc (global)
+// ~/.config/opencode/cmd-slim.jsonc (global)
 {
   "agents": {
     "oracle": {
@@ -91,7 +91,7 @@ The `skills` array is replacement-based: when a project config defines `agents.<
 ```
 
 ```jsonc
-// <project>/.opencode/oh-my-opencode-slim.jsonc (project-local)
+// <project>/.opencode/cmd-slim.jsonc (project-local)
 {
   "agents": {
     "oracle": {
@@ -120,7 +120,7 @@ When a repository carries several project skills under `.opencode/skills` or `.a
 ```
 
 ```jsonc
-// <project>/.opencode/oh-my-opencode-slim.jsonc
+// <project>/.opencode/cmd-slim.jsonc
 {
   "agents": {
     "oracle": {
@@ -168,20 +168,20 @@ OpenCode itself remains responsible for registering and loading skills.
 
 ## Prompt Lookup Precedence
 
-When looking up markdown prompt template files (such as `<agent>.md` or `<agent>_append.md`), oh-my-opencode-slim searches directories in a strict hierarchical order. Precedence is evaluated for the replacement prompt file and the append prompt file **independently** in the following sequence:
+When looking up markdown prompt template files (such as `<agent>.md` or `<agent>_append.md`), cmd-slim searches directories in a strict hierarchical order. Precedence is evaluated for the replacement prompt file and the append prompt file **independently** in the following sequence:
 
 1. **Project Preset Directory**
-   `<project>/.opencode/oh-my-opencode-slim/<preset>/<agent>.md` (if preset is active and safe)
+   `<project>/.opencode/cmd-slim/<preset>/<agent>.md` (if preset is active and safe)
 2. **Project Root Directory**
-   `<project>/.opencode/oh-my-opencode-slim/<agent>.md`
+   `<project>/.opencode/cmd-slim/<agent>.md`
 3. **Ancestor Directories, Nearest First**
    Repeat the preset-directory then root-directory lookup in each ancestor's
-   `.opencode/oh-my-opencode-slim/`, through the host's boundary. A nearer root
+   `.opencode/cmd-slim/`, through the host's boundary. A nearer root
    prompt beats a farther preset-specific prompt.
 4. **User Preset Directory (Global)**
-   `<user-config-dir>/oh-my-opencode-slim/<preset>/<agent>.md`
+   `<user-config-dir>/cmd-slim/<preset>/<agent>.md`
 5. **User Root Directory (Global)**
-   `<user-config-dir>/oh-my-opencode-slim/<agent>.md`
+   `<user-config-dir>/cmd-slim/<agent>.md`
 
 Replacement and append files can come from different levels. Only the first
 matching file of each kind is used; ancestor append files are not concatenated.
@@ -215,7 +215,7 @@ is **inline > file > agent default**:
    When both an inline `prompt` and a `<agent>.md` file exist, a
    `console.warn` is emitted at agent construction:
    ```
-   [oh-my-opencode] Agent '<name>': inline prompt overrides prompt file
+   [cmd-slim] Agent '<name>': inline prompt overrides prompt file
    (<name>.md). Remove the inline prompt to use the file.
    ```
    This is informational — the inline prompt takes effect as expected. The
@@ -272,7 +272,7 @@ Every non-orchestrator agent (both built-in and custom) can define an `orchestra
 
 ### Overriding Oracle prompt in active preset
 
-Your project has the config `.opencode/oh-my-opencode-slim.jsonc`:
+Your project has the config `.opencode/cmd-slim.jsonc`:
 
 ```json
 {
@@ -288,7 +288,7 @@ Your project has the config `.opencode/oh-my-opencode-slim.jsonc`:
 }
 ```
 
-If you also place a file under `.opencode/oh-my-opencode-slim/backend-preset/oracle.md` containing:
+If you also place a file under `.opencode/cmd-slim/backend-preset/oracle.md` containing:
 ```
 Your primary focus is auditing backend security and performance.
 ```

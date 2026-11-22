@@ -8,7 +8,7 @@ import { dropDefaultedRequired } from './schema-json';
 test('published background jobs schema retires managed settings', () => {
   const schema = JSON.parse(
     readFileSync(
-      join(import.meta.dir, '..', '..', 'oh-my-opencode-slim.schema.json'),
+      join(import.meta.dir, '..', '..', 'cmd-slim.schema.json'),
       'utf8',
     ),
   );
@@ -30,7 +30,7 @@ test('published background jobs schema retires managed settings', () => {
 });
 
 /**
- * Keeps the committed oh-my-opencode-slim.schema.json in sync with the
+ * Keeps the committed cmd-slim.schema.json in sync with the
  * parser: the JSON Schema must be exactly what `bun run generate-schema`
  * would emit (same zod conversion, same options, same post-processing).
  * Fails when a schema change (e.g. a new `z.never` removed-key entry) lands
@@ -53,7 +53,7 @@ test('committed schema.json matches the generated JSON Schema', () => {
   dropDefaultedRequired(generated);
   const committed = JSON.parse(
     readFileSync(
-      join(import.meta.dir, '..', '..', 'oh-my-opencode-slim.schema.json'),
+      join(import.meta.dir, '..', '..', 'cmd-slim.schema.json'),
       'utf8',
     ),
   ) as Record<string, unknown>;

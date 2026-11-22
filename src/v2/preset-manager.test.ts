@@ -317,7 +317,7 @@ describe('preset apply scopes', () => {
     stub.ctx.getSessionID = () => 'root-1';
     stub.ctx.client = {
       rpc: (contract: { id: string }) => {
-        expect(contract.id).toBe('oh-my-opencode-slim.session-preset.v1');
+        expect(contract.id).toBe('cmd-slim.session-preset.v1');
         return {
           read: async () => ({
             sessionID: 'root-1',

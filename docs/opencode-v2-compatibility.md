@@ -521,7 +521,7 @@ unpinned npm plugins on every startup, so `@latest` effectively means
 
 ```json
 {
-  "plugins": ["oh-my-opencode-slim@<exact-version>"]
+  "plugins": ["cmd-slim@<exact-version>"]
 }
 ```
 
@@ -535,13 +535,13 @@ directory entries by file convention (`<dir>/server.*` for the server role,
 
 ```json
 {
-  "plugins": ["file:///path/to/oh-my-opencode-slim"]
+  "plugins": ["file:///path/to/cmd-slim"]
 }
 ```
 
 Directory entries are watched and hot-reload from disk. The npm-package
 form — including the single-slash npm protocol
-`"file:/path/to/oh-my-opencode-slim"` — resolves through `package.json`
+`"file:/path/to/cmd-slim"` — resolves through `package.json`
 `exports` (`./server`, `./tui`) instead and is resolved once per session,
 not watched.
 
@@ -561,23 +561,23 @@ bun run build   # produces dist/index.js and dist/server/index.js (v2
 ```
 
 Create the shim OUTSIDE the repository (paths below are generic placeholders
-such as `<home>/opencode-plugins-dev/oh-my-opencode-slim/`):
+such as `<home>/opencode-plugins-dev/cmd-slim/`):
 
 ```ts
 // index.ts — server entry (root `index` is what the loader resolves)
-export { default } from 'file:///absolute/path/to/oh-my-opencode-slim/dist/server/index.js';
+export { default } from 'file:///absolute/path/to/cmd-slim/dist/server/index.js';
 ```
 
 ```ts
 // tui.ts — TUI entry (root `tui`, loaded by the TUI runtime)
-export { default } from 'file:///absolute/path/to/oh-my-opencode-slim/dist/tui2.js';
+export { default } from 'file:///absolute/path/to/cmd-slim/dist/tui2.js';
 ```
 
 Register the shim directory in the OpenCode v2 config:
 
 ```json
 {
-  "plugins": ["file:///absolute/path/to/opencode-plugins-dev/oh-my-opencode-slim"]
+  "plugins": ["file:///absolute/path/to/opencode-plugins-dev/cmd-slim"]
 }
 ```
 
@@ -607,7 +607,7 @@ orchestrator should name explorer, oracle, designer, fixer.
 ## Configuring models on v2
 
 Agent models are resolved the same way as v1 (per-agent `model` in
-`oh-my-opencode-slim.json`, or inherited from the session/host default). On
+`cmd-slim.json`, or inherited from the session/host default). On
 v2, set a working provider+model in your config or the plugin's config file
 so delegated subagents can run.
 

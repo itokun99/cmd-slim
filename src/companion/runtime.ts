@@ -25,7 +25,7 @@ export function stateFilePath(): string {
     base,
     'opencode',
     'storage',
-    'oh-my-opencode-slim',
+    'cmd-slim',
     'companion-state.json',
   );
 }

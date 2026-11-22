@@ -2,7 +2,7 @@
 
 ## Responsibility
 
-Generated build metadata for the oh-my-opencode-slim plugin, specifically the build identity stamp that identifies which exact build produced each plugin artifact. This directory contains runtime-only metadata never sent to models.
+Generated build metadata for the cmd-slim plugin, specifically the build identity stamp that identifies which exact build produced each plugin artifact. This directory contains runtime-only metadata never sent to models.
 
 ## Design
 

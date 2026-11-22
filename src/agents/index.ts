@@ -668,7 +668,7 @@ function normalizeSubagentScope(
       !runtimeSpecialists.has(resolved)
     ) {
       console.warn(
-        `[oh-my-opencode-slim] agents.orchestrator.subagents entry '${entry}' does not match a known agent; dropped.`,
+        `[cmd-slim] agents.orchestrator.subagents entry '${entry}' does not match a known agent; dropped.`,
       );
       continue;
     }
@@ -676,13 +676,13 @@ function normalizeSubagentScope(
     // dispatched, and a disabled agent is not in the roster.
     if (resolved === 'orchestrator') {
       console.warn(
-        `[oh-my-opencode-slim] agents.orchestrator.subagents entry '${entry}' refers to a primary agent; primaries are not specialists. Dropped.`,
+        `[cmd-slim] agents.orchestrator.subagents entry '${entry}' refers to a primary agent; primaries are not specialists. Dropped.`,
       );
       continue;
     }
     if (disabled.has(resolved)) {
       console.warn(
-        `[oh-my-opencode-slim] agents.orchestrator.subagents entry '${entry}' is disabled; dropped.`,
+        `[cmd-slim] agents.orchestrator.subagents entry '${entry}' is disabled; dropped.`,
       );
       continue;
     }
@@ -1135,7 +1135,7 @@ function createAgentViews(
   for (const [name, override] of Object.entries(mergedAgents)) {
     if (name !== 'orchestrator' && override?.subagents !== undefined) {
       console.warn(
-        `[oh-my-opencode-slim] agents.${name}.subagents is ignored: only the built-in orchestrator supports delegation scopes.`,
+        `[cmd-slim] agents.${name}.subagents is ignored: only the built-in orchestrator supports delegation scopes.`,
       );
     }
   }
@@ -1147,7 +1147,7 @@ function createAgentViews(
       override?.inheritModelFrom === undefined
     ) {
       console.warn(
-        `[oh-my-opencode] Custom agent '${name}' skipped: 'model' is required`,
+        `[cmd-slim] Custom agent '${name}' skipped: 'model' is required`,
       );
       return [];
     }
@@ -1355,7 +1355,7 @@ function createAgentViews(
     orchestratorPermission.task !== undefined;
   if (orchestratorScope && orchestratorExplicitTask) {
     console.warn(
-      `[oh-my-opencode-slim] agents.orchestrator.subagents catalog not rendered: an explicit permission.task entry overrides the delegation scope.`,
+      `[cmd-slim] agents.orchestrator.subagents catalog not rendered: an explicit permission.task entry overrides the delegation scope.`,
     );
   }
   const orchestrator: AgentDefinition = inferenceOnly

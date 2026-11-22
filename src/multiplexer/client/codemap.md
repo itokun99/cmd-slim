@@ -28,7 +28,7 @@ Pure lifecycle logic with fully injected IO:
 
 #### `tui-wiring.ts` - `createTuiPaneWiring`
 TUI host wiring (v1 `tui()` and v2 `setup()`) that:
-- **Initializes plugin log**: `oh-my-opencode-slim.tui-<timestamp>.log`
+- **Initializes plugin log**: `cmd-slim.tui-<timestamp>.log`
 - **Loads multiplexer config**: Accepts the TUI's pre-read admission snapshot; invalid config → `type:none` + diagnostic. v2 reuses the URL resolution's authenticated `server.info()` result for its first probe; later probes read fresh.
 - **Detects adapter**: From client environment; applies FR-9 admission control
 - **Reflects serverUrl**: v1 default via `api.client.client.getConfig().baseUrl` + `/session/status` probe, authenticated for password-protected hosts with the client's own `Authorization` header (set by `opencode attach` from `-p`/`-u` or the environment), else `OPENCODE_SERVER_PASSWORD` from the client env; v2 passes `baseUrl` and an authenticated `server.info()` probe from `v2-host.ts`
@@ -94,7 +94,7 @@ Shown for v1. On v2, `v2-host.ts` supplies the base URL, an authenticated
 
 ```
 1. Client startup → createTuiPaneWiring():
-   ├─ Init plugin log (oh-my-opencode-slim.tui-<timestamp>.log)
+   ├─ Init plugin log (cmd-slim.tui-<timestamp>.log)
    ├─ Load multiplexer config (invalid → type:none + diagnostic)
    ├─ Detect adapter from client env; apply FR-9 admission
    ├─ Reflect serverUrl; embedded sentinel / probe failure → host-unreachable

@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "oh-my-opencode-slim",
+      "name": "cmd-slim",
       "dependencies": {
         "@mozilla/readability": "^0.6.0",
         "@opencode-ai/plugin": "1.18.32",

@@ -223,7 +223,7 @@ describe('dashboard server', () => {
       const configDir = path.join(tempDir, '.opencode');
       await fs.mkdir(configDir, { recursive: true });
       await fs.writeFile(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({ interview: { outputFolder: 'specs' } }),
       );
       await fs.mkdir(path.join(tempDir, 'specs'));
@@ -275,7 +275,7 @@ describe('dashboard server', () => {
       const secondDir = path.join(tempDir, 'second');
       await fs.mkdir(path.join(ownerDir, '.opencode'), { recursive: true });
       await fs.writeFile(
-        path.join(ownerDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(ownerDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({ interview: { outputFolder: 'specs' } }),
       );
       await fs.mkdir(path.join(ownerDir, 'specs'), { recursive: true });
@@ -326,13 +326,13 @@ describe('dashboard server', () => {
       const repoDir = path.join(ancestorDir, 'repo');
       await fs.mkdir(path.join(ancestorDir, '.opencode'), { recursive: true });
       await fs.writeFile(
-        path.join(ancestorDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(ancestorDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({ interview: { outputFolder: 'specs' } }),
       );
       await fs.mkdir(path.join(repoDir, '.git'), { recursive: true });
       await fs.mkdir(path.join(repoDir, '.opencode'), { recursive: true });
       await fs.writeFile(
-        path.join(repoDir, '.opencode', 'oh-my-opencode-slim.json'),
+        path.join(repoDir, '.opencode', 'cmd-slim.json'),
         JSON.stringify({ interview: { dashboard: true } }),
       );
       await fs.mkdir(path.join(repoDir, 'specs'));

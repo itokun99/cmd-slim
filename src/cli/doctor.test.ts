@@ -93,13 +93,9 @@ describe('runDoctorCheck', () => {
       tempDir,
       'workspace',
       '.opencode',
-      'oh-my-opencode-slim.json',
+      'cmd-slim.json',
     );
-    const newConfig = path.join(
-      project,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const newConfig = path.join(project, '.opencode', 'cmd-slim.json');
     for (const file of [oldConfig, newConfig])
       fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(
@@ -137,7 +133,7 @@ describe('runDoctorCheck', () => {
     const configPaths = configs.map(({ directory, config }) => {
       const configDir = path.join(directory, '.opencode');
       fs.mkdirSync(configDir);
-      const filename = path.join(configDir, 'oh-my-opencode-slim.json');
+      const filename = path.join(configDir, 'cmd-slim.json');
       fs.writeFileSync(filename, JSON.stringify(config));
       return filename;
     });
@@ -170,7 +166,7 @@ describe('runDoctorCheck', () => {
     fs.mkdirSync(path.join(project, '.git'), { recursive: true });
     fs.mkdirSync(path.join(ancestor, '.opencode'), { recursive: true });
     fs.writeFileSync(
-      path.join(ancestor, '.opencode', 'oh-my-opencode-slim.json'),
+      path.join(ancestor, '.opencode', 'cmd-slim.json'),
       '{"preset":"missing"}',
     );
     expect(runDoctorCheck(project).presetCheck?.error?.kind).toBe(
@@ -191,7 +187,7 @@ describe('runDoctorCheck', () => {
     process.env.PATH = `${bin}:/usr/bin:/bin`;
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ backgroundJobs: { mode: 'of' } }),
     );
     const result = runDoctorCheck(project);
@@ -207,7 +203,7 @@ describe('runDoctorCheck', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.REVIEW_PRESET = 'work';
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       '{"preset":"{env:REVIEW_PRESET}","presets":{"work":{}}}',
     );
     expect(runDoctorCheck(path.dirname(configDir)).presetCheck).toEqual({
@@ -220,7 +216,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(tempDir, 'project', '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       '{"preset":"work","presets":{"work":{"extends":"absent"}}}',
     );
     const result = runDoctorCheck(path.dirname(configDir));
@@ -233,7 +229,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(configDir, 'cmd-slim.jsonc'),
       `{
         // JSONC comments are supported.
         "agents": {
@@ -254,7 +250,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_agents: 'explorer',
         agents: { oracle: { model: 'test/model' } },
@@ -292,7 +288,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_hooks: 'auto-update-checker',
         disabled_tools: ['webfetch'],
@@ -333,7 +329,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         disabled_tools: ['webfetch'],
         agents: { oracle: { model: 'test/model' } },
@@ -353,7 +349,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       `\uFEFF${JSON.stringify({
         agents: { oracle: { model: 'test/model' } },
       })}`,
@@ -373,10 +369,7 @@ describe('runDoctorCheck', () => {
     const projectDir = path.join(tempDir, 'project');
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
-      '{ invalid json }',
-    );
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{ invalid json }');
 
     const result = runDoctorCheck(projectDir);
 
@@ -389,7 +382,7 @@ describe('runDoctorCheck', () => {
   test('config deleted after discovery returns read error with path', () => {
     const projectDir = path.join(tempDir, 'project');
     const configDir = path.join(projectDir, '.opencode');
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(configPath, '{}');
 
@@ -419,7 +412,7 @@ describe('runDoctorCheck', () => {
     fs.mkdirSync(configDir, { recursive: true });
     // temperature must be 0-2
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { temperature: 99 } } }),
     );
 
@@ -437,7 +430,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { temperature: 99 } },
         multiplexer: { type: 'unknown' },
@@ -463,7 +456,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { model: 'test/model' } },
         multiplexer: { type: 'unknown' },
@@ -489,7 +482,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         multiplexer: { type: 'tmux', layout: 'tiled', main_pane_size: 40 },
       }),
@@ -513,7 +506,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ multiplexer: 'tmux' }),
     );
 
@@ -534,7 +527,7 @@ describe('runDoctorCheck', () => {
     const projectDir = path.join(tempDir, 'project');
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '');
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '');
 
     const result = runDoctorCheck(projectDir);
 
@@ -547,7 +540,7 @@ describe('runDoctorCheck', () => {
     const userOpencodeDir = path.join(tempDir, 'user-config', 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       '{ invalid }',
     );
 
@@ -555,7 +548,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'mypreset',
         presets: { mypreset: { oracle: { model: 'test/model' } } },
@@ -574,7 +567,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'mypreset',
         presets: { mypreset: { oracle: { model: 'test/model' } } },
@@ -592,7 +585,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'nonexistent',
         presets: { other: {} },
@@ -611,7 +604,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'config-preset',
         presets: {
@@ -634,7 +627,7 @@ describe('runDoctorCheck', () => {
     const userOpencodeDir = path.join(tempDir, 'user-config', 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         agents: { oracle: { temperature: 0.5 } },
         presets: {
@@ -650,7 +643,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'test-preset',
         agents: { oracle: { model: 'project/model' } },
@@ -673,7 +666,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'secret/model' } } }),
     );
 
@@ -690,7 +683,7 @@ describe('runDoctorCheck', () => {
     const userOpencodeDir = path.join(tempDir, 'user-config', 'opencode');
     fs.mkdirSync(userOpencodeDir, { recursive: true });
     fs.writeFileSync(
-      path.join(userOpencodeDir, 'oh-my-opencode-slim.json'),
+      path.join(userOpencodeDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'user-preset',
         presets: {
@@ -704,7 +697,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'project-preset',
       }),
@@ -723,11 +716,11 @@ describe('runDoctorCheck', () => {
     fs.mkdirSync(configDir, { recursive: true });
 
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { model: 'json-model' } } }),
     );
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.jsonc'),
+      path.join(configDir, 'cmd-slim.jsonc'),
       JSON.stringify({ agents: { oracle: { model: 'jsonc-model' } } }),
     );
 
@@ -742,7 +735,7 @@ describe('runDoctorCheck', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'team-legacy',
         presets: {
@@ -834,10 +827,7 @@ describe('doctor CLI wrapper', () => {
     const projectDir = path.join(tempDir, 'project');
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
-    fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
-      '{ invalid }',
-    );
+    fs.writeFileSync(path.join(configDir, 'cmd-slim.json'), '{ invalid }');
 
     const exitCode = await runDoctorCliFrom(projectDir);
     expect(exitCode).toBe(1);
@@ -871,7 +861,7 @@ describe('doctor CLI wrapper', () => {
     const configDir = path.join(projectDir, '.opencode');
     fs.mkdirSync(configDir, { recursive: true });
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({ agents: { oracle: { temperature: 5 } } }),
     );
 

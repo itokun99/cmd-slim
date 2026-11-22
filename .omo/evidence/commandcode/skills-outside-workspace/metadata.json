@@ -1,0 +1,10 @@
+{
+  "title": "CommandCode skills outside workspace",
+  "command": "cd /var/folders/1d/d0sph5bj0sl7hlt7tcwdsvd40000gn/T/tmp.JjXwZ25ECk && cmd --mod /Users/aleph/Projects/cmd-slim/dist/commandcode/mod.js --print 'Name the repository mapping skill available; answer with the skill name only.'",
+  "input": "{Enter}",
+  "cwd": "/Users/aleph/Projects/cmd-slim",
+  "columns": 120,
+  "rows": 36,
+  "commandExitCode": 0,
+  "files": ["terminal.png", "terminal.txt", "terminal-ansi.txt"]
+}

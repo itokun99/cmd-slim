@@ -60,7 +60,7 @@ import {
 import type { MessagePart, MessageWithParts } from '../types';
 import { BACKGROUND_JOB_BOARD_METADATA_KEY } from '../volatile-message';
 
-export const GOAL_POINTER_METADATA_KEY = 'oh-my-opencode-slim.deepworkGoal';
+export const GOAL_POINTER_METADATA_KEY = 'cmd-slim.deepworkGoal';
 
 /** Bound on the mtime cache (FIFO eviction), mirroring the prompt bridge. */
 const MAX_TRACKED_HEADS = 256;

@@ -191,7 +191,7 @@ describe('marketplace synchronous lease lifecycle', () => {
     const marketplaceSuffix = join(
       'opencode',
       'storage',
-      'oh-my-opencode-slim',
+      'cmd-slim',
       'marketplace',
     );
     try {

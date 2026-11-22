@@ -65,7 +65,7 @@ export const ActivatedMarketplaceBuiltinSchema = z.preprocess((value) => {
     if (renamed !== value && !warnedMarketplaceBuiltinRenames.has(value)) {
       warnedMarketplaceBuiltinRenames.add(value);
       console.warn(
-        `[oh-my-opencode-slim] Marketplace builtin '${value}' was merged into '${renamed}'; the package now extends '${renamed}'. Update the manifest when convenient.`,
+        `[cmd-slim] Marketplace builtin '${value}' was merged into '${renamed}'; the package now extends '${renamed}'. Update the manifest when convenient.`,
       );
     }
     return renamed;

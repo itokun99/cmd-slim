@@ -25,9 +25,9 @@ if (!entry || !caseName) {
   );
 }
 
-const directory = process.env.OMOS_PROBE_DIRECTORY;
+const directory = process.env.CMD_SLIM_PROBE_DIRECTORY;
 if (!directory) {
-  throw new Error('OMOS_PROBE_DIRECTORY is required');
+  throw new Error('CMD_SLIM_PROBE_DIRECTORY is required');
 }
 
 // No network is authorized while probing: override the global fetch so any

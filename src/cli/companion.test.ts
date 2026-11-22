@@ -24,7 +24,7 @@ describe('enableCompanionConfig', () => {
   });
 
   test('enables companion and keeps existing settings', () => {
-    const configPath = join(tmpDir, 'oh-my-opencode-slim.json');
+    const configPath = join(tmpDir, 'cmd-slim.json');
     writeFileSync(
       configPath,
       JSON.stringify({
@@ -41,7 +41,7 @@ describe('enableCompanionConfig', () => {
   });
 
   test('preserves comments in jsonc configs', () => {
-    const configPath = join(tmpDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = join(tmpDir, 'cmd-slim.jsonc');
     writeFileSync(
       configPath,
       '{\n  // keep this comment\n  "preset": "openai"\n}\n',
@@ -76,11 +76,11 @@ describe('runCompanionCommand', () => {
 
   test('requires the plugin config to exist first', async () => {
     expect(await runCompanionCommand(['install', '--dry-run'])).toBe(1);
-    expect(existsSync(join(tmpDir, 'oh-my-opencode-slim.json'))).toBe(false);
+    expect(existsSync(join(tmpDir, 'cmd-slim.json'))).toBe(false);
   });
 
   test('dry run leaves the config untouched', async () => {
-    const configPath = join(tmpDir, 'oh-my-opencode-slim.json');
+    const configPath = join(tmpDir, 'cmd-slim.json');
     writeFileSync(configPath, '{"preset":"openai"}');
 
     const code = await runCompanionCommand(['install', '--dry-run']);

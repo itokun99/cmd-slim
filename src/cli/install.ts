@@ -33,14 +33,12 @@ const SYMBOLS = {
   star: `${YELLOW}★${RESET}`,
 };
 
-const GITHUB_REPO = 'alvinunreal/oh-my-opencode-slim';
+const GITHUB_REPO = 'itokun99/cmd-slim';
 const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 
 function printHeader(isUpdate: boolean): void {
   console.log();
-  console.log(
-    `${BOLD}oh-my-opencode-slim ${isUpdate ? 'Update' : 'Install'}${RESET}`,
-  );
+  console.log(`${BOLD}cmd-slim ${isUpdate ? 'Update' : 'Install'}${RESET}`);
   console.log('='.repeat(30));
   console.log();
 }
@@ -181,7 +179,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
   } else if (!checkOpenCodeInstalled(findOpenCode())) {
     return 1;
   }
-  printStep(step++, totalSteps, 'Adding oh-my-opencode-slim plugin...');
+  printStep(step++, totalSteps, 'Adding cmd-slim plugin...');
   if (config.dryRun) {
     printInfo('Dry run mode - skipping plugin installation');
   } else {
@@ -189,7 +187,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
     if (!handleStepResult(pluginResult, 'Plugin added')) return 1;
   }
 
-  printStep(step++, totalSteps, 'Writing oh-my-opencode-slim configuration...');
+  printStep(step++, totalSteps, 'Writing cmd-slim configuration...');
   if (config.dryRun) {
     const liteConfig = generateLiteConfig(config);
     printInfo('Dry run mode - configuration that would be written:');
@@ -242,7 +240,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
   console.log();
   console.log(
     `${DIM}Optional: install the desktop companion with ` +
-      `bunx oh-my-opencode-slim companion install${RESET}`,
+      `bunx cmd-slim companion install${RESET}`,
   );
   console.log();
 
@@ -254,7 +252,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
   const altProviders = 'For the full configuration reference, see:';
   console.log(altProviders);
   const docsUrl =
-    'https://github.com/alvinunreal/oh-my-opencode-slim/' +
+    'https://github.com/itokun99/cmd-slim/' +
     'blob/master/docs/configuration.md';
   console.log(`  ${BLUE}${docsUrl}${RESET}`);
   console.log();

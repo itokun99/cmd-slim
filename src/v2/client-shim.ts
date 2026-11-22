@@ -675,7 +675,7 @@ export function buildPluginInput(
             sessionID: sessionIDOf(args),
             id: internalMessageID,
             text: textFromBody(args),
-            description: 'oh-my-opencode-slim internal initiator',
+            description: 'cmd-slim internal initiator',
             ...(metadata ? { metadata } : {}),
             delivery,
             resume: args?.resume !== false,

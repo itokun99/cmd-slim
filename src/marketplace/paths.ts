@@ -16,8 +16,7 @@ export function getMarketplacePaths(rootDir?: string): MarketplacePaths {
       ? xdgDataHome
       : join(homedir(), '.local', 'share');
   const root =
-    rootDir ??
-    join(dataHome, 'opencode', 'storage', 'oh-my-opencode-slim', 'marketplace');
+    rootDir ?? join(dataHome, 'opencode', 'storage', 'cmd-slim', 'marketplace');
   return {
     rootDir: root,
     packagesDir: join(root, 'packages'),

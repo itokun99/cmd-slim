@@ -2,7 +2,7 @@
 
 ## Responsibility
 
-Centralized utilities and shared abstractions used across the oh-my-opencode-slim plugin. This folder provides:
+Centralized utilities and shared abstractions used across the cmd-slim plugin. This folder provides:
 
 - **Background Job Lifecycle Management**: Singleton registry, lifecycle management, persistence, and supervision for background tasks spawned by sub-agents
 - **Session Management**: Session status tracking, metadata, selection, and timeout/abort utilities
@@ -65,7 +65,7 @@ Centralized utilities and shared abstractions used across the oh-my-opencode-sli
 ### Logging Flow
 1. The first plugin instance in a process calls initLogger() — the sink is
    process-global, and re-initializing in the same log directory is a no-op
-2. Logs appended to ~/.local/share/opencode/log/oh-my-opencode-slim.<stamp>-<pid>.log
+2. Logs appended to ~/.local/share/opencode/log/cmd-slim.<stamp>-<pid>.log
    (client processes use the `tui-` tag)
 3. Old logs (>7 days) cleaned up once per process initialization
 4. Write queuing prevents blocking; fallback to stderr on failure

@@ -126,7 +126,7 @@ describe('plugin tool registration', () => {
       originalEnv[key] = process.env[key];
     }
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
-    const base = path.join(os.tmpdir(), 'oh-my-opencode-slim-hitl-empty');
+    const base = path.join(os.tmpdir(), 'cmd-slim-hitl-empty');
     process.env.OPENCODE_CONFIG_DIR = `${base}-config`;
     process.env.XDG_CONFIG_HOME = `${base}-xdg`;
     process.env.XDG_DATA_HOME = `${base}-data`;
@@ -146,7 +146,7 @@ describe('plugin tool registration', () => {
   });
 
   test('v2 host leaves wait_for_user unregistered', async () => {
-    const projectDir = await mkdtemp('/tmp/oh-my-opencode-slim-wfu-gate-');
+    const projectDir = await mkdtemp('/tmp/cmd-slim-wfu-gate-');
     const noop = async () => ({});
     const session = new Proxy({}, { get: () => noop }) as Record<
       string,
@@ -187,7 +187,7 @@ describe('plugin tool registration', () => {
   });
 
   test('does not retain loop-guard state when search-path validation rejects', async () => {
-    const projectDir = await mkdtemp('/tmp/oh-my-opencode-slim-search-hook-');
+    const projectDir = await mkdtemp('/tmp/cmd-slim-search-hook-');
     const client = createPluginClient(async () => ({}));
     let hooks: Awaited<ReturnType<typeof plugin>> | undefined;
 
@@ -259,8 +259,8 @@ describe('plugin tool registration', () => {
 
     const hooks = await plugin({
       client,
-      directory: '/private/tmp/oh-my-opencode-slim-dispose-project',
-      worktree: '/private/tmp/oh-my-opencode-slim-dispose-project',
+      directory: '/private/tmp/cmd-slim-dispose-project',
+      worktree: '/private/tmp/cmd-slim-dispose-project',
       serverUrl: new URL('http://127.0.0.1:4096'),
     } as never);
 
@@ -282,7 +282,7 @@ describe('plugin tool registration', () => {
       XDG_DATA_HOME: path.join(root, 'data'),
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     const config = {
       preset: 'work',
       presets: { work: { marketplace: { agents: ['team/live'] } } },
@@ -342,7 +342,7 @@ describe('plugin tool registration', () => {
   test('activates only marketplace packages selected by the resolved preset at first host finalization', async () => {
     const originalEnv = { ...process.env };
     const root = await mkdtemp(
-      path.join(os.tmpdir(), 'oh-my-opencode-slim-marketplace-finalize-'),
+      path.join(os.tmpdir(), 'cmd-slim-marketplace-finalize-'),
     );
     const configDir = path.join(root, 'config');
     const dataDir = path.join(root, 'data');
@@ -386,7 +386,7 @@ describe('plugin tool registration', () => {
       manifest: packageManifest('team/unselected', 'unselected-agent') as never,
     });
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'active',
         fallback: { enabled: true, maxRetries: 0 },
@@ -452,12 +452,12 @@ describe('plugin tool registration', () => {
         { agent: 'orchestrator' } as never,
       );
       const persistedActivation = readFileSync(
-        path.join(root, '.opencode', 'oh-my-opencode-slim.jsonc'),
+        path.join(root, '.opencode', 'cmd-slim.jsonc'),
         'utf8',
       );
       expect(persistedActivation).toContain('team/unselected');
       expect(
-        readFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), 'utf8'),
+        readFileSync(path.join(configDir, 'cmd-slim.json'), 'utf8'),
       ).not.toContain('team/unselected');
       expect(hostConfig.agent).not.toHaveProperty('unselected-agent');
 
@@ -473,7 +473,7 @@ describe('plugin tool registration', () => {
         '---\nname: local-skill\ndescription: Local skill fixture\n---\n',
       );
       await Bun.write(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({
           preset: 'active',
           fallback: { enabled: true, maxRetries: 0 },
@@ -590,9 +590,7 @@ describe('plugin tool registration', () => {
 
   test('fresh desired projection uses newly enabled builtin MCPs', async () => {
     const originalEnv = { ...process.env };
-    const root = await mkdtemp(
-      '/tmp/oh-my-opencode-slim-marketplace-fresh-mcp-',
-    );
+    const root = await mkdtemp('/tmp/cmd-slim-marketplace-fresh-mcp-');
     const configDir = path.join(root, 'config');
     await mkdir(configDir, { recursive: true });
     process.env = {
@@ -626,7 +624,7 @@ describe('plugin tool registration', () => {
         },
       } as never,
     });
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.json');
+    const configPath = path.join(configDir, 'cmd-slim.json');
     await Bun.write(
       configPath,
       JSON.stringify({
@@ -677,7 +675,7 @@ describe('plugin tool registration', () => {
 
   test('user-defined MCP override wins and reconciles back when removed', async () => {
     const originalEnv = { ...process.env };
-    const root = await mkdtemp('/tmp/oh-my-opencode-slim-mcp-override-');
+    const root = await mkdtemp('/tmp/cmd-slim-mcp-override-');
     const configDir = path.join(root, 'config');
     await mkdir(configDir, { recursive: true });
     process.env = {
@@ -687,7 +685,7 @@ describe('plugin tool registration', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'active',
         presets: { active: { marketplace: { agents: [] } } },
@@ -739,7 +737,7 @@ describe('plugin tool registration', () => {
 
   test('config re-invocation with the same mutated object keeps built-ins', async () => {
     const originalEnv = { ...process.env };
-    const root = await mkdtemp('/tmp/oh-my-opencode-slim-mcp-reinvoke-');
+    const root = await mkdtemp('/tmp/cmd-slim-mcp-reinvoke-');
     const configDir = path.join(root, 'config');
     await mkdir(configDir, { recursive: true });
     process.env = {
@@ -749,7 +747,7 @@ describe('plugin tool registration', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify({
         preset: 'active',
         presets: { active: { marketplace: { agents: [] } } },
@@ -797,9 +795,7 @@ describe('plugin tool registration', () => {
 
   test('marketplace status follows the active runtime preset over disk and environment selection', async () => {
     const originalEnv = { ...process.env };
-    const root = await mkdtemp(
-      '/tmp/oh-my-opencode-slim-marketplace-runtime-preset-',
-    );
+    const root = await mkdtemp('/tmp/cmd-slim-marketplace-runtime-preset-');
     const configDir = path.join(root, 'config');
     const dataDir = path.join(root, 'data');
     await mkdir(configDir, { recursive: true });
@@ -852,7 +848,7 @@ describe('plugin tool registration', () => {
       ) as never,
     });
     await Bun.write(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'cmd-slim.json'),
       JSON.stringify(pluginConfig),
     );
     const hooks = await plugin({
@@ -875,7 +871,7 @@ describe('plugin tool registration', () => {
       expect(marketplaceService.requestReload().reloadRequired).toBe(false);
 
       await Bun.write(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'cmd-slim.json'),
         JSON.stringify({
           preset: 'disk',
           presets: {
@@ -947,9 +943,7 @@ describe('plugin tool registration', () => {
     };
     try {
       for (const invalidPreset of invalidPresetCases) {
-        const root = await mkdtemp(
-          '/tmp/oh-my-opencode-slim-invalid-marketplace-preset-',
-        );
+        const root = await mkdtemp('/tmp/cmd-slim-invalid-marketplace-preset-');
         const configDir = path.join(root, 'config');
         await mkdir(configDir, { recursive: true });
         process.env = {
@@ -961,7 +955,7 @@ describe('plugin tool registration', () => {
         const store = new MarketplaceStore({ pluginVersion: '2.2.25' });
         store.install({ manifest: packageManifest as never });
         await Bun.write(
-          path.join(configDir, 'oh-my-opencode-slim.json'),
+          path.join(configDir, 'cmd-slim.json'),
           JSON.stringify({
             preset: invalidPreset.selected,
             presets: invalidPreset.presets,
@@ -995,7 +989,7 @@ describe('plugin built-in agent disabling', () => {
 
   beforeEach(async () => {
     originalEnv = { ...process.env };
-    projectDir = await mkdtemp('/tmp/oh-my-opencode-slim-builtin-agents-');
+    projectDir = await mkdtemp('/tmp/cmd-slim-builtin-agents-');
     process.env = {
       ...originalEnv,
       OPENCODE_CONFIG_DIR: projectDir,
@@ -1005,7 +999,7 @@ describe('plugin built-in agent disabling', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: false } }),
     );
   });
@@ -1061,7 +1055,7 @@ describe('plugin built-in agent disabling', () => {
 
   test('replaceBuiltinSubagents: false leaves the host roster untouched', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         replaceBuiltinSubagents: false,
@@ -1184,9 +1178,7 @@ describe('plugin reload generation cleanup', () => {
   const readPluginLog = (): string => {
     try {
       return readdirSync(`${projectDir}/logs`)
-        .filter(
-          (f) => f.startsWith('oh-my-opencode-slim.') && f.endsWith('.log'),
-        )
+        .filter((f) => f.startsWith('cmd-slim.') && f.endsWith('.log'))
         .map((f) => readFileSync(`${projectDir}/logs/${f}`, 'utf8'))
         .join('');
     } catch {
@@ -1237,7 +1229,7 @@ describe('plugin reload generation cleanup', () => {
     taggedParts(messages, PHASE_REMINDER_METADATA_KEY);
   beforeEach(async () => {
     originalEnv = { ...process.env };
-    projectDir = await mkdtemp('/tmp/oh-my-opencode-slim-gens-');
+    projectDir = await mkdtemp('/tmp/cmd-slim-gens-');
     process.env = {
       ...originalEnv,
       OPENCODE_CONFIG_DIR: projectDir,
@@ -1247,7 +1239,7 @@ describe('plugin reload generation cleanup', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: false } }),
     );
   });
@@ -1354,7 +1346,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('disabled_hooks phase-reminder leaves the payload untouched', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['phase-reminder'],
@@ -1373,7 +1365,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('disabled_hooks chat-headers keeps the hook unregistered', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['chat-headers'],
@@ -1389,7 +1381,7 @@ describe('plugin reload generation cleanup', () => {
     // Control: the default config still registers the hook, so the
     // absence above is the gate and not a dead registration path.
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: false } }),
     );
     const enabled = await createHooks();
@@ -1413,7 +1405,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('disabled_hooks cache-monitor stops the cache-bust watchdog', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['cache-monitor'],
@@ -1431,7 +1423,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('disabled_hooks tool guards stop intercepting tool calls entirely', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: [
@@ -1577,7 +1569,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('companion startup does not gate plugin availability on a slow download', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: true } }),
     );
     await withTuiAttachment(projectDir, async () => {
@@ -1628,13 +1620,13 @@ describe('plugin reload generation cleanup', () => {
 
   test('reloaded companion starts after the retired generation finishes installing', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: true } }),
     );
     await withTuiAttachment(projectDir, async () => {
       const binary = getCompanionBinaryPath();
       const target = getCompanionTarget();
-      const archive = `oh-my-opencode-slim-companion-v${COMPANION_MANIFEST.version}-${target}.${process.platform === 'win32' ? 'zip' : 'tar.gz'}`;
+      const archive = `cmd-slim-companion-v${COMPANION_MANIFEST.version}-${target}.${process.platform === 'win32' ? 'zip' : 'tar.gz'}`;
       const bytes = Buffer.from('verified companion archive');
       const checksums = COMPANION_MANIFEST.checksums;
       COMPANION_MANIFEST.checksums = {
@@ -1735,7 +1727,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('disposing the last companion consumer stops waiting for another process', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: true } }),
     );
     const binary = getCompanionBinaryPath();
@@ -1805,7 +1797,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('companion keeps other input requests pending when one is resolved', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: true, binaryPath: `${projectDir}/missing` },
       }),
@@ -1847,7 +1839,7 @@ describe('plugin reload generation cleanup', () => {
 
   test('companion clears cancelled waits only for the terminated or deleted session', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: true, binaryPath: `${projectDir}/missing` },
       }),
@@ -1897,7 +1889,7 @@ describe('plugin TUI agent activity', () => {
 
   beforeEach(async () => {
     originalEnv = { ...process.env };
-    projectDir = await mkdtemp('/tmp/oh-my-opencode-slim-tui-activity-');
+    projectDir = await mkdtemp('/tmp/cmd-slim-tui-activity-');
     process.env = {
       ...originalEnv,
       OPENCODE_CONFIG_DIR: projectDir,
@@ -1907,7 +1899,7 @@ describe('plugin TUI agent activity', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: false } }),
     );
 
@@ -2547,13 +2539,10 @@ describe('plugin config model inheritance', () => {
   ) {
     const configDir =
       existingDirectory ??
-      (await mkdtemp(path.join(os.tmpdir(), 'oh-my-opencode-inheritance-')));
+      (await mkdtemp(path.join(os.tmpdir(), 'cmd-slim-inheritance-')));
     if (!existingDirectory) configDirs.push(configDir);
     lastConfigDir = configDir;
-    await Bun.write(
-      `${configDir}/oh-my-opencode-slim.json`,
-      JSON.stringify(config),
-    );
+    await Bun.write(`${configDir}/cmd-slim.json`, JSON.stringify(config));
     process.env = {
       ...originalEnv,
       OPENCODE_CONFIG_DIR: configDir,
@@ -3383,10 +3372,7 @@ describe('system.transform orchestrator injection', () => {
       path.join(os.tmpdir(), 'oh-my-system-transform-'),
     );
     configDirs.push(configDir);
-    await Bun.write(
-      `${configDir}/oh-my-opencode-slim.json`,
-      JSON.stringify(config),
-    );
+    await Bun.write(`${configDir}/cmd-slim.json`, JSON.stringify(config));
     process.env = {
       ...originalEnv,
       OPENCODE_CONFIG_DIR: configDir,
@@ -3559,7 +3545,7 @@ describe('plugin foreground fallback host gating', () => {
   beforeEach(async () => {
     originalEnv = { ...process.env };
     projectDir = await mkdtemp(
-      path.join(os.tmpdir(), 'oh-my-opencode-slim-fallback-gate-'),
+      path.join(os.tmpdir(), 'cmd-slim-fallback-gate-'),
     );
     process.env = {
       ...originalEnv,
@@ -3571,7 +3557,7 @@ describe('plugin foreground fallback host gating', () => {
     };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: true, maxRetries: 0 },
@@ -3590,7 +3576,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 external admission preserves the host retry budget', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: true, maxRetries: 1 },
@@ -3702,7 +3688,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('disabled_hooks foreground-fallback performs no automatic intervention', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['foreground-fallback'],
@@ -3825,7 +3811,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 retry follows the failing agent and retains it for compaction', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: true, maxRetries: 0 },
@@ -3890,7 +3876,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 refusal selects the chain of the started step agent', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: true, maxRetries: 0 },
@@ -3962,7 +3948,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 retry projects the fallback model and variant without another external prompt', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: true, maxRetries: 0 },
@@ -4023,7 +4009,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 host with fallback explicitly disabled: no notice, no steering', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         fallback: { enabled: false },
@@ -4067,7 +4053,7 @@ describe('plugin foreground fallback host gating', () => {
 
   test('v2 host with foreground-fallback hook disabled: no notice, no steering', async () => {
     await Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({
         companion: { enabled: false },
         disabled_hooks: ['foreground-fallback'],
@@ -4135,7 +4121,7 @@ describe('plugin command registration gating', () => {
 
   const writeConfig = (config: Record<string, unknown>) =>
     Bun.write(
-      `${projectDir}/oh-my-opencode-slim.json`,
+      `${projectDir}/cmd-slim.json`,
       JSON.stringify({ companion: { enabled: false }, ...config }),
     );
 
@@ -4150,7 +4136,7 @@ describe('plugin command registration gating', () => {
   beforeEach(async () => {
     originalEnv = { ...process.env };
     projectDir = await mkdtemp(
-      path.join(os.tmpdir(), 'oh-my-opencode-slim-command-gate-'),
+      path.join(os.tmpdir(), 'cmd-slim-command-gate-'),
     );
     process.env = {
       ...originalEnv,

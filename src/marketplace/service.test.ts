@@ -614,7 +614,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const project = join(root, 'project');
-    const configPath = join(project, '.opencode', 'oh-my-opencode-slim.json');
+    const configPath = join(project, '.opencode', 'cmd-slim.json');
     const config = JSON.stringify({
       presets: { work: { marketplace: { agents: ['community/example'] } } },
     });
@@ -667,7 +667,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const project = join(root, 'project');
-    const configPath = join(project, '.opencode', 'oh-my-opencode-slim.json');
+    const configPath = join(project, '.opencode', 'cmd-slim.json');
     try {
       process.env.XDG_CONFIG_HOME = join(root, 'config');
       mkdirSync(join(project, '.opencode'), { recursive: true });
@@ -727,7 +727,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const project = join(root, 'project');
-    const configPath = join(project, '.opencode', 'oh-my-opencode-slim.json');
+    const configPath = join(project, '.opencode', 'cmd-slim.json');
     const staleConfig = JSON.stringify({
       presets: { work: { marketplace: { agents: ['community/example'] } } },
     });
@@ -802,12 +802,8 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const project = join(root, 'project');
     const nested = join(project, 'packages', 'app');
-    const ancestorConfig = join(
-      project,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
-    const localConfig = join(nested, '.opencode', 'oh-my-opencode-slim.json');
+    const ancestorConfig = join(project, '.opencode', 'cmd-slim.json');
+    const localConfig = join(nested, '.opencode', 'cmd-slim.json');
     process.env.XDG_CONFIG_HOME = join(root, 'config');
     mkdirSync(join(project, '.git'), { recursive: true });
     mkdirSync(join(project, '.opencode'), { recursive: true });
@@ -850,7 +846,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const project = join(root, 'project');
-    const configPath = join(project, '.opencode', 'oh-my-opencode-slim.json');
+    const configPath = join(project, '.opencode', 'cmd-slim.json');
     try {
       process.env.XDG_CONFIG_HOME = join(root, 'config');
       mkdirSync(join(project, '.opencode'), { recursive: true });
@@ -881,7 +877,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const project = join(root, 'project');
-    const configPath = join(project, '.opencode', 'oh-my-opencode-slim.jsonc');
+    const configPath = join(project, '.opencode', 'cmd-slim.jsonc');
     try {
       process.env.XDG_CONFIG_HOME = join(root, 'config');
       mkdirSync(join(project, '.opencode'), { recursive: true });
@@ -925,11 +921,7 @@ describe('MarketplaceService', () => {
     const root = tempRoot();
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const configHome = join(root, 'user-config');
-    const userConfigPath = join(
-      configHome,
-      'opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const userConfigPath = join(configHome, 'opencode', 'cmd-slim.json');
     const projectA = join(root, 'project-a');
     const projectB = join(root, 'project-b');
     const storeRoot = join(root, 'shared-marketplace');
@@ -941,10 +933,7 @@ describe('MarketplaceService', () => {
       process.env.XDG_CONFIG_HOME = configHome;
       for (const project of [projectA, projectB]) {
         mkdirSync(join(project, '.opencode'), { recursive: true });
-        writeFileSync(
-          join(project, '.opencode', 'oh-my-opencode-slim.json'),
-          config,
-        );
+        writeFileSync(join(project, '.opencode', 'cmd-slim.json'), config);
       }
       const serviceA = new MarketplaceService({
         rootDir: storeRoot,
@@ -963,17 +952,14 @@ describe('MarketplaceService', () => {
         'community/example',
       );
       expect(
-        readFileSync(
-          join(projectB, '.opencode', 'oh-my-opencode-slim.json'),
-          'utf8',
-        ),
+        readFileSync(join(projectB, '.opencode', 'cmd-slim.json'), 'utf8'),
       ).toBe(config);
 
       mkdirSync(join(configHome, 'opencode'), { recursive: true });
       writeFileSync(userConfigPath, config);
 
       const configBeforeUnacknowledged = readFileSync(
-        join(projectA, '.opencode', 'oh-my-opencode-slim.json'),
+        join(projectA, '.opencode', 'cmd-slim.json'),
         'utf8',
       );
       expect(() =>
@@ -984,10 +970,7 @@ describe('MarketplaceService', () => {
       );
       expect(readFileSync(userConfigPath, 'utf8')).toBe(config);
       expect(
-        readFileSync(
-          join(projectA, '.opencode', 'oh-my-opencode-slim.json'),
-          'utf8',
-        ),
+        readFileSync(join(projectA, '.opencode', 'cmd-slim.json'), 'utf8'),
       ).toBe(configBeforeUnacknowledged);
 
       expect(serviceA.uninstallGlobal('community/example', true)).toMatchObject(
@@ -1004,16 +987,10 @@ describe('MarketplaceService', () => {
         'community/example',
       );
       expect(
-        readFileSync(
-          join(projectA, '.opencode', 'oh-my-opencode-slim.json'),
-          'utf8',
-        ),
+        readFileSync(join(projectA, '.opencode', 'cmd-slim.json'), 'utf8'),
       ).not.toContain('community/example');
       expect(
-        readFileSync(
-          join(projectB, '.opencode', 'oh-my-opencode-slim.json'),
-          'utf8',
-        ),
+        readFileSync(join(projectB, '.opencode', 'cmd-slim.json'), 'utf8'),
       ).toBe(config);
       expect(serviceB.list()).toEqual([]);
       expect(() => serviceB.show('community/example')).toThrow();
@@ -1032,7 +1009,7 @@ describe('MarketplaceService', () => {
     const previousConfigHome = process.env.XDG_CONFIG_HOME;
     const previousOpenCodeConfigDir = process.env.OPENCODE_CONFIG_DIR;
     const userConfigDir = join(root, 'custom-config');
-    const userConfigPath = join(userConfigDir, 'oh-my-opencode-slim.json');
+    const userConfigPath = join(userConfigDir, 'cmd-slim.json');
     const projectDir = join(root, 'read-only-project');
     const projectConfigDir = join(projectDir, '.opencode');
     const originalAccess = fsModule.accessSync;
@@ -1079,12 +1056,10 @@ describe('MarketplaceService', () => {
           JSON.parse(readFileSync(userConfigPath, 'utf8')).presets.work
             .marketplace.agents,
         ).toEqual([]);
-        expect(
-          existsSync(join(projectConfigDir, 'oh-my-opencode-slim.json')),
-        ).toBe(false);
-        expect(
-          existsSync(join(projectConfigDir, 'oh-my-opencode-slim.jsonc')),
-        ).toBe(false);
+        expect(existsSync(join(projectConfigDir, 'cmd-slim.json'))).toBe(false);
+        expect(existsSync(join(projectConfigDir, 'cmd-slim.jsonc'))).toBe(
+          false,
+        );
       } finally {
         accessSpy.mockRestore();
       }

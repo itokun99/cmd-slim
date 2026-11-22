@@ -72,8 +72,8 @@ function setup() {
   const previousPreset = process.env.OH_MY_OPENCODE_SLIM_PRESET;
   process.env.XDG_CONFIG_HOME = configHome;
   delete process.env.OH_MY_OPENCODE_SLIM_PRESET;
-  const userConfig = join(configDir, 'oh-my-opencode-slim.json');
-  const projectConfig = join(projectConfigDir, 'oh-my-opencode-slim.json');
+  const userConfig = join(configDir, 'cmd-slim.json');
+  const projectConfig = join(projectConfigDir, 'cmd-slim.json');
   const store = new MarketplaceStore({
     rootDir: join(root, 'store'),
     pluginVersion: '3.2.0',
@@ -170,9 +170,9 @@ describe('marketplace activation persistence', () => {
       expect(readDesiredMarketplacePackageIds(fixture.project)).toContain(
         PACKAGE_A,
       );
-      expect(
-        existsSync(join(nested, '.opencode', 'oh-my-opencode-slim.jsonc')),
-      ).toBe(true);
+      expect(existsSync(join(nested, '.opencode', 'cmd-slim.jsonc'))).toBe(
+        true,
+      );
     } finally {
       fixture.cleanup();
     }
@@ -998,7 +998,7 @@ describe('marketplace activation persistence', () => {
     const fixture = setup();
     const lockRoot = join(
       join(fixture.root, 'config', 'opencode'),
-      '.oh-my-opencode-slim.json.write-lock',
+      '.cmd-slim.json.write-lock',
     );
     const lock = acquireMarketplaceLease(getMarketplacePaths(lockRoot));
     let released = false;
@@ -1077,7 +1077,7 @@ writeFileSync(donePath, 'done');`,
       fixture.root,
       'config',
       'opencode',
-      '.oh-my-opencode-slim.json.write-lock',
+      '.cmd-slim.json.write-lock',
     );
     const configLease = acquireMarketplaceLease(
       getMarketplacePaths(configLockRoot),

@@ -99,7 +99,7 @@ export interface LoadPluginConfigOptions {
   presetName?: string;
 }
 
-const PROMPTS_DIR_NAME = 'oh-my-opencode-slim';
+const PROMPTS_DIR_NAME = 'cmd-slim';
 
 /** Once-per-process guard for pre-rename prompt-file notices. */
 const warnedLegacyPromptFiles = new Set<string>();
@@ -109,7 +109,7 @@ function warnLegacyPromptFile(agentName: string, fileName: string): void {
   if (warnedLegacyPromptFiles.has(key)) return;
   warnedLegacyPromptFiles.add(key);
   console.warn(
-    `[oh-my-opencode-slim] Agent '${agentName}': prompt file '${fileName}' uses a pre-rename name and still applies. Rename it to '${agentName}.md' (or '${agentName}_append.md').`,
+    `[cmd-slim] Agent '${agentName}': prompt file '${fileName}' uses a pre-rename name and still applies. Rename it to '${agentName}.md' (or '${agentName}_append.md').`,
   );
 }
 const INTERVIEW_CONFIG_KEYS = [
@@ -418,10 +418,7 @@ export function loadRawPluginConfigFromPath(
         message,
       });
       if (!options?.silent) {
-        console.warn(
-          `[oh-my-opencode-slim] Invalid JSON in ${configPath}:`,
-          message,
-        );
+        console.warn(`[cmd-slim] Invalid JSON in ${configPath}:`, message);
       }
       return null;
     }
@@ -432,7 +429,7 @@ export function loadRawPluginConfigFromPath(
       message: string,
     ): void => {
       options?.onWarning?.({ path: configPath, kind, message });
-      if (!options?.silent) console.warn(`[oh-my-opencode-slim] ${message}`);
+      if (!options?.silent) console.warn(`[cmd-slim] ${message}`);
     };
 
     validateExplicitHostConfig(rawConfig, options?.hostFlavor, configPath);
@@ -477,7 +474,7 @@ export function loadRawPluginConfigFromPath(
         formatted: result.error.format(),
       });
       if (!options?.silent) {
-        console.warn(`[oh-my-opencode-slim] Invalid config at ${configPath}:`);
+        console.warn(`[cmd-slim] Invalid config at ${configPath}:`);
         console.warn(result.error.format());
       }
       return null;
@@ -528,7 +525,7 @@ export function loadRawPluginConfigFromPath(
       });
       if (!options?.silent) {
         console.warn(
-          `[oh-my-opencode-slim] Error reading config from ${configPath}:`,
+          `[cmd-slim] Error reading config from ${configPath}:`,
           error.message,
         );
       }
@@ -541,7 +538,7 @@ export function loadRawPluginConfigFromPath(
  * Find existing config file path, preferring .jsonc over .json.
  * Checks for .jsonc first, then falls back to .json.
  *
- * @param basePath - Base path without extension (e.g., /path/to/oh-my-opencode-slim)
+ * @param basePath - Base path without extension (e.g., /path/to/cmd-slim)
  * @returns Path to existing config file, or null if neither exists
  */
 function findConfigPath(basePath: string): string | null {
@@ -604,7 +601,7 @@ function validateFinalImageRouting(
     message,
   });
   if (!options?.silent) {
-    console.warn(`[oh-my-opencode-slim] Invalid config: ${message}`);
+    console.warn(`[cmd-slim] Invalid config: ${message}`);
   }
   return false;
 }
@@ -652,7 +649,7 @@ function getProjectConfigBases(
   hostFlavor?: string,
 ): string[] {
   return getProjectConfigDirectories(directory, hostFlavor).map(
-    (configDirectory) => path.join(configDirectory, 'oh-my-opencode-slim'),
+    (configDirectory) => path.join(configDirectory, 'cmd-slim'),
   );
 }
 
@@ -678,7 +675,7 @@ export function findPluginConfigPaths(
 } {
   const userConfigPath = findConfigPathInDirs(
     getConfigSearchDirs(),
-    'oh-my-opencode-slim',
+    'cmd-slim',
   );
 
   const projectConfigBases = getProjectConfigBases(directory, hostFlavor);
@@ -686,9 +683,7 @@ export function findPluginConfigPaths(
     .map(findConfigPath)
     .filter((configPath): configPath is string => configPath !== null);
   const projectConfigPath = projectConfigBases.length
-    ? findConfigPath(
-        path.resolve(directory, '.opencode', 'oh-my-opencode-slim'),
-      )
+    ? findConfigPath(path.resolve(directory, '.opencode', 'cmd-slim'))
     : null;
 
   return { userConfigPath, projectConfigPath, projectConfigPaths };
@@ -711,7 +706,7 @@ export function getPluginConfigCandidates(
 } {
   const user: string[] = [];
   for (const configDir of getConfigSearchDirs()) {
-    const basePath = path.join(configDir, 'oh-my-opencode-slim');
+    const basePath = path.join(configDir, 'cmd-slim');
     user.push(`${basePath}.jsonc`, `${basePath}.json`);
   }
   return {
@@ -759,9 +754,9 @@ export function mergePluginConfigs(
  * Load plugin configuration from user and project config files, merging them appropriately.
  *
  * Configuration is loaded in precedence order:
- * 1. User config: $OPENCODE_CONFIG_DIR/oh-my-opencode-slim.jsonc or .json,
- *    or ~/.config/opencode/oh-my-opencode-slim.jsonc or .json (or $XDG_CONFIG_HOME)
- * 2. Ancestor project configs: .opencode/oh-my-opencode-slim.jsonc or .json,
+ * 1. User config: $OPENCODE_CONFIG_DIR/cmd-slim.jsonc or .json,
+ *    or ~/.config/opencode/cmd-slim.jsonc or .json (or $XDG_CONFIG_HOME)
+ * 2. Ancestor project configs: .opencode/cmd-slim.jsonc or .json,
  *    from the host's discovery boundary down to directory, inclusive
  *
  * JSONC format is preferred over JSON (allows comments and trailing commas).
@@ -893,7 +888,7 @@ export function loadPluginConfig(
           presetName: name,
         });
         if (!options?.silent) {
-          console.warn(`[oh-my-opencode-slim] ${message}`);
+          console.warn(`[cmd-slim] ${message}`);
         }
       }
     }
@@ -938,7 +933,7 @@ export function loadPluginConfig(
         message,
       });
       if (!options?.silent) {
-        console.warn(`[oh-my-opencode-slim] ${message}`);
+        console.warn(`[cmd-slim] ${message}`);
       }
     }
   }
@@ -1058,7 +1053,7 @@ export function loadAgentPrompt(
           return content;
         } catch (error) {
           console.warn(
-            `[oh-my-opencode-slim] ${errorPrefix} ${promptPath}:`,
+            `[cmd-slim] ${errorPrefix} ${promptPath}:`,
             error instanceof Error ? error.message : String(error),
           );
         }

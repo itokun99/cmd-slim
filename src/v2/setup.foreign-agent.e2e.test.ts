@@ -252,11 +252,7 @@ describe('issue #1874 marketplace hidden-agent census', () => {
       } as never,
     });
 
-    const configPath = path.join(
-      projectDir,
-      '.opencode',
-      'oh-my-opencode-slim.json',
-    );
+    const configPath = path.join(projectDir, '.opencode', 'cmd-slim.json');
     await Bun.write(
       configPath,
       JSON.stringify({

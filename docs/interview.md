@@ -229,7 +229,7 @@ aggregates interviews from **all** OpenCode sessions on the machine:
 
 ```jsonc
 {
-  "oh-my-opencode-slim": {
+  "cmd-slim": {
     "interview": {
       "maxQuestions": 2,
       "outputFolder": "interview",

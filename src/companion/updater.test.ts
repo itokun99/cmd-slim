@@ -98,8 +98,7 @@ describe('companion updater', () => {
         tag: 'companion-v0.1.3',
         target: getCompanionTarget(),
         installedAt: new Date().toISOString(),
-        archiveName:
-          'oh-my-opencode-slim-companion-v0.1.3-x86_64-pc-windows-msvc.zip',
+        archiveName: 'cmd-slim-companion-v0.1.3-x86_64-pc-windows-msvc.zip',
       }),
     );
 
@@ -141,7 +140,7 @@ describe('companion updater', () => {
       manifest: {
         version: '0.1.2',
         tag: 'companion-v0.1.2',
-        repo: 'alvinunreal/oh-my-opencode-slim',
+        repo: 'itokun99/cmd-slim',
       },
     });
 
@@ -249,7 +248,7 @@ describe('companion updater', () => {
     const extract = spyOn(zip, 'extractZip').mockImplementation(
       async (_archive, destination) => {
         writeFileSync(
-          path.join(destination, 'oh-my-opencode-slim-companion.exe'),
+          path.join(destination, 'cmd-slim-companion.exe'),
           'new-binary',
         );
       },
@@ -411,5 +410,5 @@ describe('companion updater', () => {
 
 function archiveName(version: string, target: string): string {
   const ext = process.platform === 'win32' ? 'zip' : 'tar.gz';
-  return `oh-my-opencode-slim-companion-v${version}-${target}.${ext}`;
+  return `cmd-slim-companion-v${version}-${target}.${ext}`;
 }

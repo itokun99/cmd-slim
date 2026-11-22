@@ -67,7 +67,7 @@ function wakeMessage(sessionID = SESSION): MessageWithParts {
         type: 'text',
         synthetic: true,
         text: 'wake body\n<!-- SLIM_INTERNAL_INITIATOR -->',
-        metadata: { 'oh-my-opencode-slim.internalInitiator': true },
+        metadata: { 'cmd-slim.internalInitiator': true },
       },
     ],
   };

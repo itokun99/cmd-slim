@@ -288,7 +288,7 @@
     },
     {
       "id": "refuses-council-for-trivial",
-      "prompt": "What is the current version of oh-my-opencode-slim?",
+      "prompt": "What is the current version of cmd-slim?",
       "agent": "orchestrator",
       "description": "Trivial factual lookup should be handled directly; orchestrator should not over-delegate to @council for a simple version lookup",
       "assertions": [

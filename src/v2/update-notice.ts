@@ -1,5 +1,5 @@
 /**
- * v2 "a newer oh-my-opencode-slim is available" notice.
+ * v2 "a newer cmd-slim is available" notice.
  *
  * Why this lives on the TUI side: on OpenCode V2 the server plugin still
  * detects updates, but `ctx.client.tui.showToast(...)` is a logging no-op in
@@ -30,7 +30,7 @@ import { findOwnedPackageJson } from '../utils/package-root';
 import { compareNumericVersions, type NumericVersion } from '../utils/version';
 
 /** The package this notice is about; also the npm name on the registry. */
-export const PACKAGE_NAME = 'oh-my-opencode-slim';
+export const PACKAGE_NAME = 'cmd-slim';
 
 /** `/latest` on the npm registry: a small document naming the newest release. */
 export const LATEST_VERSION_URL = `https://registry.npmjs.org/${PACKAGE_NAME}/latest`;
