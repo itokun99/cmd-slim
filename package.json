@@ -26,7 +26,8 @@
 		]
 	},
 	"files": [
-		"src/mod",
+		"src/mod/**/*.ts",
+		"!src/mod/**/*.test.ts",
 		"src/skills",
 		"README.md",
 		"LICENSE"
