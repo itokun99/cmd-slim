@@ -57,6 +57,7 @@ export type AgentModule = {
 	description: string;
 	systemPrompt: string;
 	tools?: '*' | readonly string[];
+	model?: string;
 };
 
 export type FlagSpec = {
@@ -77,6 +78,11 @@ export type ModApi = {
 		render: (data: unknown) => readonly string[],
 	) => unknown;
 	addSkillsPath: (path: string) => unknown;
+	store: {
+		get: (key: string) => unknown;
+		set: (key: string, value: string) => Promise<void>;
+		delete: (key: string) => Promise<void>;
+	};
 	hooks: (hooks: ModHooks) => unknown;
 	on: (event: string, handler: (payload: unknown) => void) => unknown;
 	getFlag: (name: string) => boolean | string | undefined;

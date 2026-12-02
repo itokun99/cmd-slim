@@ -2,6 +2,7 @@ import { registerCommands } from './commands';
 import { registerHooks } from './hooks';
 import type { AgentModule, ModApi } from './mod-api';
 import { AGENT_DESCRIPTIONS } from './orchestrator-prompt';
+import { readAgentModels } from './model-config';
 import {
 	COUNCIL_AGENT_PROMPT,
 	COUNCILLOR_PROMPT,
@@ -22,7 +23,7 @@ const READ_ONLY_TOOLS = [
 	'web_fetch',
 ] as const;
 
-const SPECIALISTS: readonly AgentModule[] = [
+const SPECIALISTS: readonly Omit<AgentModule, 'model'>[] = [
 	{
 		name: 'explorer',
 		description: AGENT_DESCRIPTIONS.explorer,
@@ -68,7 +69,11 @@ const SPECIALISTS: readonly AgentModule[] = [
 ];
 
 export default function cmdSlimMod(cmd: ModApi): void {
-	for (const agent of SPECIALISTS) cmd.addAgent(agent);
+	const models = readAgentModels(cmd.store);
+	for (const agent of SPECIALISTS) {
+		const model = models[agent.name as keyof typeof models];
+		cmd.addAgent(model ? { ...agent, model } : agent);
+	}
 
 	cmd.addFlag('council-reminder', {
 		type: 'boolean',

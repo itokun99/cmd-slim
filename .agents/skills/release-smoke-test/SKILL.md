@@ -24,8 +24,8 @@ is missing from the factory's registration list.
 ## 2. Host load
 
 ```bash
-cmd mods inspect ./src/mod/index.ts
-cmd --mod ./src/mod/index.ts -p "say OK only"
+cmd mods inspect ./src/mod/cmd-slim.ts
+cmd --mod ./src/mod/cmd-slim.ts -p "say OK only"
 ```
 
 Expected: `inspect` exits 0 and lists the surfaces it can see from the entry

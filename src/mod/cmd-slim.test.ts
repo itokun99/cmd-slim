@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import cmdSlimMod from './index';
+import cmdSlimMod from './cmd-slim';
 import type { ModApi } from './mod-api';
 
 type Registered = {
@@ -71,9 +71,9 @@ function createRecordingApi(): {
 			return {};
 		},
 		getFlag: (name: string) => flagValues.get(name),
-		showEntry: () => { },
+		showEntry: () => {},
 		exec: async () => ({ stdout: '', stderr: '', code: 0 }),
-		ui: { notify: () => { }, setStatus: () => { } },
+		ui: { notify: () => {}, setStatus: () => {} },
 	} as unknown as ModApi;
 
 	return { api, seen, prompt: () => systemPrompt };

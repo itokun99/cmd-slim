@@ -20,7 +20,7 @@ sub-agents, two tools, two slash commands, and a skills path through the host's
   preferred change.
 - **Prompt must stay byte-stable.** `buildOrchestratorPrompt()` output carries
   no time, randomness, or per-request state, so provider caches keep hitting.
-  `src/mod/index.test.ts` pins this.
+  `src/mod/cmd-slim.test.ts` pins this.
 - **Dropped on purpose.** Presets, model pins, TUI sidebar, multiplexer panes,
   the desktop Companion, the marketplace, and the Interview server were part of
   the old OpenCode plugin and are not ported. Do not reintroduce them.
@@ -34,13 +34,13 @@ sub-agents, two tools, two slash commands, and a skills path through the host's
 | `bun run check:ci` | biome check (no autofix) |
 | `bun run format` | biome format |
 | `bun run verify:mod` | offline required-surface gate |
-| `cmd mods inspect ./src/mod/index.ts` | static host view |
-| `cmd --mod ./src/mod/index.ts` | load the mod for one session |
+| `cmd mods inspect ./src/mod/cmd-slim.ts` | static host view |
+| `cmd --mod ./src/mod/cmd-slim.ts` | load the mod for one session |
 
 ## Layout
 
 ```
-src/mod/index.ts               factory: agents, flags, skills path, wiring
+src/mod/cmd-slim.ts               factory: agents, flags, skills path, wiring
 src/mod/mod-api.ts             structural ModApi types
 src/mod/orchestrator-prompt.ts Orchestrator overlay + routing lines
 src/mod/prompts.ts             specialist system prompts
@@ -55,7 +55,7 @@ scripts/verify-mod.ts          required-surface gate
 
 1. Change the mod under `src/mod/`.
 2. `bun run typecheck && bun test && bun run check:ci && bun run verify:mod`.
-3. For a user-visible change, prove it with `cmd --mod ./src/mod/index.ts`
+3. For a user-visible change, prove it with `cmd --mod ./src/mod/cmd-slim.ts`
    (`inspect` for the static view, a session for the live surface).
 4. Update `README.md` when a registered surface, flag, or install step changes.
 

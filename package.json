@@ -22,7 +22,7 @@
 	"homepage": "https://github.com/itokun99/cmd-slim#readme",
 	"commandcode": {
 		"mods": [
-			"./src/mod/index.ts"
+			"./src/mod/cmd-slim.ts"
 		]
 	},
 	"files": [
@@ -40,7 +40,7 @@
 		"check": "biome check --write .",
 		"check:ci": "biome check .",
 		"verify:mod": "bun run scripts/verify-mod.ts",
-		"dev": "cmd --mod ./src/mod/index.ts"
+		"dev": "cmd --mod ./src/mod/cmd-slim.ts"
 	},
 	"devDependencies": {
 		"bun-types": "^1.3.14",

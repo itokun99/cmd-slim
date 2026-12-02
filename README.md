@@ -14,9 +14,10 @@ loads the TypeScript directly.
 | Specialists (`addAgent`) | `explorer`, `oracle`, `designer`, `fixer`, `observer`, `council`, `councillor` |
 | Orchestrator overlay | Routing rules appended to the main agent prompt each request |
 | Tools (`addTool`) | `cmd_slim_changed_files`, `cmd_slim_worktree_list` |
-| Commands (`addCommand`) | `/cmd-slim`, `/cmd-slim-agents` |
+| Commands (`addCommand`) | `/cmd-slim`, `/cmd-slim-agents`, `/cmd-slim-model` |
 | Skills (`addSkillsPath`) | `ai-estimates`, `deanchor`, `deepwork`, `step-back`, `verification-planning`, `worktrees` |
 | Flags | `--mod-option council-reminder=<bool>`, `--mod-option phase-reminder=<bool>` |
+| Config | Per-agent models in `~/.commandcode/mods/.store/cmd-slim.json` |
 
 The specialists are sub-agent types, not replacements for General: Command Code
 keeps General as the primary agent, and the mod adds Orchestrator instructions
@@ -47,7 +48,7 @@ Start a new session (or `/reload`) to load the mod.
 ### Try it without installing
 
 ```bash
-cmd --mod ./src/mod/index.ts
+cmd --mod ./src/mod/cmd-slim.ts
 ```
 
 `cmd --mod` loads the mod for that session only and records nothing in your
@@ -56,7 +57,7 @@ settings.
 ## Verify the install
 
 ```bash
-cmd mods inspect ./src/mod/index.ts   # static: shared surfaces it can see
+cmd mods inspect ./src/mod/cmd-slim.ts   # static: shared surfaces it can see
 bun run verify:mod                    # offline: every required surface registers
 bun test                              # factory contract tests
 ```
@@ -75,7 +76,36 @@ that registration list.
 
 ## Configuration
 
-Everything is a `--mod-option` flag; there is no config file.
+Two levels, both editable as plain JSON — no CLI required.
+
+### Per-agent models (this mod)
+
+`~/.commandcode/mods/.store/cmd-slim.json`:
+
+```json
+{
+  "models": "{\"oracle\":\"anthropic/claude-opus-5-5\",\"explorer\":\"deepseek/Claude Opus 5.5.1-flash-fast\"}"
+}
+```
+
+The `models` value is a JSON **string** (the host store stores strings), containing an
+object keyed by agent name. Any agent you omit inherits — first from
+`featureModels.subagents` in `~/.commandcode/config.json`, then the user default model.
+
+Edit it by hand and restart the session (or `/reload`). In a session you can also use:
+
+```
+/cmd-slim-model                       # show current overrides
+/cmd-slim-model oracle claude-opus-5-5 # pin one agent
+/cmd-slim-model oracle clear          # back to inherit
+```
+
+### Everything else (the host)
+
+`~/.commandcode/config.json` holds `model`, `featureModels.subagents`, and the rest; it is
+also plain JSON and hand-editable. `model` is user-scope only.
+
+### Flags
 
 | Flag | Type | Default | Effect |
 |------|------|---------|--------|
@@ -83,7 +113,7 @@ Everything is a `--mod-option` flag; there is no config file.
 | `phase-reminder` | boolean | `false` | Append the scheduler phase reminder to every request |
 
 ```bash
-cmd --mod ./src/mod/index.ts --mod-option phase-reminder=true
+cmd --mod ./src/mod/cmd-slim.ts --mod-option phase-reminder=true
 ```
 
 ## How routing works
@@ -114,6 +144,7 @@ src/mod/
   mod-api.ts             # hand-rolled ModApi types (host ships no npm types)
   orchestrator-prompt.ts # the Orchestrator overlay + routing lines
   prompts.ts             # specialist system prompts
+  model-config.ts        # per-agent model config (host store JSON)
   tools.ts               # addTool registrations
   hooks.ts               # appendSystemPrompt + event observers
   commands.ts            # /cmd-slim, /cmd-slim-agents
