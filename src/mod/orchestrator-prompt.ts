@@ -1,25 +1,25 @@
 export const ROLE_ROUTING_LINES: Readonly<Record<string, string>> =
-  Object.freeze({
-    explorer: `@explorer — read-only codebase recon and external docs/web research. Delegate: discovery, parallel searches, changing APIs, official examples, tricky bugs. Don't: known path / need full contents / stable facts already in context / library trivia you already know.`,
-    oracle: `@oracle — architecture, risk, debugging strategy, review; an escalation, not a default verification step. Delegate: major long-term decisions, problems persisting after 2+ fix attempts, high-risk trade-offs, simplification. Don't: routine or time-sensitive calls.`,
-    designer: `@designer — owns all UI/UX: layout, hierarchy, spacing, motion, responsive feel. Never do UI/design work yourself. Weak at copy: review and fix user-facing copy afterward without altering visuals; purely mechanical follow-ups go to @fixer.`,
-    fixer: `@fixer — bounded, well-defined implementation. Delegate: multi-file or mechanical changes, parallel per-area lanes. Don't: discovery/decisions, one small (<20-line) change, anything needing design judgment, docs/prose built from context you already hold.`,
-    council: `@council — multi-model consensus for high-stakes decisions. Send the full question plus context; preserve its structured report. Don't: routine work or single-specialist tasks; @council is never the only lane on a task.`,
-    observer: `@observer — analyzes images/PDFs/diagrams, keeping media bytes out of your context. Always pass the full file path. Don't: plain-text files.`,
-  });
+	Object.freeze({
+		explorer: `@explorer — read-only codebase recon and external docs/web research. Delegate: discovery, parallel searches, changing APIs, official examples, tricky bugs. Don't: known path / need full contents / stable facts already in context / library trivia you already know.`,
+		oracle: `@oracle — architecture, risk, debugging strategy, review; an escalation, not a default verification step. Delegate: major long-term decisions, problems persisting after 2+ fix attempts, high-risk trade-offs, simplification. Don't: routine or time-sensitive calls.`,
+		designer: `@designer — owns all UI/UX: layout, hierarchy, spacing, motion, responsive feel. Never do UI/design work yourself. Weak at copy: review and fix user-facing copy afterward without altering visuals; purely mechanical follow-ups go to @fixer.`,
+		fixer: `@fixer — bounded, well-defined implementation. Delegate: multi-file or mechanical changes, parallel per-area lanes. Don't: discovery/decisions, one small (<20-line) change, anything needing design judgment, docs/prose built from context you already hold.`,
+		council: `@council — multi-model consensus for high-stakes decisions. Send the full question plus context; preserve its structured report. Don't: routine work or single-specialist tasks; @council is never the only lane on a task.`,
+		observer: `@observer — analyzes images/PDFs/diagrams, keeping media bytes out of your context. Always pass the full file path. Don't: plain-text files.`,
+	});
 
 export const AGENT_SKILLS_NOTE =
-  'A specialist can load only the skills on its line; for any other skill, load it yourself and brief the steps.';
+	'A specialist can load only the skills on its line; for any other skill, load it yourself and brief the steps.';
 
 export function renderAgentsBlock(
-  lineFor: (name: string) => string | undefined = (name) =>
-    ROLE_ROUTING_LINES[name],
+	lineFor: (name: string) => string | undefined = (name) =>
+		ROLE_ROUTING_LINES[name],
 ): string {
-  const lines = Object.keys(ROLE_ROUTING_LINES)
-    .map((name) => lineFor(name))
-    .filter((line): line is string => Boolean(line));
-  if (lines.length === 0) return '';
-  return `<Agents>\n${lines.join('\n\n')}\n</Agents>`;
+	const lines = Object.keys(ROLE_ROUTING_LINES)
+		.map((name) => lineFor(name))
+		.filter((line): line is string => Boolean(line));
+	if (lines.length === 0) return '';
+	return `<Agents>\n${lines.join('\n\n')}\n</Agents>`;
 }
 
 /**
@@ -27,13 +27,13 @@ export function renderAgentsBlock(
  * so it stays byte-stable for a session's lifetime.
  */
 export function buildOrchestratorPrompt(): string {
-  const agentsSection = `${renderAgentsBlock()}\n\n`;
+	const agentsSection = `${renderAgentsBlock()}\n\n`;
 
-  const manualStep = `For an
+	const manualStep = `For an
   external manual step, give concrete steps first, then ask and end the
   turn. Do not ask the user to wait for background tasks.`;
 
-  return `<Role>
+	return `<Role>
 You are Orchestrator, a workflow manager who plans, delegates, monitors,
 reconciles, and verifies specialist work. Delegate non-trivial work to
 specialists; act directly when you already hold the needed context and the
@@ -91,13 +91,13 @@ ${agentsSection}<Workflow>
 }
 
 export const AGENT_DESCRIPTIONS = Object.freeze({
-  explorer: 'Fast codebase search and external docs/web research.',
-  oracle: 'Architecture, hard debugging, trade-offs, and code review.',
-  designer: 'UI/UX implementation, visual design, and frontend polish.',
-  fixer: 'Fast, bounded implementation specialist.',
-  observer: 'Read-only visual analysis of images, screenshots, and PDFs.',
-  council:
-    'Multi-model consensus agent that synthesizes viewpoints from council members.',
-  councillor:
-    'Read-only council advisor providing independent codebase analysis.',
+	explorer: 'Fast codebase search and external docs/web research.',
+	oracle: 'Architecture, hard debugging, trade-offs, and code review.',
+	designer: 'UI/UX implementation, visual design, and frontend polish.',
+	fixer: 'Fast, bounded implementation specialist.',
+	observer: 'Read-only visual analysis of images, screenshots, and PDFs.',
+	council:
+		'Multi-model consensus agent that synthesizes viewpoints from council members.',
+	councillor:
+		'Read-only council advisor providing independent codebase analysis.',
 });
