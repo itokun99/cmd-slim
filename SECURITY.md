@@ -1,21 +1,24 @@
 # Security Policy
 
-## Supported Versions
-
-We actively support and patch security issues in the following versions of `cmd-slim`:
+## Supported versions
 
 | Version | Supported |
 | ------- | --------- |
-| 2.2.x   | ✅ Yes    |
-| < 2.2   | ❌ No     |
+| 4.x     | Yes       |
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-If you discover a security vulnerability in this project, please do not open a public issue. Instead, use GitHub's private vulnerability reporting at https://github.com/itokun99/cmd-slim/security/advisories/new, or reach out to @itokun99 directly.
+Do not open a public issue. Use GitHub's private vulnerability reporting at
+https://github.com/itokun99/cmd-slim/security/advisories/new, or contact
+@itokun99 directly.
 
-Please include:
-1. Detailed description of the vulnerability.
-2. Steps to reproduce or proof-of-concept code.
+Include:
+
+1. A description of the vulnerability.
+2. Steps to reproduce, or a proof of concept.
 3. Impact assessment.
 
-We will acknowledge receipt of your report within 48 hours and provide a timeline for coordination and patching.
+A mod runs with the user's own permissions and there is no sandbox; treat any
+code path reachable from the mod factory as part of the attack surface.
+
+We acknowledge reports within 48 hours and give a coordination timeline.

@@ -1,159 +1,58 @@
 ---
 name: release-smoke-test
-description: Test an cmd-slim release candidate or bugfix before publishing. Use when validating a packed plugin artifact, release branch, crash fix, OpenCode runtime compatibility, or model-specific smoke test such as OpenCode 1.17.11 message transform regressions.
+description: Smoke-test the cmd-slim Command Code mod before publishing. Use when validating a packed artifact, a version bump, a crash fix, or compatibility with a new Command Code release.
 ---
 
-# Release Smoke Test
+# cmd-slim release smoke test
 
-Use this skill to validate an `cmd-slim` release candidate before
-public npm publish. Test the packed artifact, not `@latest` and not the source
-tree.
+Prove the mod loads and its registered surface works, on a clean install, before
+publishing.
 
-## Core Workflow
-
-1. Start from the release-prep branch or commit.
-2. Build and pack the candidate.
-3. Install the tarball into a throwaway app.
-4. Create an isolated OpenCode config pointing at the installed
-   `node_modules/cmd-slim/dist/index.js`.
-5. Run `opencode debug config` and verify `plugin_origins` contains only the
-   intended plugin when doing an isolation smoke.
-6. Run non-pure `opencode run --print-logs --log-level DEBUG`.
-7. Search isolated logs for the original crash signature.
-8. Record exact artifact, model, OpenCode version, command shape, result, and
-   limitations on the release issue or PR.
-
-## Pack Candidate
-
-Use a temp directory so release validation never depends on the local package
-cache.
+## 1. Static surface
 
 ```bash
-SMOKE=/tmp/cmd-slim-release-smoke
-rm -rf "$SMOKE"
-mkdir -p "$SMOKE/pkg" "$SMOKE/app" "$SMOKE/home" "$SMOKE/xdg/opencode" "$SMOKE/run"
-
-bun run build
-npm pack --pack-destination "$SMOKE/pkg"
+bun install
+bun run typecheck
+bun run check:ci
+bun test
+bun run verify:mod
 ```
 
-Install the tarball:
+`verify:mod` fails when an agent, command, tool, renderer, hook, or skills path
+is missing from the factory's registration list.
+
+## 2. Host load
 
 ```bash
-cd "$SMOKE/app"
-bun init -y
-bun add "$SMOKE/pkg"/cmd-slim-*.tgz
-node -p "require('./node_modules/cmd-slim/package.json').version"
+cmd mods inspect ./src/mod/index.ts
+cmd --mod ./src/mod/index.ts -p "say OK only"
 ```
 
-## Isolated Config
+Expected: `inspect` exits 0 and lists the surfaces it can see from the entry
+file; the headless run loads the mod with no `mod_error` and prints `OK`.
 
-Write the minimal OpenCode config:
+`cmd mods inspect` is static and does not follow imports, so the imported
+specialists, tools, and commands do not appear there — section 1 is what proves
+those.
+
+## 3. Live surface
+
+In an interactive session with `--mod`:
+
+- `/cmd-slim` → specialist list plus flag values.
+- `/cmd-slim-agents` → the seven agent names.
+- Ask "use explorer to find where the mod factory is defined" → delegation to
+  `explorer` through the host's `task` tool.
+- `cmd_slim_changed_files` is callable by the model by name.
+
+## 4. Packaged install
 
 ```bash
-cat > "$SMOKE/xdg/opencode/opencode.json" <<EOF
-{
-  "model": "opencode/deepseek-v4.1-flash-free",
-  "plugin": [
-    "file://$SMOKE/app/node_modules/cmd-slim/dist/index.js"
-  ],
-  "agent": {
-    "orchestrator": {
-      "model": "opencode/deepseek-v4.1-flash-free"
-    }
-  }
-}
-EOF
+bun pack                       # or npm pack
+mkdir -p "$SMOKE/app" && cd "$SMOKE/app"
+cmd mods add /path/to/cmd-slim-4.0.0.tgz
+cmd mods list                  # shows cmd-slim, zero load warnings
 ```
 
-Use `env -i` for the cleanest smoke. This strips host `OPENCODE_*`, `ORCA_*`,
-and project overlay variables that can silently add plugins or provider aliases.
-
-```bash
-env -i PATH="$PATH" HOME="$SMOKE/home" XDG_CONFIG_HOME="$SMOKE/xdg" \
-  opencode debug config
-```
-
-Confirm:
-
-- `plugin_origins` has exactly one entry.
-- That entry points to the temp app's packed `dist/index.js`.
-- The model is the one intended for the smoke.
-
-If OpenCode needs provider aliases from the host environment, run a second
-non-isolated model-specific smoke and clearly label it as weaker isolation.
-
-## Runtime Smoke
-
-Run the actual prompt with timeout:
-
-```bash
-env -i PATH="$PATH" HOME="$SMOKE/home" XDG_CONFIG_HOME="$SMOKE/xdg" \
-  timeout 120 \
-  opencode run --print-logs --log-level DEBUG "Say OK only."
-```
-
-Expected result:
-
-```text
-OK
-```
-
-Search logs for the bug signature. For the OpenCode 1.17.11 malformed-message
-crash, use:
-
-```bash
-rg "message\\.info\\.role|undefined is not an object|Cannot read properties of undefined|TypeError" \
-  "$SMOKE/home/.local/share/opencode/log" -n 2>/dev/null || true
-```
-
-No matches should appear.
-
-## OpenAI / Host-Provider Smoke
-
-If the fully isolated environment cannot resolve OpenAI provider aliases, run a
-separate host-provider smoke while keeping the plugin path pointed at the
-tarball install.
-
-```bash
-mkdir -p "$SMOKE/config"
-cat > "$SMOKE/config/opencode.json" <<EOF
-{
-  "model": "openai/gpt-6-sol-fast",
-  "plugin": [
-    "file://$SMOKE/app/node_modules/cmd-slim/dist/index.js"
-  ],
-  "agent": {
-    "orchestrator": {
-      "model": "openai/gpt-6-sol-fast"
-    }
-  }
-}
-EOF
-
-OPENCODE_CONFIG_DIR="$SMOKE/config" \
-  timeout 120 \
-  opencode run --print-logs --log-level DEBUG "Say OK only."
-```
-
-Report this as a host-provider smoke because existing project, user, or Orca
-OpenCode config may still merge in. Use `opencode debug config` to disclose
-what else loaded.
-
-## Reporting Template
-
-```markdown
-## Release-candidate smoke validation
-
-- Commit under test:
-- Tarball:
-- Installed package version:
-- OpenCode version:
-- Config isolation: sanitized `env -i` / host-provider
-- Plugin origin:
-- Model:
-- Command:
-- Result:
-- Crash signature search:
-- Limitations:
-```
+Record the artifact name, Command Code version, the exact commands run, and the
+observed result in the release notes.

@@ -1,7 +1,0 @@
-id = "cmd-slim"
-name = "cmd-slim"
-version = "2.2.14"
-description = "OpenCode agent orchestration plugin with a Herdr multiplexer adapter"
-repository = "https://github.com/itokun99/cmd-slim"
-min_herdr_version = "0.8.0"
-platforms = ["linux", "macos", "windows"]
