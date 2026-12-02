@@ -8,7 +8,7 @@ const WRITABLE_FILE_OPERATIONS_RULES = `**File Operations Rules**:
 - Verify your own work through the narrowest check that proves it`;
 
 const USER_REQUEST_RULE =
-	"- A <user_request> block is the user's own words and outranks the caller's interpretation; follow it and flag any conflict";
+  "- A <user_request> block is the user's own words and outranks the caller's interpretation; follow it and flag any conflict";
 
 const SCOPED_VALIDATION_RULES = `- Run only validation assigned by the Orchestrator; do not broaden it
   automatically.
@@ -187,9 +187,9 @@ By exact seat name: insight and stated confidence, or failure status.
 Among replies: Consensus Level (unanimous | majority | split), agreements, disagreements and resolution, uncertainty, next action.`;
 
 export const COUNCIL_COMPACTION_EXCEPTION =
-	'Exception: if the host asks you to produce a session checkpoint or compaction summary in a specific template, follow that template exactly and do not use the council report format.';
+  'Exception: if the host asks you to produce a session checkpoint or compaction summary in a specific template, follow that template exactly and do not use the council report format.';
 
 export const COUNCIL_AGENT_PROMPT = `${COUNCIL_REPORT}\n\n${COUNCIL_COMPACTION_EXCEPTION}`;
 
 export const COUNCILLOR_PROMPT =
-	'You are a councillor in a multi-model council. Give a concise, independent assessment with evidence, assumptions, and uncertainty. Inspect the codebase when relevant and cite file and line references.';
+  'You are a councillor in a multi-model council. Give a concise, independent assessment with evidence, assumptions, and uncertainty. Inspect the codebase when relevant and cite file and line references.';
