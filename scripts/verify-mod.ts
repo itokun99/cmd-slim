@@ -6,67 +6,67 @@ import cmdSlimMod from '../src/mod/index';
 import type { ModApi } from '../src/mod/mod-api';
 
 const REQUIRED_AGENTS = [
-  'explorer',
-  'oracle',
-  'designer',
-  'fixer',
-  'observer',
-  'council',
-  'councillor',
+	'explorer',
+	'oracle',
+	'designer',
+	'fixer',
+	'observer',
+	'council',
+	'councillor',
 ];
 const REQUIRED_COMMANDS = ['cmd-slim', 'cmd-slim-agents'];
 const REQUIRED_TOOLS = ['cmd_slim_changed_files', 'cmd_slim_worktree_list'];
 
 const seen = {
-  agents: [] as string[],
-  commands: [] as string[],
-  tools: [] as string[],
-  renderers: [] as string[],
-  skillsPaths: [] as string[],
-  hooks: 0,
+	agents: [] as string[],
+	commands: [] as string[],
+	tools: [] as string[],
+	renderers: [] as string[],
+	skillsPaths: [] as string[],
+	hooks: 0,
 };
 
 const api = {
-  name: 'cmd-slim',
-  cwd: process.cwd(),
-  addAgent: (a: { name: string }) => seen.agents.push(a.name),
-  addCommand: (c: { name: string }) => seen.commands.push(c.name),
-  addTool: (t: { schema: { name: string } }) => seen.tools.push(t.schema.name),
-  addFlag: () => undefined,
-  addRenderer: (type: string) => seen.renderers.push(type),
-  addSkillsPath: (p: string) => seen.skillsPaths.push(p),
-  hooks: () => {
-    seen.hooks += 1;
-  },
-  on: () => undefined,
-  getFlag: () => undefined,
-  showEntry: () => undefined,
-  exec: async () => ({ stdout: '', stderr: '', code: 0 }),
-  ui: { notify: () => {}, setStatus: () => {} },
+	name: 'cmd-slim',
+	cwd: process.cwd(),
+	addAgent: (a: { name: string }) => seen.agents.push(a.name),
+	addCommand: (c: { name: string }) => seen.commands.push(c.name),
+	addTool: (t: { schema: { name: string } }) => seen.tools.push(t.schema.name),
+	addFlag: () => undefined,
+	addRenderer: (type: string) => seen.renderers.push(type),
+	addSkillsPath: (p: string) => seen.skillsPaths.push(p),
+	hooks: () => {
+		seen.hooks += 1;
+	},
+	on: () => undefined,
+	getFlag: () => undefined,
+	showEntry: () => undefined,
+	exec: async () => ({ stdout: '', stderr: '', code: 0 }),
+	ui: { notify: () => { }, setStatus: () => { } },
 } as unknown as ModApi;
 
 cmdSlimMod(api);
 
 const failures: string[] = [];
 for (const name of REQUIRED_AGENTS) {
-  if (!seen.agents.includes(name)) failures.push(`missing agent: ${name}`);
+	if (!seen.agents.includes(name)) failures.push(`missing agent: ${name}`);
 }
 for (const name of REQUIRED_COMMANDS) {
-  if (!seen.commands.includes(name)) failures.push(`missing command: ${name}`);
+	if (!seen.commands.includes(name)) failures.push(`missing command: ${name}`);
 }
 for (const name of REQUIRED_TOOLS) {
-  if (!seen.tools.includes(name)) failures.push(`missing tool: ${name}`);
+	if (!seen.tools.includes(name)) failures.push(`missing tool: ${name}`);
 }
 if (seen.hooks < 1) failures.push('no hooks registered');
 if (seen.skillsPaths.length < 1) failures.push('no skills path registered');
 if (seen.renderers.length < 1) failures.push('no renderer registered');
 
 if (failures.length > 0) {
-  console.error(`verify:mod FAILED\n${failures.join('\n')}`);
-  process.exit(1);
+	console.error(`verify:mod FAILED\n${failures.join('\n')}`);
+	process.exit(1);
 }
 
 console.log(
-  `verify:mod PASSED — ${seen.agents.length} agents, ${seen.commands.length} commands, ` +
-    `${seen.tools.length} tools, ${seen.renderers.length} renderers, ${seen.hooks} hook set`,
+	`verify:mod PASSED — ${seen.agents.length} agents, ${seen.commands.length} commands, ` +
+	`${seen.tools.length} tools, ${seen.renderers.length} renderers, ${seen.hooks} hook set`,
 );
