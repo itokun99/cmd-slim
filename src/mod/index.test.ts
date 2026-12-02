@@ -71,9 +71,9 @@ function createRecordingApi(): {
 			return {};
 		},
 		getFlag: (name: string) => flagValues.get(name),
-		showEntry: () => { },
+		showEntry: () => {},
 		exec: async () => ({ stdout: '', stderr: '', code: 0 }),
-		ui: { notify: () => { }, setStatus: () => { } },
+		ui: { notify: () => {}, setStatus: () => {} },
 	} as unknown as ModApi;
 
 	return { api, seen, prompt: () => systemPrompt };
