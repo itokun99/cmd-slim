@@ -112,3 +112,6 @@ captures/
 .tokpulse-migrate-*/
 .opencode/oc-tps/
 /companion
+
+# Agent run artifacts
+.omo/

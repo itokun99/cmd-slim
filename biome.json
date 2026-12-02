@@ -1,5 +1,11 @@
 {
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "files": {
     "includes": ["**", "!openspec/changes/**/evidence"]
   },
