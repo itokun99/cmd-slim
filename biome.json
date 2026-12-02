@@ -7,7 +7,7 @@
 		}
 	},
 	"files": {
-		"includes": ["**", "!openspec/changes/**/evidence"]
+		"includes": ["**", "!openspec/changes/**/evidence", "!**/*.md"]
 	},
 	"vcs": {
 		"enabled": true,
