@@ -53,9 +53,9 @@ function createApi(seed?: Record<string, string>): {
 		hooks: () => ({}),
 		on: () => ({}),
 		getFlag: (name: string) => flags.get(name),
-		showEntry: () => {},
+		showEntry: () => { },
 		exec: async () => ({ stdout: '', stderr: '', code: 0 }),
-		ui: { notify: () => {}, setStatus: () => {} },
+		ui: { notify: () => { }, setStatus: () => { } },
 	} as unknown as ModApi;
 	return { api, seen };
 }

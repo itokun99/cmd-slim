@@ -1,8 +1,8 @@
 import { registerCommands } from './commands';
 import { registerHooks } from './hooks';
 import type { AgentModule, ModApi } from './mod-api';
-import { AGENT_DESCRIPTIONS } from './orchestrator-prompt';
 import { readAgentModels } from './model-config';
+import { AGENT_DESCRIPTIONS } from './orchestrator-prompt';
 import {
 	COUNCIL_AGENT_PROMPT,
 	COUNCILLOR_PROMPT,
