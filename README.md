@@ -140,14 +140,14 @@ Source layout:
 
 ```
 src/mod/
-  index.ts               # the mod factory: agents, flags, skills path, wiring
+  cmd-slim.ts            # the mod factory: agents, flags, skills path, wiring
   mod-api.ts             # hand-rolled ModApi types (host ships no npm types)
   orchestrator-prompt.ts # the Orchestrator overlay + routing lines
   prompts.ts             # specialist system prompts
   model-config.ts        # per-agent model config (host store JSON)
   tools.ts               # addTool registrations
   hooks.ts               # appendSystemPrompt + event observers
-  commands.ts            # /cmd-slim, /cmd-slim-agents
+  commands.ts            # /cmd-slim, /cmd-slim-agents, /cmd-slim-model
 src/skills/              # skills the mod adds a path to
 scripts/verify-mod.ts    # offline required-surface verification
 ```
@@ -155,3 +155,14 @@ scripts/verify-mod.ts    # offline required-surface verification
 ## License
 
 MIT
+
+## Changelog
+
+### 4.1.0
+
+- Per-agent model config, edited as plain JSON in
+  `~/.commandcode/mods/.store/cmd-slim.json`; agents you omit inherit.
+- `/cmd-slim-model <agent> [model|clear]` and `/cmd-slim` show the active overrides.
+- Mod entry renamed `index.ts` -> `cmd-slim.ts`, because the host names the store
+  file after the mod file: a generic `index` would share `index.json` with other mods.
+- Factory is deterministic under the host's formatter: no ambiguous `{ }` blocks.
