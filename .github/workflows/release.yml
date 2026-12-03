@@ -7,6 +7,7 @@ on:
 
 permissions:
     contents: write
+    id-token: write
 
 concurrency:
     group: release-${{ github.ref }}
@@ -23,6 +24,14 @@ jobs:
             - uses: oven-sh/setup-bun@v2
               with:
                   bun-version: latest
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  registry-url: https://registry.npmjs.org
+
+            - name: Use an npm that supports trusted publishing
+              run: npm install -g npm@^11.5.1
 
             - name: Install
               run: bun install --frozen-lockfile
@@ -48,17 +57,12 @@ jobs:
                     echo "Will publish $NAME@$VERSION"
                   fi
 
-            - uses: actions/setup-node@v4
+            - name: Publish to npm via trusted publishing
               if: steps.version.outputs.published == 'false'
-              with:
-                  node-version: 22
-                  registry-url: https://registry.npmjs.org
-
-            - name: Publish to npm
-              if: steps.version.outputs.published == 'false'
-              run: npm publish --access public
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+              run: |
+                  unset NODE_AUTH_TOKEN
+                  unset NPM_TOKEN
+                  npm publish --access public
 
             - name: Tag the release
               if: steps.version.outputs.published == 'false'
