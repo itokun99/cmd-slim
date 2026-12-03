@@ -28,7 +28,6 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: 22
-                  registry-url: https://registry.npmjs.org
 
             - name: Use an npm that supports trusted publishing
               run: npm install -g npm@^11.5.1
@@ -60,8 +59,9 @@ jobs:
             - name: Publish to npm via trusted publishing
               if: steps.version.outputs.published == 'false'
               run: |
-                  unset NODE_AUTH_TOKEN
-                  unset NPM_TOKEN
+                  rm -f "$NPM_CONFIG_USERCONFIG" .npmrc
+                  unset NODE_AUTH_TOKEN NPM_TOKEN NPM_CONFIG_USERCONFIG
+                  npm config set registry https://registry.npmjs.org/
                   npm publish --access public
 
             - name: Tag the release
