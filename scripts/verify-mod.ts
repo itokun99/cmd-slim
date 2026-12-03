@@ -42,7 +42,7 @@ const api = {
 	getFlag: () => undefined,
 	showEntry: () => undefined,
 	exec: async () => ({ stdout: '', stderr: '', code: 0 }),
-	ui: { notify: () => { }, setStatus: () => { } },
+	ui: { notify: () => undefined, setStatus: () => undefined },
 } as unknown as ModApi;
 
 cmdSlimMod(api);
@@ -66,7 +66,11 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
-console.log(
-	`verify:mod PASSED — ${seen.agents.length} agents, ${seen.commands.length} commands, ` +
-	`${seen.tools.length} tools, ${seen.renderers.length} renderers, ${seen.hooks} hook set`,
-);
+const parts = [
+	`${seen.agents.length} agents`,
+	`${seen.commands.length} commands`,
+	`${seen.tools.length} tools`,
+	`${seen.renderers.length} renderers`,
+	`${seen.hooks} hook set`,
+];
+console.log(`verify:mod PASSED — ${parts.join(', ')}`);
