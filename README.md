@@ -136,6 +136,30 @@ bun test              # factory tests
 bun run verify:mod    # required-surface gate
 ```
 
+## Releasing
+
+Releases are automated. On every push to `main`, `.github/workflows/release.yml`
+runs the gates and publishes only when `package.json` names a version that is not
+yet on npm, then tags it `v<version>`. A push that does not bump the version is a
+no-op.
+
+To cut a release:
+
+```bash
+npm version minor --no-git-tag-version   # or major / patch
+bun run typecheck && bun run check:ci && bun test && bun run verify:mod
+git commit -am "chore(release): $(node -p require\('./package.json'\).version)"
+git push
+```
+
+Required repository secret: `NPM_TOKEN`, a **granular access token** scoped to the
+`cmd-slim` package with *read and write* and **Bypass 2FA** enabled (classic
+automation tokens are rejected by npm for publish when the account enforces 2FA).
+Set it at Settings -> Secrets and variables -> Actions.
+
+`ci.yml` runs typecheck, biome, tests, and `verify:mod` on every push and pull
+request to `main`.
+
 Source layout:
 
 ```
