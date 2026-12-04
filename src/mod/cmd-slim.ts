@@ -86,7 +86,7 @@ export default function cmdSlimMod(cmd: ModApi): void {
 		description: 'Append the scheduler phase reminder to every request',
 	});
 
-	cmd.addSkillsPath('./skills');
+	cmd.addSkillsPath('../skills');
 
 	registerTools(cmd);
 	registerHooks(cmd);
