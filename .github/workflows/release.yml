@@ -76,3 +76,28 @@ jobs:
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
                   git tag -a "$TAG" -m "cmd-slim ${{ steps.version.outputs.version }}"
                   git push origin "$TAG"
+
+            - name: Create GitHub release
+              if: steps.version.outputs.published == 'false'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  TAG="v${{ steps.version.outputs.version }}"
+                  if gh release view "$TAG" >/dev/null 2>&1; then
+                    echo "release $TAG already exists; skipping."
+                    exit 0
+                  fi
+                  awk -v v="### ${{ steps.version.outputs.version }}" '
+                    $0 == v { found = 1; next }
+                    found && /^### / { exit }
+                    found { print }
+                  ' README.md > release-notes.md
+                  if [ -s release-notes.md ]; then
+                    gh release create "$TAG" \
+                      --title "cmd-slim ${{ steps.version.outputs.version }}" \
+                      --notes-file release-notes.md
+                  else
+                    gh release create "$TAG" \
+                      --title "cmd-slim ${{ steps.version.outputs.version }}" \
+                      --generate-notes
+                  fi
