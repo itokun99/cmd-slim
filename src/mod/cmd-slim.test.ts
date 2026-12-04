@@ -104,7 +104,7 @@ describe('cmd-slim mod factory', () => {
 		expect(seen.renderers).toContain('cmd-slim-status');
 		expect(seen.flags).toContain('council-reminder');
 		expect(seen.flags).toContain('phase-reminder');
-		expect(seen.skillsPaths).toContain('./skills');
+		expect(seen.skillsPaths).toContain('../skills');
 		expect(seen.hooks).toBe(1);
 		expect(seen.events).toContain('subagent_start');
 	});

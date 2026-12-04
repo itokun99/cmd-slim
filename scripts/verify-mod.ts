@@ -2,6 +2,8 @@
  * Offline verification of the packed mod: runs the factory against a recording
  * API and fails when a required surface is missing from the registration list.
  */
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import cmdSlimMod from '../src/mod/cmd-slim';
 import type { ModApi } from '../src/mod/mod-api';
 
@@ -59,6 +61,16 @@ for (const name of REQUIRED_TOOLS) {
 }
 if (seen.hooks < 1) failures.push('no hooks registered');
 if (seen.skillsPaths.length < 1) failures.push('no skills path registered');
+// The host resolves skills paths against the factory file's directory.
+const factoryDir = new URL('../src/mod/', import.meta.url);
+for (const skillsPath of seen.skillsPaths) {
+	const resolved = new URL(skillsPath, factoryDir);
+	if (!existsSync(resolved)) {
+		failures.push(
+			`skills path does not exist from src/mod: ${skillsPath} -> ${fileURLToPath(resolved)}`,
+		);
+	}
+}
 if (seen.renderers.length < 1) failures.push('no renderer registered');
 
 if (failures.length > 0) {
