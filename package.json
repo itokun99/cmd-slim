@@ -1,6 +1,6 @@
 {
 	"name": "cmd-slim",
-	"version": "4.1.0",
+	"version": "4.1.1",
 	"description": "Agent orchestration mod for Command Code: a routing orchestrator plus explorer, oracle, designer, fixer, observer, and council specialists",
 	"type": "module",
 	"license": "MIT",

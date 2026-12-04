@@ -182,6 +182,14 @@ MIT
 
 ## Changelog
 
+### 4.1.1
+
+- Bundled skills are discoverable again: the registered skills path resolves to
+  `src/skills` instead of the nonexistent `src/mod/skills`, and `verify:mod`
+  fails when a registered path does not exist.
+- `deanchor`, `step-back`, and `ai-estimates` frontmatter parses: quoted the
+  descriptions js-yaml rejected.
+
 ### 4.1.0
 
 - Per-agent model config, edited as plain JSON in
